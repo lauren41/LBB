@@ -4,7 +4,7 @@
     {
       "id": "logo",
       "description": "Lauren Bays Beauty Logo",
-      "imageUrl": "https://picsum.photos/seed/laurenbayslogo/400/150",
+      "imageUrl": "/logo.png",
       "imageHint": "spa logo"
     },
     {
