@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -52,12 +51,14 @@ export default function GalleryPage() {
               <DialogTrigger asChild>
                 <div className="group cursor-pointer bg-white overflow-hidden border border-brand-gold/10 hover:border-brand-gold/30 transition-all shadow-sm">
                   <div className="relative aspect-square overflow-hidden">
-                    <Image 
-                      src={item.image || ""} 
-                      alt={item.title} 
-                      fill 
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
+                    {item.image && (
+                      <Image 
+                        src={item.image} 
+                        alt={item.title} 
+                        fill 
+                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                    )}
                     <div className="absolute inset-0 bg-brand-burgundy/10 group-hover:bg-brand-burgundy/0 transition-colors" />
                   </div>
                   <div className="p-8">
@@ -69,12 +70,14 @@ export default function GalleryPage() {
               </DialogTrigger>
               <DialogContent className="max-w-4xl p-0 bg-transparent border-none">
                 <div className="relative aspect-square w-full">
-                  <Image 
-                    src={item.image || ""} 
-                    alt={item.title} 
-                    fill 
-                    className="object-contain"
-                  />
+                  {item.image && (
+                    <Image 
+                      src={item.image} 
+                      alt={item.title} 
+                      fill 
+                      className="object-contain"
+                    />
+                  )}
                 </div>
                 <div className="bg-brand-cream/95 p-8 mt-4">
                   <h2 className="text-3xl font-headline mb-2">{item.title}</h2>

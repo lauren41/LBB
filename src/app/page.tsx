@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Sparkles, ShieldCheck, Heart } from "lucide-react";
@@ -7,20 +6,23 @@ import { services, providers, galleryItems } from "@/lib/data";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export default function Home() {
-  const heroImage = PlaceHolderImages.find(img => img.id === 'hero-lifestyle')?.imageUrl || "";
+  const heroImage = PlaceHolderImages.find(img => img.id === 'hero-lifestyle')?.imageUrl;
+  const advisorImage = PlaceHolderImages.find(img => img.id === 'service-facial')?.imageUrl;
 
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
       <section className="relative h-screen min-h-[700px] flex items-center justify-center overflow-hidden">
-        <Image 
-          src={heroImage}
-          alt="Luxury Spa Environment"
-          fill
-          className="object-cover brightness-[0.85]"
-          priority
-          data-ai-hint="luxury spa"
-        />
+        {heroImage && (
+          <Image 
+            src={heroImage}
+            alt="Luxury Spa Environment"
+            fill
+            className="object-cover brightness-[0.85]"
+            priority
+            data-ai-hint="luxury spa"
+          />
+        )}
         <div className="absolute inset-0 bg-gradient-to-b from-brand-burgundy/20 via-transparent to-brand-cream/40" />
         
         <div className="container mx-auto px-6 relative z-10 text-center text-white">
@@ -93,12 +95,14 @@ export default function Home() {
             {services.slice(0, 3).map((service) => (
               <div key={service.id} className="group relative overflow-hidden bg-brand-cream border border-transparent hover:border-brand-gold/20 transition-all duration-500 shadow-sm hover:shadow-xl">
                 <div className="relative h-80 w-full overflow-hidden">
-                  <Image 
-                    src={service.image || ""} 
-                    alt={service.title} 
-                    fill 
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
+                  {service.image && (
+                    <Image 
+                      src={service.image} 
+                      alt={service.title} 
+                      fill 
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  )}
                 </div>
                 <div className="p-10">
                   <span className="text-[10px] uppercase tracking-[0.3em] text-brand-rose font-medium block mb-3">{service.category}</span>
@@ -129,12 +133,14 @@ export default function Home() {
             </Link>
           </div>
           <div className="relative h-[500px] w-full lg:-mr-32 border-[20px] border-white/5">
-            <Image 
-              src={PlaceHolderImages.find(img => img.id === 'service-facial')?.imageUrl || ""}
-              alt="Luxury Facial"
-              fill
-              className="object-cover"
-            />
+            {advisorImage && (
+              <Image 
+                src={advisorImage}
+                alt="Luxury Facial"
+                fill
+                className="object-cover"
+              />
+            )}
           </div>
         </div>
       </section>
@@ -151,12 +157,14 @@ export default function Home() {
             {providers.map((provider) => (
               <div key={provider.id} className="flex flex-col md:flex-row gap-8 items-center md:items-start text-center md:text-left p-8 bg-white shadow-sm border border-brand-gold/10">
                 <div className="relative w-48 h-64 flex-shrink-0">
-                  <Image 
-                    src={provider.image || ""} 
-                    alt={provider.name} 
-                    fill 
-                    className="object-cover"
-                  />
+                  {provider.image && (
+                    <Image 
+                      src={provider.image} 
+                      alt={provider.name} 
+                      fill 
+                      className="object-cover"
+                    />
+                  )}
                 </div>
                 <div className="flex flex-col justify-center h-full">
                   <h3 className="text-2xl font-headline mb-1">{provider.name}</h3>
@@ -181,12 +189,14 @@ export default function Home() {
             {galleryItems.map((item) => (
               <div key={item.id} className="relative group overflow-hidden bg-brand-cream">
                 <div className="relative aspect-square">
-                  <Image 
-                    src={item.image || ""} 
-                    alt={item.title} 
-                    fill 
-                    className="object-cover"
-                  />
+                  {item.image && (
+                    <Image 
+                      src={item.image} 
+                      alt={item.title} 
+                      fill 
+                      className="object-cover"
+                    />
+                  )}
                   <div className="absolute inset-0 bg-brand-burgundy/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                     <Link href="/gallery" className="px-8 py-4 bg-white text-brand-burgundy text-[10px] uppercase tracking-widest font-bold">
                       View Results

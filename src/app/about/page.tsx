@@ -1,9 +1,10 @@
-
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import BookingButton from "@/components/booking-button";
 
 export default function AboutPage() {
+  const providerImage = PlaceHolderImages.find(img => img.id === 'provider-1')?.imageUrl;
+
   return (
     <div className="pt-40 pb-32 bg-brand-cream/20 overflow-hidden">
       <div className="container mx-auto px-6">
@@ -18,12 +19,14 @@ export default function AboutPage() {
         {/* Narrative Section */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center mb-40">
           <div className="relative h-[700px] w-full group">
-            <Image 
-              src={PlaceHolderImages.find(img => img.id === 'provider-1')?.imageUrl || ""}
-              alt="Lauren Bays"
-              fill
-              className="object-cover shadow-2xl transition-transform duration-700 group-hover:scale-105"
-            />
+            {providerImage && (
+              <Image 
+                src={providerImage}
+                alt="Lauren Bays"
+                fill
+                className="object-cover shadow-2xl transition-transform duration-700 group-hover:scale-105"
+              />
+            )}
             <div className="absolute -bottom-10 -right-10 w-64 h-64 border-[30px] border-brand-gold/10 pointer-events-none hidden md:block" />
           </div>
           <div className="space-y-10">
