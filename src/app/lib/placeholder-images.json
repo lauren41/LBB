@@ -2,9 +2,15 @@
 {
   "placeholderImages": [
     {
+      "id": "logo",
+      "description": "Lauren Bays Beauty Logo",
+      "imageUrl": "https://picsum.photos/seed/medspa-logo/400/150",
+      "imageHint": "spa logo"
+    },
+    {
       "id": "hero-lifestyle",
       "description": "Luxury spa environment with soft lighting",
-      "imageUrl": "https://picsum.photos/seed/medspa-interior/1920/1080",
+      "imageUrl": "https://picsum.photos/seed/luxury-medspa-hero/1920/1080",
       "imageHint": "luxury spa"
     },
     {
