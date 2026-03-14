@@ -27,25 +27,25 @@ export default function Home() {
         <div className="absolute inset-0 bg-brand-burgundy/10" />
         
         <div className="container mx-auto px-6 relative z-10 text-center">
-          <div className="bg-white/95 backdrop-blur-sm p-12 md:p-20 max-w-4xl mx-auto shadow-2xl border border-brand-gold/10 animate-fade-in">
-            <h4 className="text-xs uppercase tracking-[0.4em] mb-8 text-brand-rose font-semibold">Where Luxury Meets Results</h4>
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-headline mb-8 leading-[1.1] text-brand-burgundy">
-              Curated Treatments.<br /><span className="italic font-normal">Radiant Results.</span>
+          <div className="max-w-4xl mx-auto animate-fade-in">
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-headline mb-12 leading-[1.1] text-white drop-shadow-lg">
+              Curated Treatments.<br />Radiant Results.
             </h1>
-            <p className="max-w-xl mx-auto text-base md:text-lg text-muted-foreground font-light mb-12 leading-relaxed">
-              Elevated aesthetic care and bespoke wellness experiences in the heart of Sandy Springs.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-              <BookingButton 
-                label="Book Appointment" 
-                className="w-full sm:w-auto bg-brand-gold hover:bg-brand-burgundy text-white px-12 py-8 text-sm" 
-              />
-              <Link 
-                href="/services" 
-                className="w-full sm:w-auto px-12 py-6 text-[11px] uppercase tracking-[0.2em] border-2 border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-white transition-all font-bold"
-              >
-                Explore Services
-              </Link>
+            
+            {/* White box containing buttons */}
+            <div className="bg-white p-10 md:p-12 inline-block shadow-2xl border border-brand-gold/10">
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+                <BookingButton 
+                  label="Book Appointment" 
+                  className="w-full sm:w-auto bg-brand-gold hover:bg-brand-burgundy text-white px-12 py-8 text-sm" 
+                />
+                <Link 
+                  href="/services" 
+                  className="w-full sm:w-auto px-12 py-6 text-[11px] uppercase tracking-[0.2em] bg-brand-gold text-white hover:bg-brand-burgundy transition-all font-bold flex items-center justify-center"
+                >
+                  Explore Services
+                </Link>
+              </div>
             </div>
           </div>
         </div>
