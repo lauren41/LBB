@@ -55,7 +55,7 @@ export default function Navbar() {
                 Lauren Bays
               </span>
               <span className={cn(
-                "tracking-[0.4em] uppercase font-light leading-none mt-1 text-brand-gold transition-all duration-500",
+                "tracking-[0.4em] uppercase font-light leading-none mt-1 text-brand-rose/60 transition-all duration-500",
                 scrolled ? "text-[6px]" : "text-[8px] md:text-[10px]"
               )}>
                 Beauty
