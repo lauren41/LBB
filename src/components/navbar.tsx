@@ -31,56 +31,54 @@ export default function Navbar() {
   return (
     <nav className={cn(
       "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
-      scrolled ? "bg-brand-cream/98 backdrop-blur-md border-b shadow-sm py-4" : "bg-brand-cream/40 py-8"
+      scrolled ? "bg-brand-cream/98 backdrop-blur-md border-b shadow-sm py-4" : "bg-brand-cream/40 py-6"
     )}>
       <div className="container mx-auto px-6">
-        <div className="flex flex-col items-center">
-          {/* Centered Brand Identity */}
-          <Link href="/" className="mb-6 transition-transform duration-500 hover:scale-[1.02]">
-            <div className="flex flex-col items-center">
-              {/* Monogram Section */}
+        <div className="flex items-center justify-between">
+          {/* Logo on the Left */}
+          <Link href="/" className="transition-transform duration-500 hover:scale-[1.02] flex items-center">
+            <div className="flex flex-col items-start">
+              {/* Monogram Section - Reduced size for horizontal layout */}
               <div className={cn(
-                "flex items-baseline mb-1 transition-all duration-500",
+                "flex items-baseline mb-0.5 transition-all duration-500",
                 scrolled ? "opacity-0 h-0 overflow-hidden" : "opacity-100"
               )}>
-                <span className="font-headline text-4xl text-brand-gold leading-none">L</span>
-                <span className="font-headline text-4xl text-brand-rose leading-none -ml-1">B</span>
+                <span className="font-headline text-2xl text-brand-gold leading-none">L</span>
+                <span className="font-headline text-2xl text-brand-rose leading-none -ml-0.5">B</span>
               </div>
               
               {/* Text Logo Section */}
               <span className={cn(
                 "font-headline tracking-[0.05em] uppercase leading-none text-brand-gold transition-all duration-500",
-                scrolled ? "text-xl md:text-2xl" : "text-2xl md:text-4xl"
+                scrolled ? "text-lg md:text-xl" : "text-xl md:text-2xl"
               )}>
                 Lauren Bays
               </span>
               <span className={cn(
-                "tracking-[0.4em] uppercase font-light leading-none mt-2 text-brand-gold transition-all duration-500",
-                scrolled ? "text-[7px]" : "text-[9px] md:text-[11px]"
+                "tracking-[0.4em] uppercase font-light leading-none mt-1 text-brand-gold transition-all duration-500",
+                scrolled ? "text-[6px]" : "text-[8px] md:text-[10px]"
               )}>
                 Beauty
               </span>
             </div>
           </Link>
 
-          {/* Desktop Nav - Centered below logo */}
-          <div className="hidden lg:flex items-center justify-center w-full pt-6 border-t border-brand-gold/10">
-            <div className="flex items-center space-x-12">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="text-[10px] uppercase tracking-[0.25em] font-medium text-brand-gold hover:text-brand-burgundy transition-colors whitespace-nowrap"
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </div>
+          {/* Desktop Nav - Right Aligned */}
+          <div className="hidden lg:flex items-center space-x-8">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-[10px] uppercase tracking-[0.25em] font-medium text-brand-gold hover:text-brand-burgundy transition-colors whitespace-nowrap"
+              >
+                {link.label}
+              </Link>
+            ))}
           </div>
 
           {/* Mobile Toggle */}
           <button 
-            className="lg:hidden absolute right-6 top-8 p-2 text-brand-gold"
+            className="lg:hidden p-2 text-brand-gold"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle Menu"
           >
