@@ -4,7 +4,7 @@
     {
       "id": "logo",
       "description": "Lauren Bays Beauty Logo",
-      "imageUrl": "/logo.png",
+      "imageUrl": "https://picsum.photos/seed/lauren-bays-logo-placeholder/600/300",
       "imageHint": "spa logo"
     },
     {
@@ -46,37 +46,37 @@
     {
       "id": "brand-skinbetter",
       "description": "skinbetter Science Product Line",
-      "imageUrl": "/brand-skinbetter.png",
+      "imageUrl": "https://picsum.photos/seed/skinbetter-science-clinical/600/600",
       "imageHint": "clinical skincare"
     },
     {
       "id": "brand-epicutis",
       "description": "Epicutis branding",
-      "imageUrl": "https://picsum.photos/seed/epicutis-luxury/600/600",
+      "imageUrl": "https://picsum.photos/seed/epicutis-luxury-serum/600/600",
       "imageHint": "medical serum"
     },
     {
       "id": "brand-hydrinity",
       "description": "Hydrinity branding",
-      "imageUrl": "https://picsum.photos/seed/hydrinity-skincare/600/600",
+      "imageUrl": "https://picsum.photos/seed/hydrinity-skincare-moisturizer/600/600",
       "imageHint": "hyaluronic acid"
     },
     {
       "id": "brand-revision",
       "description": "Revision Skincare branding",
-      "imageUrl": "https://picsum.photos/seed/revision-skincare-clinical/600/600",
+      "imageUrl": "https://picsum.photos/seed/revision-skincare-antiaging/600/600",
       "imageHint": "anti-aging cream"
     },
     {
       "id": "brand-obagi",
       "description": "Obagi branding",
-      "imageUrl": "https://picsum.photos/seed/obagi-medical-skincare/600/600",
+      "imageUrl": "https://picsum.photos/seed/obagi-medical-dermatology/600/600",
       "imageHint": "dermatology product"
     },
     {
       "id": "brand-plated",
       "description": "Plated Skin Science branding",
-      "imageUrl": "https://picsum.photos/seed/plated-exosome-serum/600/600",
+      "imageUrl": "https://picsum.photos/seed/plated-exosome-technology/600/600",
       "imageHint": "exosome skincare"
     },
     {
