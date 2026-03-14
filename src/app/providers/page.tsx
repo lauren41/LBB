@@ -2,7 +2,6 @@
 import { providers } from "@/lib/data";
 import BookingButton from "@/components/booking-button";
 import Image from "next/image";
-import { CheckCircle2 } from "lucide-react";
 
 export default function ProvidersPage() {
   return (
@@ -44,17 +43,6 @@ export default function ProvidersPage() {
                 <p className="text-lg leading-relaxed text-muted-foreground font-light">
                   {provider.bio}
                 </p>
-
-                <div className="space-y-4">
-                  <h4 className="text-[10px] uppercase tracking-widest font-bold text-brand-burgundy">Areas of Expertise</h4>
-                  <div className="flex flex-wrap gap-3">
-                    {provider.specialties.map((spec) => (
-                      <div key={spec} className="px-4 py-2 bg-brand-gold/10 border border-brand-gold/20 text-[10px] uppercase tracking-widest font-bold text-brand-burgundy flex items-center">
-                        <CheckCircle2 className="w-3 h-3 mr-2 text-brand-gold" /> {spec}
-                      </div>
-                    ))}
-                  </div>
-                </div>
 
                 <div className="pt-8">
                   <BookingButton label={`Book with ${provider.name.split(' ')[0]}`} />
