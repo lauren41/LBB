@@ -3,9 +3,11 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import BookingButton from "./booking-button";
 import { cn } from "@/lib/utils";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -20,6 +22,7 @@ const navLinks = [
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const logo = PlaceHolderImages.find(img => img.id === 'logo');
 
   useEffect(() => {
     const handleScroll = () => {
@@ -36,10 +39,22 @@ export default function Navbar() {
     )}>
       <div className="container mx-auto px-6 flex items-center justify-between">
         <Link href="/" className="flex items-center transition-opacity hover:opacity-80">
-          <div className="flex flex-col">
-            <span className="text-xl font-headline tracking-tighter uppercase leading-none text-brand-burgundy">Lauren Bays</span>
-            <span className="text-[10px] tracking-[0.3em] uppercase opacity-80 leading-none mt-1 text-brand-rose">Beauty</span>
-          </div>
+          {logo?.imageUrl ? (
+            <div className="relative w-40 h-12 md:w-56 md:h-16">
+              <Image 
+                src={logo.imageUrl} 
+                alt="Lauren Bays Beauty Logo" 
+                fill 
+                className="object-contain object-left"
+                priority
+              />
+            </div>
+          ) : (
+            <div className="flex flex-col">
+              <span className="text-xl font-headline tracking-tighter uppercase leading-none text-brand-burgundy">Lauren Bays</span>
+              <span className="text-[10px] tracking-[0.3em] uppercase opacity-80 leading-none mt-1 text-brand-rose">Beauty</span>
+            </div>
+          )}
         </Link>
 
         {/* Desktop Nav */}

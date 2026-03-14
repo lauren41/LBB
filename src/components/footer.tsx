@@ -1,17 +1,32 @@
 
 import Link from "next/link";
+import Image from "next/image";
 import { Instagram, MapPin, Phone, Mail } from "lucide-react";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export default function Footer() {
+  const logo = PlaceHolderImages.find(img => img.id === 'logo');
+
   return (
     <footer className="bg-brand-burgundy text-brand-cream/80 py-20">
       <div className="container mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
         <div className="space-y-6">
           <Link href="/" className="inline-block transition-opacity hover:opacity-80">
-            <div className="flex flex-col text-white">
-              <span className="text-2xl font-headline tracking-tighter uppercase leading-none">Lauren Bays</span>
-              <span className="text-[10px] tracking-[0.4em] uppercase opacity-80 leading-none mt-1">Beauty</span>
-            </div>
+            {logo?.imageUrl ? (
+              <div className="relative w-40 h-12 brightness-0 invert">
+                <Image 
+                  src={logo.imageUrl} 
+                  alt="Lauren Bays Beauty Logo" 
+                  fill 
+                  className="object-contain object-left"
+                />
+              </div>
+            ) : (
+              <div className="flex flex-col text-white">
+                <span className="text-2xl font-headline tracking-tighter uppercase leading-none">Lauren Bays</span>
+                <span className="text-[10px] tracking-[0.4em] uppercase opacity-80 leading-none mt-1">Beauty</span>
+              </div>
+            )}
           </Link>
           <p className="text-sm leading-relaxed max-w-xs">
             An elevated aesthetic experience in the heart of Atlanta. Where luxury meets clinical results for your best skin.
