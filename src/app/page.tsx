@@ -13,19 +13,25 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="relative min-h-[800px] pt-64 pb-20 flex items-center justify-center bg-brand-cream border-b border-brand-gold/10 overflow-hidden">
+      <section className="relative min-h-[700px] pt-64 pb-20 flex items-center justify-center bg-brand-cream border-b border-brand-gold/10 overflow-hidden">
         <div className="container mx-auto px-6 relative z-10 text-center">
-          <div className="max-w-4xl mx-auto animate-fade-in space-y-16">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-headline leading-[1.1] text-brand-burgundy tracking-tight">
+          <div className="max-w-4xl mx-auto animate-fade-in space-y-12">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-headline leading-[1.2] text-brand-burgundy tracking-tight">
               Curated Treatments.<br />Radiant Natural Results.
             </h1>
             
-            {/* White box containing single button */}
-            <div className="bg-white p-12 md:p-16 inline-block shadow-2xl border border-brand-gold/5 relative">
-              <div className="flex items-center justify-center">
+            {/* White box containing both buttons */}
+            <div className="bg-white p-10 md:p-14 inline-block shadow-2xl border border-brand-gold/5 relative">
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+                <Link 
+                  href="/services" 
+                  className="inline-flex items-center justify-center px-12 py-7 border border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-white transition-all text-[11px] font-bold tracking-[0.2em] min-w-[220px]"
+                >
+                  Explore Services
+                </Link>
                 <BookingButton 
                   label="Book Appointment" 
-                  className="w-full sm:w-auto bg-brand-gold hover:bg-brand-burgundy text-white px-16 py-8 text-[11px] font-bold tracking-[0.2em] min-w-[280px]" 
+                  className="w-full sm:w-auto bg-brand-gold hover:bg-brand-burgundy text-white px-12 py-7 text-[11px] font-bold tracking-[0.2em] min-w-[220px]" 
                 />
               </div>
             </div>
