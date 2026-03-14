@@ -50,7 +50,7 @@ export default function Home() {
         <div className="container mx-auto px-6 text-center max-w-4xl">
           <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium mb-6 block">Our Philosophy</span>
           <h2 className="text-4xl md:text-5xl font-headline mb-10 leading-tight">
-            An elevated approach to clinical beauty, designed to harmonize and rejuvenate.
+            An elevated approach to clinical beauty, dedicated to refining your natural radiance with expert precision.
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mt-20 text-center">
             <div className="flex flex-col items-center">
@@ -220,7 +220,7 @@ export default function Home() {
       <section className="py-32 bg-brand-cream/50 border-y border-brand-gold/10 overflow-hidden">
         <div className="container mx-auto px-6 text-center">
           <Link href="https://instagram.com/laurenbaysbeauty" className="inline-flex items-center gap-3 text-brand-burgundy hover:text-brand-rose transition-colors mb-12">
-            <Instagram className="w-6 h-6" />
+            <InstagramIcon className="w-6 h-6" />
             <span className="text-xl font-headline tracking-wide italic">@laurenbaysbeauty</span>
           </Link>
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
@@ -252,7 +252,7 @@ export default function Home() {
   );
 }
 
-function Instagram({ className }: { className?: string }) {
+function InstagramIcon({ className }: { className?: string }) {
   return (
     <svg 
       xmlns="http://www.w3.org/2000/svg" 
