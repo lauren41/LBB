@@ -22,6 +22,8 @@ const navLinks = [
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [imageError, setImageError] = useState(false);
+  
   const logo = PlaceHolderImages.find(img => img.id === 'logo');
 
   useEffect(() => {
@@ -39,7 +41,7 @@ export default function Navbar() {
     )}>
       <div className="container mx-auto px-6 flex items-center justify-between">
         <Link href="/" className="flex items-center transition-opacity hover:opacity-80">
-          {logo?.imageUrl ? (
+          {logo?.imageUrl && !imageError ? (
             <div className="relative w-40 h-12 md:w-56 md:h-16">
               <Image 
                 src={logo.imageUrl} 
@@ -47,6 +49,7 @@ export default function Navbar() {
                 fill 
                 className="object-contain object-left"
                 priority
+                onError={() => setImageError(true)}
               />
             </div>
           ) : (
