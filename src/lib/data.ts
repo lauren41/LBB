@@ -55,20 +55,24 @@ export const providers = [
   }
 ];
 
-export const products = [
+export const productLines = [
   {
-    id: 'product-1',
-    brand: 'Radiant Skincare',
-    name: 'Vitamin C Brightening Serum',
-    description: 'High-potency antioxidant serum to protect against environmental damage and brighten skin tone.',
+    id: 'line-1',
+    name: 'SkinCeuticals',
+    description: 'Advanced skincare backed by science. Born from decades of skin cancer research that led to pivotal breakthroughs in antioxidants, these high-potency formulas are concentrated in pure actives.',
     image: PlaceHolderImages.find(img => img.id === 'product-1')?.imageUrl
   },
   {
-    id: 'product-2',
-    brand: 'Luxury Skin',
-    name: 'Nightly Recovery Cream',
-    description: 'Rich, restorative cream that works overnight to repair and deeply hydrate the skin.',
+    id: 'line-2',
+    name: 'ZO Skin Health',
+    description: 'Innovative skincare solutions that optimize skin health based on the latest advances in skin therapy technologies, unique delivery systems, and bioengineered complexes.',
     image: PlaceHolderImages.find(img => img.id === 'product-2')?.imageUrl
+  },
+  {
+    id: 'line-3',
+    name: 'Revision Skincare',
+    description: 'Professional-grade products formulated to provide visible results while maintaining the long-term health of your skin through unique, clinically-proven ingredients.',
+    image: PlaceHolderImages.find(img => img.id === 'product-1')?.imageUrl
   }
 ];
 
