@@ -40,7 +40,7 @@ export const providers = [
   {
     id: 'lauren-bays',
     name: 'Lauren Bays',
-    title: 'Founder & Aesthetic Specialist',
+    title: 'Founder / Aesthetician / Laser Practitioner',
     bio: 'With over a decade of experience in medical aesthetics, Lauren specializes in natural-looking rejuvenation and personalized skincare plans.',
     specialties: ['Injectables', 'Skin Rejuvenation', 'Clinical Strategy'],
     image: PlaceHolderImages.find(img => img.id === 'provider-1')?.imageUrl
