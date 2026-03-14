@@ -57,22 +57,40 @@ export const providers = [
 
 export const productLines = [
   {
-    id: 'line-1',
-    name: 'SkinCeuticals',
-    description: 'Advanced skincare backed by science. Born from decades of skin cancer research that led to pivotal breakthroughs in antioxidants, these high-potency formulas are concentrated in pure actives.',
+    id: 'skinbetter',
+    name: 'skinbetter Science',
+    description: 'Award-winning clinical skincare featuring revolutionary technology designed to deliver visible results through a rigorous approach to skin science.',
     image: PlaceHolderImages.find(img => img.id === 'product-1')?.imageUrl
   },
   {
-    id: 'line-2',
-    name: 'ZO Skin Health',
-    description: 'Innovative skincare solutions that optimize skin health based on the latest advances in skin therapy technologies, unique delivery systems, and bioengineered complexes.',
+    id: 'epicutis',
+    name: 'Epicutis',
+    description: 'Clean, medical-grade luxury skincare that uses patented ingredients to promote skin health and provide exceptional post-procedure recovery.',
     image: PlaceHolderImages.find(img => img.id === 'product-2')?.imageUrl
   },
   {
-    id: 'line-3',
-    name: 'Revision Skincare',
-    description: 'Professional-grade products formulated to provide visible results while maintaining the long-term health of your skin through unique, clinically-proven ingredients.',
+    id: 'hydrinity',
+    name: 'Hydrinity',
+    description: 'Accelerated skin science focusing on profound hydration and rejuvenation using high-performance injectable-grade hyaluronic acid.',
     image: PlaceHolderImages.find(img => img.id === 'product-1')?.imageUrl
+  },
+  {
+    id: 'revision',
+    name: 'Revision Skincare',
+    description: 'Professional-grade products formulated to provide visible results while maintaining long-term skin health through unique, clinically-proven ingredients.',
+    image: PlaceHolderImages.find(img => img.id === 'product-2')?.imageUrl
+  },
+  {
+    id: 'obagi',
+    name: 'Obagi',
+    description: 'A global leader in skin health with a portfolio of products designed to minimize the appearance of premature skin aging and hyperpigmentation.',
+    image: PlaceHolderImages.find(img => img.id === 'product-1')?.imageUrl
+  },
+  {
+    id: 'plated',
+    name: 'Plated',
+    description: 'Cutting-edge exosome technology designed to revitalize skin appearance and support natural renewal for a more youthful complexion.',
+    image: PlaceHolderImages.find(img => img.id === 'product-2')?.imageUrl
   }
 ];
 
