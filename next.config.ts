@@ -65,6 +65,12 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'www.bvplasticsurgery.com',
+        port: '',
+        pathname: '/**',
+      },
     ],
   },
 };
