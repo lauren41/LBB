@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -10,10 +11,10 @@ export default function Footer() {
         <div className="flex flex-col items-center mb-20">
           <Link href="/" className="mb-10 transition-opacity hover:opacity-80">
             <div className="flex flex-col items-center">
-              {/* Monogram */}
-              <div className="flex items-baseline mb-2">
-                <span className="font-headline text-3xl text-brand-gold leading-none">L</span>
-                <span className="font-headline text-3xl text-brand-rose leading-none -ml-1">B</span>
+              {/* Monogram - Significantly Larger */}
+              <div className="flex items-baseline mb-4">
+                <span className="font-headline text-7xl md:text-8xl text-brand-gold leading-none">L</span>
+                <span className="font-headline text-7xl md:text-8xl text-brand-rose leading-none -ml-2 md:-ml-3">B</span>
               </div>
               {/* Text */}
               <div className="flex flex-col items-center">

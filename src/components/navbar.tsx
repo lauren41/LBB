@@ -38,13 +38,13 @@ export default function Navbar() {
           {/* Logo on the Left */}
           <Link href="/" className="transition-transform duration-500 hover:scale-[1.02] flex items-center">
             <div className="flex flex-col items-start">
-              {/* Monogram Section */}
+              {/* Monogram Section - Significantly Larger */}
               <div className={cn(
-                "flex items-baseline mb-0.5 transition-all duration-500",
+                "flex items-baseline mb-1 transition-all duration-500",
                 scrolled ? "opacity-0 h-0 overflow-hidden" : "opacity-100"
               )}>
-                <span className="font-headline text-2xl text-brand-gold leading-none">L</span>
-                <span className="font-headline text-2xl text-brand-rose leading-none -ml-0.5">B</span>
+                <span className="font-headline text-5xl md:text-6xl text-brand-gold leading-none">L</span>
+                <span className="font-headline text-5xl md:text-6xl text-brand-rose leading-none -ml-1.5 md:-ml-2">B</span>
               </div>
               
               {/* Text Logo Section */}
