@@ -4,7 +4,7 @@
     {
       "id": "logo",
       "description": "Lauren Bays Beauty Logo",
-      "imageUrl": "https://picsum.photos/seed/lauren-bays-beauty-logo/600/300",
+      "imageUrl": "/logo.png",
       "imageHint": "spa logo"
     },
     {
@@ -46,7 +46,7 @@
     {
       "id": "brand-skinbetter",
       "description": "skinbetter Science Product Line",
-      "imageUrl": "https://picsum.photos/seed/skinbetter-science-skincare/600/600",
+      "imageUrl": "/brand-skinbetter.png",
       "imageHint": "clinical skincare"
     },
     {
