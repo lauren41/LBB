@@ -29,7 +29,7 @@ export default function Home() {
         <div className="container mx-auto px-6 relative z-10 text-center text-white">
           <h4 className="text-xs uppercase tracking-[0.4em] mb-6 opacity-90 animate-fade-in">Where Luxury Meets Results</h4>
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-headline mb-8 leading-[1.1] animate-slide-up">
-            Refined Treatments.<br /><span className="italic">Radiant Confidence.</span>
+            Curated Treatments.<br /><span className="italic">Radiant Results.</span>
           </h1>
           <p className="max-w-2xl mx-auto text-lg md:text-xl font-light mb-12 opacity-90 leading-relaxed">
             Elevated aesthetic care and bespoke wellness experiences in the heart of Sandy Springs.
