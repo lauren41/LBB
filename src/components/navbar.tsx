@@ -3,10 +3,8 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -21,10 +19,7 @@ const navLinks = [
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [imageError, setImageError] = useState(false);
   
-  const logo = PlaceHolderImages.find(img => img.id === 'logo');
-
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
@@ -40,28 +35,22 @@ export default function Navbar() {
     )}>
       <div className="container mx-auto px-6">
         <div className="flex flex-col items-center">
-          {/* Centered Large Logo */}
+          {/* Centered Large Text Logo */}
           <Link href="/" className="mb-8 transition-transform duration-500 hover:scale-[1.02]">
-            {logo?.imageUrl && !imageError ? (
-              <div className={cn(
-                "relative transition-all duration-500",
-                scrolled ? "w-40 h-16 md:w-48 md:h-20" : "w-56 h-28 md:w-72 md:h-36"
+            <div className="flex flex-col items-center">
+              <span className={cn(
+                "font-headline tracking-tighter uppercase leading-none text-brand-burgundy transition-all duration-500",
+                scrolled ? "text-2xl md:text-3xl" : "text-3xl md:text-5xl"
               )}>
-                <Image 
-                  src={logo.imageUrl} 
-                  alt="Lauren Bays Beauty Logo" 
-                  fill 
-                  className="object-contain"
-                  priority
-                  onError={() => setImageError(true)}
-                />
-              </div>
-            ) : (
-              <div className="flex flex-col items-center">
-                <span className="text-3xl md:text-4xl font-headline tracking-tighter uppercase leading-none text-brand-burgundy">Lauren Bays</span>
-                <span className="text-xs tracking-[0.5em] uppercase opacity-80 leading-none mt-2 text-brand-rose">Beauty</span>
-              </div>
-            )}
+                Lauren Bays
+              </span>
+              <span className={cn(
+                "tracking-[0.5em] uppercase opacity-80 leading-none mt-2 text-brand-rose transition-all duration-500",
+                scrolled ? "text-[8px]" : "text-[10px] md:text-xs"
+              )}>
+                Beauty
+              </span>
+            </div>
           </Link>
 
           {/* Desktop Nav - Centered below logo */}
