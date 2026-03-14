@@ -46,10 +46,10 @@ export const providers = [
     image: PlaceHolderImages.find(img => img.id === 'provider-1')?.imageUrl
   },
   {
-    id: 'team-member-1',
-    name: 'Sarah Jenkins',
+    id: 'stefanie-williamson',
+    name: 'Stefanie Williamson',
     title: 'Lead Aesthetician',
-    bio: 'Sarah is passionate about transformative skin treatments and medical-grade skincare that delivers lasting results.',
+    bio: 'Stefanie is passionate about transformative skin treatments and medical-grade skincare that delivers lasting results.',
     specialties: ['Laser Treatments', 'Facials', 'Chemical Peels'],
     image: PlaceHolderImages.find(img => img.id === 'provider-2')?.imageUrl
   }
