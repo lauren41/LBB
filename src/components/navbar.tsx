@@ -38,7 +38,7 @@ export default function Navbar() {
           {/* Logo on the Left */}
           <Link href="/" className="transition-transform duration-500 hover:scale-[1.02] flex items-center">
             <div className="flex flex-col items-start">
-              {/* Monogram Section - Reduced size for horizontal layout */}
+              {/* Monogram Section */}
               <div className={cn(
                 "flex items-baseline mb-0.5 transition-all duration-500",
                 scrolled ? "opacity-0 h-0 overflow-hidden" : "opacity-100"
@@ -49,7 +49,7 @@ export default function Navbar() {
               
               {/* Text Logo Section */}
               <span className={cn(
-                "font-headline tracking-[0.05em] uppercase leading-none text-brand-gold transition-all duration-500",
+                "font-headline tracking-[0.05em] uppercase leading-none text-brand-rose transition-all duration-500",
                 scrolled ? "text-lg md:text-xl" : "text-xl md:text-2xl"
               )}>
                 Lauren Bays
