@@ -22,10 +22,18 @@ export default function Home() {
             
             {/* Unified Action Box */}
             <div className="bg-white p-10 md:p-14 inline-block shadow-2xl border border-brand-gold/5 relative">
-              <BookingButton 
-                label="Explore Services & Book Appointment" 
-                className="bg-brand-gold hover:bg-brand-burgundy text-white px-12 py-7 text-[11px] font-bold tracking-[0.2em] min-w-[280px] md:min-w-[350px]" 
-              />
+              <div className="flex flex-col gap-4 items-center">
+                <Link 
+                  href="/services" 
+                  className="bg-brand-gold hover:bg-brand-burgundy text-white px-12 py-5 text-[11px] font-bold tracking-[0.2em] min-w-[280px] md:min-w-[350px] text-center uppercase transition-all"
+                >
+                  Explore Services
+                </Link>
+                <BookingButton 
+                  label="Book Appointment" 
+                  className="bg-brand-gold hover:bg-brand-burgundy text-white px-12 py-5 text-[11px] font-bold tracking-[0.2em] min-w-[280px] md:min-w-[350px]" 
+                />
+              </div>
             </div>
           </div>
         </div>
