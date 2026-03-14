@@ -44,16 +44,40 @@
       "imageHint": "medical portrait"
     },
     {
-      "id": "product-1",
-      "description": "Medical-grade serum",
-      "imageUrl": "https://picsum.photos/seed/medical-skincare-serum/600/600",
-      "imageHint": "skincare product"
+      "id": "brand-skinbetter",
+      "description": "skinbetter Science branding",
+      "imageUrl": "https://picsum.photos/seed/skinbetter-science/600/600",
+      "imageHint": "clinical skincare"
     },
     {
-      "id": "product-2",
-      "description": "Luxury moisturizing cream",
-      "imageUrl": "https://picsum.photos/seed/advanced-face-cream/600/600",
-      "imageHint": "skincare cream"
+      "id": "brand-epicutis",
+      "description": "Epicutis branding",
+      "imageUrl": "https://picsum.photos/seed/epicutis-luxury/600/600",
+      "imageHint": "medical serum"
+    },
+    {
+      "id": "brand-hydrinity",
+      "description": "Hydrinity branding",
+      "imageUrl": "https://picsum.photos/seed/hydrinity-skincare/600/600",
+      "imageHint": "hyaluronic acid"
+    },
+    {
+      "id": "brand-revision",
+      "description": "Revision Skincare branding",
+      "imageUrl": "https://picsum.photos/seed/revision-skincare/600/600",
+      "imageHint": "anti-aging cream"
+    },
+    {
+      "id": "brand-obagi",
+      "description": "Obagi branding",
+      "imageUrl": "https://picsum.photos/seed/obagi-medical/600/600",
+      "imageHint": "dermatology product"
+    },
+    {
+      "id": "brand-plated",
+      "description": "Plated Skin Science branding",
+      "imageUrl": "https://picsum.photos/seed/plated-exosome/600/600",
+      "imageHint": "exosome skincare"
     },
     {
       "id": "gallery-ba-1",

@@ -60,37 +60,37 @@ export const productLines = [
     id: 'skinbetter',
     name: 'skinbetter Science',
     description: 'Award-winning clinical skincare featuring revolutionary technology designed to deliver visible results through a rigorous approach to skin science.',
-    image: PlaceHolderImages.find(img => img.id === 'product-1')?.imageUrl
+    image: PlaceHolderImages.find(img => img.id === 'brand-skinbetter')?.imageUrl
   },
   {
     id: 'epicutis',
     name: 'Epicutis',
     description: 'Clean, medical-grade luxury skincare that uses patented ingredients to promote skin health and provide exceptional post-procedure recovery.',
-    image: PlaceHolderImages.find(img => img.id === 'product-2')?.imageUrl
+    image: PlaceHolderImages.find(img => img.id === 'brand-epicutis')?.imageUrl
   },
   {
     id: 'hydrinity',
     name: 'Hydrinity',
     description: 'Accelerated skin science focusing on profound hydration and rejuvenation using high-performance injectable-grade hyaluronic acid.',
-    image: PlaceHolderImages.find(img => img.id === 'product-1')?.imageUrl
+    image: PlaceHolderImages.find(img => img.id === 'brand-hydrinity')?.imageUrl
   },
   {
     id: 'revision',
     name: 'Revision Skincare',
     description: 'Professional-grade products formulated to provide visible results while maintaining long-term skin health through unique, clinically-proven ingredients.',
-    image: PlaceHolderImages.find(img => img.id === 'product-2')?.imageUrl
+    image: PlaceHolderImages.find(img => img.id === 'brand-revision')?.imageUrl
   },
   {
     id: 'obagi',
     name: 'Obagi',
     description: 'A global leader in skin health with a portfolio of products designed to minimize the appearance of premature skin aging and hyperpigmentation.',
-    image: PlaceHolderImages.find(img => img.id === 'product-1')?.imageUrl
+    image: PlaceHolderImages.find(img => img.id === 'brand-obagi')?.imageUrl
   },
   {
     id: 'plated',
     name: 'Plated',
     description: 'Cutting-edge exosome technology designed to revitalize skin appearance and support natural renewal for a more youthful complexion.',
-    image: PlaceHolderImages.find(img => img.id === 'product-2')?.imageUrl
+    image: PlaceHolderImages.find(img => img.id === 'brand-plated')?.imageUrl
   }
 ];
 
