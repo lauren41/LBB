@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Sparkles, ShieldCheck, Heart } from "lucide-react";
@@ -20,7 +21,7 @@ export default function Home() {
             fill
             className="object-cover brightness-[0.85]"
             priority
-            data-ai-hint="luxury spa"
+            data-ai-hint="luxury medspa"
           />
         )}
         <div className="absolute inset-0 bg-gradient-to-b from-brand-burgundy/20 via-transparent to-brand-cream/40" />

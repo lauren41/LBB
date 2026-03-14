@@ -4,61 +4,61 @@
     {
       "id": "hero-lifestyle",
       "description": "Luxury spa environment with soft lighting",
-      "imageUrl": "https://picsum.photos/seed/spa-hero/1920/1080",
+      "imageUrl": "https://picsum.photos/seed/medspa-interior/1920/1080",
       "imageHint": "luxury spa"
     },
     {
       "id": "service-injectables",
       "description": "Professional cosmetic treatment",
-      "imageUrl": "https://picsum.photos/seed/injectables/800/600",
+      "imageUrl": "https://picsum.photos/seed/beauty-clinic/800/600",
       "imageHint": "cosmetic treatment"
     },
     {
       "id": "service-facial",
       "description": "Relaxing high-end facial treatment",
-      "imageUrl": "https://picsum.photos/seed/facial/800/600",
+      "imageUrl": "https://picsum.photos/seed/skincare-facial/800/600",
       "imageHint": "facial treatment"
     },
     {
       "id": "service-laser",
       "description": "Advanced laser skin therapy",
-      "imageUrl": "https://picsum.photos/seed/laser/800/600",
+      "imageUrl": "https://picsum.photos/seed/laser-skin/800/600",
       "imageHint": "laser therapy"
     },
     {
       "id": "provider-1",
       "description": "Lauren Bays, Founder",
-      "imageUrl": "https://picsum.photos/seed/lauren/600/800",
+      "imageUrl": "https://picsum.photos/seed/professional-woman/600/800",
       "imageHint": "business portrait"
     },
     {
       "id": "provider-2",
       "description": "Aesthetic Nurse Specialist",
-      "imageUrl": "https://picsum.photos/seed/provider2/600/800",
+      "imageUrl": "https://picsum.photos/seed/nurse-portrait/600/800",
       "imageHint": "medical portrait"
     },
     {
       "id": "product-1",
       "description": "Medical-grade serum",
-      "imageUrl": "https://picsum.photos/seed/product1/600/600",
+      "imageUrl": "https://picsum.photos/seed/serum-bottle/600/600",
       "imageHint": "skincare product"
     },
     {
       "id": "product-2",
       "description": "Luxury moisturizing cream",
-      "imageUrl": "https://picsum.photos/seed/product2/600/600",
+      "imageUrl": "https://picsum.photos/seed/face-cream/600/600",
       "imageHint": "skincare cream"
     },
     {
       "id": "gallery-ba-1",
       "description": "Before and After - Lip Filler",
-      "imageUrl": "https://picsum.photos/seed/ba1/800/800",
+      "imageUrl": "https://picsum.photos/seed/lips-beauty/800/800",
       "imageHint": "beauty results"
     },
     {
       "id": "gallery-ba-2",
       "description": "Before and After - Skin Rejuvenation",
-      "imageUrl": "https://picsum.photos/seed/ba2/800/800",
+      "imageUrl": "https://picsum.photos/seed/skin-glow/800/800",
       "imageHint": "skin results"
     }
   ]
