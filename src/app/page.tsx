@@ -50,7 +50,7 @@ export default function Home() {
         <div className="container mx-auto px-6 text-center max-w-4xl">
           <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium mb-6 block">Our Philosophy</span>
           <h2 className="text-4xl md:text-5xl font-headline mb-10 leading-tight">
-            An elevated approach to clinical beauty, dedicated to refining your natural radiance with expert precision.
+            An elevated approach to clinical beauty, where every treatment plan is individually curated to achieve natural results.
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mt-20 text-center">
             <div className="flex flex-col items-center">
