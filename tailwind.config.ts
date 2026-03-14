@@ -1,3 +1,4 @@
+
 import type {Config} from 'tailwindcss';
 
 export default {
@@ -11,7 +12,7 @@ export default {
     extend: {
       fontFamily: {
         body: ['Inter', 'sans-serif'],
-        headline: ['Inter', 'sans-serif'],
+        headline: ['Playfair Display', 'serif'],
         code: ['monospace'],
       },
       colors: {
@@ -44,6 +45,14 @@ export default {
         destructive: {
           DEFAULT: 'hsl(var(--destructive))',
           foreground: 'hsl(var(--destructive-foreground))',
+        },
+        brand: {
+          gold: '#E0BE4D',
+          rose: '#CC8772',
+          taupe: '#96837E',
+          burgundy: '#6B2335',
+          cream: '#FCFBF7',
+          olive: '#84754E',
         },
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
