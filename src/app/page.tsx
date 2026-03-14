@@ -21,7 +21,7 @@ export default function Home() {
             </h1>
             
             {/* Unified Action Box */}
-            <div className="bg-white p-10 md:p-14 inline-block shadow-2xl border border-brand-gold/5 relative">
+            <div className="bg-brand-rose p-10 md:p-14 inline-block shadow-2xl border border-brand-gold/5 relative">
               <div className="flex flex-col gap-4 items-center">
                 <Link 
                   href="/services" 
