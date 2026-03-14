@@ -37,16 +37,16 @@ export default function Navbar() {
   return (
     <nav className={cn(
       "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
-      scrolled ? "bg-brand-cream/98 backdrop-blur-md border-b shadow-sm py-4" : "bg-transparent py-8"
+      scrolled ? "bg-brand-cream/98 backdrop-blur-md border-b shadow-sm py-4" : "bg-brand-cream/40 py-8"
     )}>
       <div className="container mx-auto px-6">
         <div className="flex flex-col items-center">
           {/* Centered Large Logo */}
-          <Link href="/" className="mb-6 transition-transform duration-500 hover:scale-[1.02]">
+          <Link href="/" className="mb-8 transition-transform duration-500 hover:scale-[1.02]">
             {logo?.imageUrl && !imageError ? (
               <div className={cn(
                 "relative transition-all duration-500",
-                scrolled ? "w-48 h-20 md:w-56 md:h-24" : "w-64 h-32 md:w-80 md:h-40"
+                scrolled ? "w-40 h-16 md:w-48 md:h-20" : "w-56 h-28 md:w-72 md:h-36"
               )}>
                 <Image 
                   src={logo.imageUrl} 
@@ -66,24 +66,26 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Nav - Centered below logo */}
-          <div className="hidden lg:flex items-center justify-center space-x-10 w-full pt-4 border-t border-brand-gold/10">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-[10px] uppercase tracking-[0.25em] font-medium hover:text-brand-rose transition-colors"
-              >
-                {link.label}
-              </Link>
-            ))}
-            <div className="pl-4 border-l border-brand-gold/20">
-              <BookingButton size="sm" className="px-6 py-4" />
+          <div className="hidden lg:flex items-center justify-center w-full pt-6 border-t border-brand-gold/10">
+            <div className="flex items-center space-x-12">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="text-[10px] uppercase tracking-[0.25em] font-medium hover:text-brand-rose transition-colors whitespace-nowrap"
+                >
+                  {link.label}
+                </Link>
+              ))}
+              <div className="pl-6 border-l border-brand-gold/20">
+                <BookingButton size="sm" className="px-6 py-4 bg-brand-gold text-white hover:bg-brand-burgundy" />
+              </div>
             </div>
           </div>
 
           {/* Mobile Toggle - Positioned to the right */}
           <button 
-            className="lg:hidden absolute right-6 top-1/2 -translate-y-1/2 p-2 text-brand-burgundy"
+            className="lg:hidden absolute right-6 top-8 p-2 text-brand-burgundy"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle Menu"
           >

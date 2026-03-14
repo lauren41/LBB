@@ -13,23 +13,23 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="relative h-[600px] flex items-center justify-center bg-brand-cream border-b border-brand-gold/10">
+      <section className="relative min-h-[800px] pt-64 pb-20 flex items-center justify-center bg-brand-cream border-b border-brand-gold/10 overflow-hidden">
         <div className="container mx-auto px-6 relative z-10 text-center">
-          <div className="max-w-4xl mx-auto animate-fade-in">
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-headline mb-12 leading-[1.1] text-brand-burgundy">
+          <div className="max-w-4xl mx-auto animate-fade-in space-y-16">
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-headline leading-[1.1] text-brand-burgundy tracking-tight">
               Curated Treatments.<br />Radiant Results.
             </h1>
             
             {/* White box containing buttons */}
-            <div className="bg-white p-10 md:p-12 inline-block shadow-2xl border border-brand-gold/10">
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+            <div className="bg-white p-12 md:p-16 inline-block shadow-2xl border border-brand-gold/5 relative">
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-8">
                 <BookingButton 
                   label="Book Appointment" 
-                  className="w-full sm:w-auto bg-brand-gold hover:bg-brand-burgundy text-white px-12 py-8 text-sm" 
+                  className="w-full sm:w-auto bg-brand-gold hover:bg-brand-burgundy text-white px-14 py-8 text-[11px] font-bold tracking-[0.2em]" 
                 />
                 <Link 
                   href="/services" 
-                  className="w-full sm:w-auto px-12 py-6 text-[11px] uppercase tracking-[0.2em] bg-brand-gold text-white hover:bg-brand-burgundy transition-all font-bold flex items-center justify-center"
+                  className="w-full sm:w-auto px-14 py-6 text-[11px] uppercase tracking-[0.2em] bg-brand-gold text-white hover:bg-brand-burgundy transition-all font-bold flex items-center justify-center h-[64px]"
                 >
                   Explore Services
                 </Link>
