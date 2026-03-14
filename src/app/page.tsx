@@ -13,22 +13,10 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="relative h-screen min-h-[800px] flex items-center justify-center overflow-hidden">
-        {heroImage && (
-          <Image 
-            src={heroImage}
-            alt="Luxury Spa Environment"
-            fill
-            className="object-cover brightness-90"
-            priority
-            data-ai-hint="luxury medspa"
-          />
-        )}
-        <div className="absolute inset-0 bg-brand-burgundy/10" />
-        
+      <section className="relative h-[600px] flex items-center justify-center bg-brand-cream border-b border-brand-gold/10">
         <div className="container mx-auto px-6 relative z-10 text-center">
           <div className="max-w-4xl mx-auto animate-fade-in">
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-headline mb-12 leading-[1.1] text-white drop-shadow-lg">
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-headline mb-12 leading-[1.1] text-brand-burgundy">
               Curated Treatments.<br />Radiant Results.
             </h1>
             
@@ -52,10 +40,10 @@ export default function Home() {
       </section>
 
       {/* Philosophy Section */}
-      <section className="py-32 bg-brand-cream">
+      <section className="py-32 bg-brand-cream/50">
         <div className="container mx-auto px-6 text-center max-w-4xl">
           <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium mb-6 block">Our Philosophy</span>
-          <h2 className="text-4xl md:text-5xl font-headline mb-10 leading-tight">
+          <h2 className="text-4xl md:text-5xl font-headline mb-10 leading-tight text-brand-burgundy">
             An elevated approach to clinical beauty, where every treatment plan is individually curated to achieve natural results.
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mt-20 text-center">
@@ -156,7 +144,7 @@ export default function Home() {
         <div className="container mx-auto px-6">
           <div className="text-center max-w-3xl mx-auto mb-20">
             <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium mb-6 block">Our Team</span>
-            <h2 className="text-4xl md:text-6xl font-headline mb-8 leading-tight">Elevated Expertise</h2>
+            <h2 className="text-4xl md:text-6xl font-headline mb-8 leading-tight text-brand-burgundy">Elevated Expertise</h2>
             <p className="text-muted-foreground leading-relaxed">Led by Lauren Bays, our team of dedicated specialists is committed to providing the highest standard of aesthetic care.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-6xl mx-auto">
@@ -190,7 +178,7 @@ export default function Home() {
       <section className="py-32 bg-white">
         <div className="container mx-auto px-6 text-center">
           <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium mb-6 block">Real Results</span>
-          <h2 className="text-4xl md:text-6xl font-headline mb-16 leading-tight">The Art of Transformation</h2>
+          <h2 className="text-4xl md:text-6xl font-headline mb-16 leading-tight text-brand-burgundy">The Art of Transformation</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16 max-w-5xl mx-auto">
             {galleryItems.map((item) => (
               <div key={item.id} className="relative group overflow-hidden bg-brand-cream">
@@ -247,7 +235,7 @@ export default function Home() {
       {/* Stay Connected CTA */}
       <section className="py-32 bg-brand-cream flex justify-center">
         <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="text-4xl md:text-5xl font-headline mb-6 leading-tight">Elevate Your Skincare Journey</h2>
+          <h2 className="text-4xl md:text-5xl font-headline mb-6 leading-tight text-brand-burgundy">Elevate Your Skincare Journey</h2>
           <p className="text-lg text-muted-foreground mb-12 font-light">Join our exclusive mailing list for the latest treatments, events, and luxury skincare advice.</p>
           <Link href="/stay-connected" className="inline-block px-12 py-6 bg-brand-burgundy text-white uppercase text-xs tracking-[0.3em] font-medium hover:bg-brand-gold transition-all">
             Join Our Community
