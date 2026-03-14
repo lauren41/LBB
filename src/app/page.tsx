@@ -20,20 +20,12 @@ export default function Home() {
               Curated Treatments.<br />Radiant Natural Results.
             </h1>
             
-            {/* White box containing both buttons */}
+            {/* Unified Action Box */}
             <div className="bg-white p-10 md:p-14 inline-block shadow-2xl border border-brand-gold/5 relative">
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-                <Link 
-                  href="/services" 
-                  className="inline-flex items-center justify-center px-12 py-7 border border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-white transition-all text-[11px] font-bold tracking-[0.2em] min-w-[220px]"
-                >
-                  Explore Services
-                </Link>
-                <BookingButton 
-                  label="Book Appointment" 
-                  className="w-full sm:w-auto bg-brand-gold hover:bg-brand-burgundy text-white px-12 py-7 text-[11px] font-bold tracking-[0.2em] min-w-[220px]" 
-                />
-              </div>
+              <BookingButton 
+                label="Explore Services & Book Appointment" 
+                className="bg-brand-gold hover:bg-brand-burgundy text-white px-12 py-7 text-[11px] font-bold tracking-[0.2em] min-w-[280px] md:min-w-[350px]" 
+              />
             </div>
           </div>
         </div>

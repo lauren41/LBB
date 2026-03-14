@@ -5,7 +5,6 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Menu, X } from "lucide-react";
-import BookingButton from "./booking-button";
 import { cn } from "@/lib/utils";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
@@ -80,7 +79,7 @@ export default function Navbar() {
             </div>
           </div>
 
-          {/* Mobile Toggle - Positioned to the right */}
+          {/* Mobile Toggle */}
           <button 
             className="lg:hidden absolute right-6 top-8 p-2 text-brand-burgundy"
             onClick={() => setIsOpen(!isOpen)}
@@ -107,9 +106,6 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
-          <div className="pt-6 w-full">
-            <BookingButton className="w-full py-8 text-sm" />
-          </div>
         </div>
       </div>
     </nav>
