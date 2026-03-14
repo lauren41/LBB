@@ -13,35 +13,40 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="relative h-screen min-h-[700px] flex items-center justify-center overflow-hidden">
+      <section className="relative h-screen min-h-[800px] flex items-center justify-center overflow-hidden">
         {heroImage && (
           <Image 
             src={heroImage}
             alt="Luxury Spa Environment"
             fill
-            className="object-cover brightness-[0.85]"
+            className="object-cover brightness-90"
             priority
             data-ai-hint="luxury medspa"
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-b from-brand-burgundy/20 via-transparent to-brand-cream/40" />
+        <div className="absolute inset-0 bg-brand-burgundy/10" />
         
-        <div className="container mx-auto px-6 relative z-10 text-center text-white">
-          <h4 className="text-xs uppercase tracking-[0.4em] mb-6 opacity-90 animate-fade-in">Where Luxury Meets Results</h4>
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-headline mb-8 leading-[1.1] animate-slide-up">
-            Curated Treatments.<br /><span className="italic">Radiant Results.</span>
-          </h1>
-          <p className="max-w-2xl mx-auto text-lg md:text-xl font-light mb-12 opacity-90 leading-relaxed">
-            Elevated aesthetic care and bespoke wellness experiences in the heart of Sandy Springs.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <BookingButton label="Book Appointment" className="w-full sm:w-auto" />
-            <Link 
-              href="/services" 
-              className="w-full sm:w-auto px-10 py-6 text-xs uppercase tracking-widest border border-white hover:bg-white hover:text-brand-burgundy transition-all"
-            >
-              Explore Services
-            </Link>
+        <div className="container mx-auto px-6 relative z-10 text-center">
+          <div className="bg-white/95 backdrop-blur-sm p-12 md:p-20 max-w-4xl mx-auto shadow-2xl border border-brand-gold/10 animate-fade-in">
+            <h4 className="text-xs uppercase tracking-[0.4em] mb-8 text-brand-rose font-semibold">Where Luxury Meets Results</h4>
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-headline mb-8 leading-[1.1] text-brand-burgundy">
+              Curated Treatments.<br /><span className="italic font-normal">Radiant Results.</span>
+            </h1>
+            <p className="max-w-xl mx-auto text-base md:text-lg text-muted-foreground font-light mb-12 leading-relaxed">
+              Elevated aesthetic care and bespoke wellness experiences in the heart of Sandy Springs.
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+              <BookingButton 
+                label="Book Appointment" 
+                className="w-full sm:w-auto bg-brand-gold hover:bg-brand-burgundy text-white px-12 py-8 text-sm" 
+              />
+              <Link 
+                href="/services" 
+                className="w-full sm:w-auto px-12 py-6 text-[11px] uppercase tracking-[0.2em] border-2 border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-white transition-all font-bold"
+              >
+                Explore Services
+              </Link>
+            </div>
           </div>
         </div>
       </section>
