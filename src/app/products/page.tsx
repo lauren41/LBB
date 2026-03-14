@@ -47,7 +47,7 @@ export default function ProductsPage() {
         </div>
 
         <div className="mt-32 p-16 border-2 border-dashed border-brand-gold/20 text-center bg-white/50">
-          <h2 className="text-3xl font-headline mb-4 italic">Bespoke Skincare Routines</h2>
+          <h2 className="text-3xl font-headline mb-4 italic">Curated Skincare Routines</h2>
           <p className="text-muted-foreground max-w-2xl mx-auto leading-relaxed font-light mb-8">
             Every skin journey begins with a professional analysis. Our providers will help you build a personalized routine using these clinical lines to deliver the results you desire.
           </p>

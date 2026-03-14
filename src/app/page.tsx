@@ -65,7 +65,7 @@ export default function Home() {
               <div className="w-16 h-16 rounded-full bg-brand-taupe/10 flex items-center justify-center mb-6">
                 <Heart className="w-6 h-6 text-brand-taupe" />
               </div>
-              <h3 className="font-headline text-xl mb-4">Bespoke Results</h3>
+              <h3 className="font-headline text-xl mb-4">Curated Results</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">No two faces are alike. We customize every plan to honor your unique beauty.</p>
             </div>
           </div>
