@@ -16,8 +16,8 @@ export default function Home() {
       <section className="relative min-h-[800px] pt-64 pb-20 flex items-center justify-center bg-brand-cream border-b border-brand-gold/10 overflow-hidden">
         <div className="container mx-auto px-6 relative z-10 text-center">
           <div className="max-w-4xl mx-auto animate-fade-in space-y-16">
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-headline leading-[1.1] text-brand-burgundy tracking-tight">
-              Curated Treatments.<br />Radiant Results.
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-headline leading-[1.1] text-brand-burgundy tracking-tight">
+              Curated Treatments.<br />Radiant Natural Results.
             </h1>
             
             {/* White box containing single button */}
