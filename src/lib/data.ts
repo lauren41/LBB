@@ -52,6 +52,14 @@ export const providers = [
     bio: 'Stefanie is passionate about transformative skin treatments and medical-grade skincare that delivers lasting results.',
     specialties: ['Laser Treatments', 'Facials', 'Chemical Peels'],
     image: PlaceHolderImages.find(img => img.id === 'provider-2')?.imageUrl
+  },
+  {
+    id: 'maegan-key',
+    name: 'Maegan Key',
+    title: 'Aesthetician / Laser Practitioner',
+    bio: 'Maegan is an expert Aesthetician and Laser Practitioner dedicated to delivering exceptional results through customized skin treatments and advanced clinical protocols.',
+    specialties: ['Laser Treatments', 'Advanced Skincare'],
+    image: PlaceHolderImages.find(img => img.id === 'provider-maegan')?.imageUrl
   }
 ];
 

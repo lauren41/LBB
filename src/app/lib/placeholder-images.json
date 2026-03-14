@@ -33,9 +33,15 @@
     },
     {
       "id": "provider-2",
-      "description": "Aesthetic Nurse Specialist",
-      "imageUrl": "https://picsum.photos/seed/skincare-specialist-sarah/600/800",
+      "description": "Stefanie Williamson, Aesthetician / Laser Practitioner",
+      "imageUrl": "https://picsum.photos/seed/skincare-specialist-stefanie/600/800",
       "imageHint": "medical portrait"
+    },
+    {
+      "id": "provider-maegan",
+      "description": "Maegan Key, Aesthetician / Laser Practitioner",
+      "imageUrl": "https://picsum.photos/seed/aesthetic-specialist-maegan/600/800",
+      "imageHint": "medical professional"
     },
     {
       "id": "brand-skinbetter",
