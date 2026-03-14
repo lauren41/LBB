@@ -35,18 +35,28 @@ export default function Navbar() {
     )}>
       <div className="container mx-auto px-6">
         <div className="flex flex-col items-center">
-          {/* Centered Large Text Logo */}
-          <Link href="/" className="mb-8 transition-transform duration-500 hover:scale-[1.02]">
+          {/* Centered Brand Identity */}
+          <Link href="/" className="mb-6 transition-transform duration-500 hover:scale-[1.02]">
             <div className="flex flex-col items-center">
+              {/* Monogram Section */}
+              <div className={cn(
+                "flex items-baseline mb-1 transition-all duration-500",
+                scrolled ? "opacity-0 h-0 overflow-hidden" : "opacity-100"
+              )}>
+                <span className="font-headline text-4xl text-brand-gold leading-none">L</span>
+                <span className="font-headline text-4xl text-brand-rose leading-none -ml-1">B</span>
+              </div>
+              
+              {/* Text Logo Section */}
               <span className={cn(
-                "font-headline tracking-tighter uppercase leading-none text-brand-burgundy transition-all duration-500",
-                scrolled ? "text-2xl md:text-3xl" : "text-3xl md:text-5xl"
+                "font-headline tracking-[0.05em] uppercase leading-none text-brand-gold transition-all duration-500",
+                scrolled ? "text-xl md:text-2xl" : "text-2xl md:text-4xl"
               )}>
                 Lauren Bays
               </span>
               <span className={cn(
-                "tracking-[0.5em] uppercase opacity-80 leading-none mt-2 text-brand-rose transition-all duration-500",
-                scrolled ? "text-[8px]" : "text-[10px] md:text-xs"
+                "tracking-[0.4em] uppercase font-light leading-none mt-2 text-brand-gold transition-all duration-500",
+                scrolled ? "text-[7px]" : "text-[9px] md:text-[11px]"
               )}>
                 Beauty
               </span>
@@ -60,7 +70,7 @@ export default function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="text-[10px] uppercase tracking-[0.25em] font-medium hover:text-brand-rose transition-colors whitespace-nowrap"
+                  className="text-[10px] uppercase tracking-[0.25em] font-medium text-brand-gold hover:text-brand-burgundy transition-colors whitespace-nowrap"
                 >
                   {link.label}
                 </Link>
@@ -70,7 +80,7 @@ export default function Navbar() {
 
           {/* Mobile Toggle */}
           <button 
-            className="lg:hidden absolute right-6 top-8 p-2 text-brand-burgundy"
+            className="lg:hidden absolute right-6 top-8 p-2 text-brand-gold"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle Menu"
           >
@@ -90,7 +100,7 @@ export default function Navbar() {
               key={link.href}
               href={link.href}
               onClick={() => setIsOpen(false)}
-              className="text-lg font-headline uppercase tracking-widest text-brand-burgundy"
+              className="text-lg font-headline uppercase tracking-widest text-brand-gold"
             >
               {link.label}
             </Link>

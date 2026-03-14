@@ -10,9 +10,17 @@ export default function Footer() {
       <div className="container mx-auto px-6">
         <div className="flex flex-col items-center mb-20">
           <Link href="/" className="mb-10 transition-opacity hover:opacity-80">
-            <div className="flex flex-col items-center text-white">
-              <span className="text-3xl font-headline tracking-tighter uppercase leading-none">Lauren Bays</span>
-              <span className="text-xs tracking-[0.4em] uppercase opacity-80 leading-none mt-2">Beauty</span>
+            <div className="flex flex-col items-center">
+              {/* Monogram */}
+              <div className="flex items-baseline mb-2">
+                <span className="font-headline text-3xl text-brand-gold leading-none">L</span>
+                <span className="font-headline text-3xl text-brand-rose leading-none -ml-1">B</span>
+              </div>
+              {/* Text */}
+              <div className="flex flex-col items-center">
+                <span className="text-2xl font-headline tracking-widest uppercase leading-none text-brand-gold">Lauren Bays</span>
+                <span className="text-[8px] tracking-[0.4em] uppercase text-brand-gold leading-none mt-2">Beauty</span>
+              </div>
             </div>
           </Link>
           <div className="flex space-x-8">
