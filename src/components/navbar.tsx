@@ -77,9 +77,6 @@ export default function Navbar() {
                   {link.label}
                 </Link>
               ))}
-              <div className="pl-6 border-l border-brand-gold/20">
-                <BookingButton size="sm" className="px-6 py-4 bg-brand-gold text-white hover:bg-brand-burgundy" />
-              </div>
             </div>
           </div>
 

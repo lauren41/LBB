@@ -20,19 +20,13 @@ export default function Home() {
               Curated Treatments.<br />Radiant Results.
             </h1>
             
-            {/* White box containing buttons */}
+            {/* White box containing single button */}
             <div className="bg-white p-12 md:p-16 inline-block shadow-2xl border border-brand-gold/5 relative">
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-8">
+              <div className="flex items-center justify-center">
                 <BookingButton 
                   label="Book Appointment" 
-                  className="w-full sm:w-auto bg-brand-gold hover:bg-brand-burgundy text-white px-14 py-8 text-[11px] font-bold tracking-[0.2em]" 
+                  className="w-full sm:w-auto bg-brand-gold hover:bg-brand-burgundy text-white px-16 py-8 text-[11px] font-bold tracking-[0.2em] min-w-[280px]" 
                 />
-                <Link 
-                  href="/services" 
-                  className="w-full sm:w-auto px-14 py-6 text-[11px] uppercase tracking-[0.2em] bg-brand-gold text-white hover:bg-brand-burgundy transition-all font-bold flex items-center justify-center h-[64px]"
-                >
-                  Explore Services
-                </Link>
               </div>
             </div>
           </div>
@@ -210,28 +204,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Instagram / Social Feed Placeholder */}
-      <section className="py-32 bg-brand-cream/50 border-y border-brand-gold/10 overflow-hidden">
-        <div className="container mx-auto px-6 text-center">
-          <Link href="https://instagram.com/laurenbaysbeauty" className="inline-flex items-center gap-3 text-brand-burgundy hover:text-brand-rose transition-colors mb-12">
-            <InstagramIcon className="w-6 h-6" />
-            <span className="text-xl font-headline tracking-wide italic">@laurenbaysbeauty</span>
-          </Link>
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-            {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="relative aspect-square bg-white border border-brand-gold/10 opacity-70 hover:opacity-100 transition-opacity cursor-pointer overflow-hidden">
-                <Image 
-                  src={`https://picsum.photos/seed/insta${i}/400/400`} 
-                  alt={`Instagram Post ${i}`} 
-                  fill 
-                  className="object-cover"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Stay Connected CTA */}
       <section className="py-32 bg-brand-cream flex justify-center">
         <div className="max-w-4xl mx-auto px-6 text-center">
@@ -243,26 +215,5 @@ export default function Home() {
         </div>
       </section>
     </div>
-  );
-}
-
-function InstagramIcon({ className }: { className?: string }) {
-  return (
-    <svg 
-      xmlns="http://www.w3.org/2000/svg" 
-      width="24" 
-      height="24" 
-      viewBox="0 0 24 24" 
-      fill="none" 
-      stroke="currentColor" 
-      strokeWidth="2" 
-      strokeLinecap="round" 
-      strokeLinejoin="round" 
-      className={className}
-    >
-      <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
-    </svg>
   );
 }
