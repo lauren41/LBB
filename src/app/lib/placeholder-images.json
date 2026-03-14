@@ -4,7 +4,7 @@
     {
       "id": "logo",
       "description": "Lauren Bays Beauty Logo",
-      "imageUrl": "/logo.png",
+      "imageUrl": "https://picsum.photos/seed/lauren-bays-beauty-logo/600/300",
       "imageHint": "spa logo"
     },
     {
@@ -46,7 +46,7 @@
     {
       "id": "brand-skinbetter",
       "description": "skinbetter Science Product Line",
-      "imageUrl": "/brand-skinbetter.png",
+      "imageUrl": "https://picsum.photos/seed/skinbetter-science-skincare/600/600",
       "imageHint": "clinical skincare"
     },
     {
@@ -64,19 +64,19 @@
     {
       "id": "brand-revision",
       "description": "Revision Skincare branding",
-      "imageUrl": "https://picsum.photos/seed/revision-skincare/600/600",
+      "imageUrl": "https://picsum.photos/seed/revision-skincare-clinical/600/600",
       "imageHint": "anti-aging cream"
     },
     {
       "id": "brand-obagi",
       "description": "Obagi branding",
-      "imageUrl": "https://picsum.photos/seed/obagi-medical/600/600",
+      "imageUrl": "https://picsum.photos/seed/obagi-medical-skincare/600/600",
       "imageHint": "dermatology product"
     },
     {
       "id": "brand-plated",
       "description": "Plated Skin Science branding",
-      "imageUrl": "https://picsum.photos/seed/plated-exosome/600/600",
+      "imageUrl": "https://picsum.photos/seed/plated-exosome-serum/600/600",
       "imageHint": "exosome skincare"
     },
     {
