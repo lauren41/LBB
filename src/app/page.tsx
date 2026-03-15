@@ -16,8 +16,8 @@ export default function Home() {
       <section className="relative min-h-[700px] pt-64 pb-20 flex items-center justify-center bg-brand-cream border-b border-brand-gold/10 overflow-hidden">
         <div className="container mx-auto px-6 relative z-10 text-center">
           <div className="max-w-4xl mx-auto animate-fade-in space-y-12">
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-headline leading-[1.2] text-brand-navy tracking-tight">
-              Curated Treatments.<br />Radiant Natural Results.
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-headline leading-[1.2] text-brand-navy tracking-tight text-center">
+              Elevated Aesthetic Care.
             </h1>
             
             {/* Unified Action Box */}
@@ -72,7 +72,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Added Our Story / Philosophy Narrative Section */}
+      {/* Our Story Section */}
       <section className="py-32 bg-white">
         <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
           <div className="relative h-[600px] w-full group">
@@ -108,7 +108,9 @@ export default function Home() {
           <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
             <div className="max-w-xl">
               <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium mb-4 block">Services</span>
-              <h2 className="text-4xl md:text-6xl font-headline leading-tight">Curated Care for Every Concern</h2>
+              <h2 className="text-4xl md:text-6xl font-headline leading-tight">
+                Curated Treatments.<br />Radiant Natural Results.
+              </h2>
             </div>
             <Link href="/services" className="text-xs uppercase tracking-widest border-b border-brand-rose text-brand-rose hover:text-brand-navy transition-all pb-1 mb-2">
               View All Services
