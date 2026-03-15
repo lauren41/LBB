@@ -37,7 +37,7 @@ export default function Navbar() {
         <div className="flex items-center justify-between">
           {/* Logo on the Left */}
           <Link href="/" className="transition-transform duration-500 hover:scale-[1.02] flex items-center">
-            <div className="flex flex-col items-start">
+            <div className="flex flex-col items-center">
               {/* Monogram Section - Significantly Larger */}
               <div className={cn(
                 "flex items-baseline mb-1 transition-all duration-500",
@@ -48,18 +48,20 @@ export default function Navbar() {
               </div>
               
               {/* Text Logo Section */}
-              <span className={cn(
-                "font-headline tracking-[0.05em] uppercase leading-none text-brand-rose transition-all duration-500",
-                scrolled ? "text-lg md:text-xl" : "text-xl md:text-2xl"
-              )}>
-                Lauren Bays
-              </span>
-              <span className={cn(
-                "tracking-[0.4em] uppercase font-light leading-none mt-1 text-brand-rose/60 transition-all duration-500",
-                scrolled ? "text-[6px]" : "text-[8px] md:text-[10px]"
-              )}>
-                Beauty
-              </span>
+              <div className="flex flex-col items-center">
+                <span className={cn(
+                  "font-headline tracking-[0.05em] uppercase leading-none text-brand-rose transition-all duration-500",
+                  scrolled ? "text-lg md:text-xl" : "text-xl md:text-2xl"
+                )}>
+                  Lauren Bays
+                </span>
+                <span className={cn(
+                  "tracking-[0.4em] uppercase font-light leading-none mt-1 text-brand-rose/60 transition-all duration-500",
+                  scrolled ? "text-[6px]" : "text-[8px] md:text-[10px]"
+                )}>
+                  Beauty
+                </span>
+              </div>
             </div>
           </Link>
 
