@@ -65,7 +65,7 @@ export default function Home() {
             <div className="max-w-xl">
               <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium mb-4 block">Treatments</span>
               <h2 className="text-4xl md:text-6xl font-headline leading-tight text-brand-navy">
-                Curated Treatments.<br />Radiant Natural Results.
+                Featured Treatments
               </h2>
             </div>
             <Link href="/services" className="text-xs uppercase tracking-widest border-b border-brand-rose text-brand-rose hover:text-brand-navy transition-all pb-1 mb-2">
