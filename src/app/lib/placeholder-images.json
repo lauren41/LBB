@@ -3,27 +3,45 @@
   "placeholderImages": [
     {
       "id": "hero-lifestyle",
-      "description": "Luxury spa environment with soft lighting",
-      "imageUrl": "https://picsum.photos/seed/spa-serenity-interior/1920/1080",
-      "imageHint": "luxury spa"
+      "description": "Luxury spa environment with soft spring lighting and flowers",
+      "imageUrl": "https://picsum.photos/seed/spring-spa-serenity/1920/1080",
+      "imageHint": "spring spa"
     },
     {
       "id": "service-injectables",
-      "description": "Professional cosmetic treatment",
-      "imageUrl": "https://picsum.photos/seed/aesthetic-clinic-treatment/800/600",
-      "imageHint": "cosmetic treatment"
+      "description": "Natural aesthetic treatment in a bright spring clinic",
+      "imageUrl": "https://picsum.photos/seed/spring-aesthetic-treatment/800/600",
+      "imageHint": "spring clinic"
     },
     {
       "id": "service-facial",
-      "description": "Relaxing high-end facial treatment",
-      "imageUrl": "https://picsum.photos/seed/medspa-skincare-facial/800/600",
-      "imageHint": "facial treatment"
+      "description": "Refreshing spring-themed clinical facial",
+      "imageUrl": "https://picsum.photos/seed/spring-facial-treatment/800/600",
+      "imageHint": "spring facial"
     },
     {
       "id": "service-laser",
-      "description": "Advanced laser skin therapy",
-      "imageUrl": "https://picsum.photos/seed/laser-skin-rejuvenation/800/600",
-      "imageHint": "laser therapy"
+      "description": "Advanced skin renewal therapy",
+      "imageUrl": "https://picsum.photos/seed/laser-skin-rejuvenation-spring/800/600",
+      "imageHint": "skin therapy"
+    },
+    {
+      "id": "service-hydrafacial",
+      "description": "Hydrafacial treatment for spring glow",
+      "imageUrl": "https://picsum.photos/seed/spring-hydrafacial/800/600",
+      "imageHint": "hydrating facial"
+    },
+    {
+      "id": "service-microneedling",
+      "description": "SkinPen Microneedling session",
+      "imageUrl": "https://picsum.photos/seed/spring-microneedling/800/600",
+      "imageHint": "microneedling"
+    },
+    {
+      "id": "service-lips",
+      "description": "Lip blushing results",
+      "imageUrl": "https://picsum.photos/seed/spring-lip-blushing/800/600",
+      "imageHint": "beauty lips"
     },
     {
       "id": "provider-1",
@@ -90,12 +108,6 @@
       "description": "Before and After - Skin Rejuvenation",
       "imageUrl": "https://picsum.photos/seed/skin-texture-improvement/800/800",
       "imageHint": "skin results"
-    },
-    {
-      "id": "team-photo-contact",
-      "description": "Lauren Bays Beauty team photo",
-      "imageUrl": "https://storage.googleapis.com/tag-and-search-dev-studio-images/nextn-1740955938837-1.png",
-      "imageHint": "team photo"
     }
   ]
 }

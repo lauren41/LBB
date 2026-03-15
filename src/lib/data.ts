@@ -9,7 +9,7 @@ export const services = [
     price: 'Starting at $325',
     description: 'The ultimate Hydrafacial experience. Includes detoxification via lymphatic drainage, deep cleansing, and personalized boosters to target specific concerns.',
     benefits: ['Lymphatic Drainage', 'Custom Booster', 'LED Light Therapy'],
-    image: PlaceHolderImages.find(img => img.id === 'service-facial')?.imageUrl
+    image: PlaceHolderImages.find(img => img.id === 'service-hydrafacial')?.imageUrl
   },
   {
     id: 'deluxe-hydrafacial',
@@ -18,7 +18,7 @@ export const services = [
     price: 'Starting at $275',
     description: 'An invigorating treatment that includes all the essentials of the Signature Hydrafacial while addressing specific skin concerns through specialized boosters.',
     benefits: ['Custom Booster', 'LED Light Therapy', 'Deep Hydration'],
-    image: PlaceHolderImages.find(img => img.id === 'service-facial')?.imageUrl
+    image: PlaceHolderImages.find(img => img.id === 'service-hydrafacial')?.imageUrl
   },
   {
     id: 'custom-facial',
@@ -36,7 +36,7 @@ export const services = [
     price: 'Starting at $600',
     description: 'A semi-permanent cosmetic tattoo that enhances the natural color and shape of your lips, providing a soft, tinted appearance and defining the vermillion border.',
     benefits: ['Enhanced Color', 'Defined Shape', 'Long-lasting Result'],
-    image: PlaceHolderImages.find(img => img.id === 'gallery-ba-1')?.imageUrl
+    image: PlaceHolderImages.find(img => img.id === 'service-lips')?.imageUrl
   },
   {
     id: 'ombre-brows',
@@ -72,7 +72,7 @@ export const services = [
     price: 'Starting at $350',
     description: 'The first FDA-cleared microneedling device to treat acne scars and fine lines by stimulating natural collagen production.',
     benefits: ['Collagen Induction', 'Scar Reduction', 'Safe for All Tones'],
-    image: PlaceHolderImages.find(img => img.id === 'service-facial')?.imageUrl
+    image: PlaceHolderImages.find(img => img.id === 'service-microneedling')?.imageUrl
   },
   {
     id: 'bbl-hero',
