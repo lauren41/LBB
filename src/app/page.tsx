@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Sparkles, ShieldCheck, Heart } from "lucide-react";
@@ -9,7 +10,7 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       {/* Hero Section - Philosophy Focus */}
-      <section className="relative min-h-[600px] pt-72 pb-24 flex flex-col items-center justify-center bg-brand-cream border-b border-brand-gold/10 overflow-hidden">
+      <section className="relative min-h-[600px] pt-80 pb-24 flex flex-col items-center justify-center bg-brand-cream border-b border-brand-gold/10 overflow-hidden">
         <div className="container mx-auto px-6 relative z-10 text-center">
           <div className="max-w-4xl mx-auto animate-fade-in space-y-12">
             <div className="space-y-6">
@@ -47,7 +48,7 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Quote Box - Now Under Values */}
+        {/* Quote Box */}
         <div className="container mx-auto px-6 mt-20 relative z-10 text-center">
           <div className="p-8 border-l-2 border-brand-gold bg-white italic font-headline text-xl text-brand-navy leading-relaxed max-w-2xl mx-auto shadow-sm">
             "True beauty isn't about perfection; it's about the confidence that comes from feeling your best in your own skin."
@@ -62,10 +63,10 @@ export default function Home() {
             <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium mb-6 block">Our Team</span>
             <h2 className="text-4xl md:text-6xl font-headline mb-8 leading-tight text-brand-navy">Elevated Expertise</h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
             {providers.map((provider) => (
-              <div key={provider.id} className="flex flex-col md:flex-row gap-8 items-center md:items-start text-center md:text-left p-8 bg-white shadow-sm border border-brand-rose/30">
-                <div className="relative w-48 h-64 flex-shrink-0">
+              <div key={provider.id} className="flex flex-col gap-6 p-8 bg-white shadow-sm border border-brand-rose/30">
+                <div className="relative w-full aspect-[4/5] flex-shrink-0">
                   {provider.image && (
                     <Image 
                       src={provider.image} 
@@ -75,11 +76,11 @@ export default function Home() {
                     />
                   )}
                 </div>
-                <div className="flex flex-col justify-center h-full">
+                <div className="flex flex-col">
                   <h3 className="text-2xl font-headline mb-1">{provider.name}</h3>
                   <p className="text-xs uppercase tracking-widest text-brand-rose font-medium mb-4">{provider.title}</p>
                   <p className="text-sm text-muted-foreground mb-6 leading-relaxed line-clamp-3">{provider.bio}</p>
-                  <Link href="/providers" className="text-[10px] uppercase tracking-widest font-bold flex items-center gap-2 hover:text-brand-gold">
+                  <Link href="/providers" className="text-[10px] uppercase tracking-widest font-bold flex items-center gap-2 hover:text-brand-gold mt-auto">
                     View Full Bio <ArrowRight className="w-3 h-3" />
                   </Link>
                 </div>

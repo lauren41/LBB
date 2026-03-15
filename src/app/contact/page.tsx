@@ -34,10 +34,10 @@ export default function ContactPage() {
                   Text: 678.929.9090
                 </p>
               </div>
-              <div className="p-4 md:p-5 bg-white shadow-sm border border-brand-gold/10 overflow-hidden">
+              <div className="px-3 py-5 md:px-4 bg-white shadow-sm border border-brand-gold/10 overflow-hidden">
                 <Mail className="w-6 h-6 text-brand-taupe mb-4" />
                 <h3 className="text-xs uppercase tracking-widest font-bold mb-4">Email</h3>
-                <p className="text-sm leading-relaxed text-muted-foreground truncate" title="info@laurenbaysbeauty.com">
+                <p className="text-[13px] leading-relaxed text-muted-foreground break-all" title="info@laurenbaysbeauty.com">
                   info@laurenbaysbeauty.com
                 </p>
               </div>
