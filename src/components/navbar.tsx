@@ -71,7 +71,7 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-[10px] uppercase tracking-[0.25em] font-medium text-brand-gold hover:text-brand-navy transition-colors whitespace-nowrap"
+                className="text-[10px] uppercase tracking-[0.25em] font-medium text-brand-rose hover:text-brand-gold transition-colors whitespace-nowrap"
               >
                 {link.label}
               </Link>
@@ -80,7 +80,7 @@ export default function Navbar() {
 
           {/* Mobile Toggle */}
           <button 
-            className="lg:hidden p-2 text-brand-gold"
+            className="lg:hidden p-2 text-brand-rose"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle Menu"
           >
@@ -100,7 +100,7 @@ export default function Navbar() {
               key={link.href}
               href={link.href}
               onClick={() => setIsOpen(false)}
-              className="text-lg font-headline uppercase tracking-widest text-brand-gold"
+              className="text-lg font-headline uppercase tracking-widest text-brand-rose hover:text-brand-gold transition-colors"
             >
               {link.label}
             </Link>
