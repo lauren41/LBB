@@ -31,38 +31,19 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-16 border-y border-white/10 py-16 text-center md:text-left">
-          <div className="space-y-6">
-            <h4 className="text-white font-headline text-lg uppercase tracking-wider italic">Philosophy</h4>
-            <p className="text-sm leading-relaxed font-light">
-              An elevated approach to clinical beauty, where every treatment plan is individually curated to achieve natural results.
-            </p>
-          </div>
-
-          <div className="space-y-6">
-            <h4 className="text-white font-headline text-lg uppercase tracking-wider italic">Navigation</h4>
-            <ul className="grid grid-cols-2 gap-4 text-[10px] uppercase tracking-[0.2em] font-medium">
-              <li><Link href="/" className="hover:text-brand-gold transition-colors">Home</Link></li>
-              <li><Link href="/services" className="hover:text-brand-gold transition-colors">Treatments</Link></li>
-              <li><Link href="/gallery" className="hover:text-brand-gold transition-colors">Before & After</Link></li>
-              <li><Link href="/ai-advisor" className="hover:text-brand-gold transition-colors">Treatment Advisor</Link></li>
-              <li><Link href="/products" className="hover:text-brand-gold transition-colors">Products</Link></li>
-              <li><Link href="/contact" className="hover:text-brand-gold transition-colors">Contact</Link></li>
-            </ul>
-          </div>
-
-          <div className="space-y-6">
+        <div className="border-y border-white/10 py-16">
+          <div className="max-w-xs mx-auto text-center space-y-6">
             <h4 className="text-white font-headline text-lg uppercase tracking-wider italic">Contact</h4>
             <ul className="space-y-4 text-sm font-light">
-              <li className="flex items-start justify-center md:justify-start space-x-3">
+              <li className="flex items-start justify-center space-x-3">
                 <MapPin className="w-4 h-4 mt-0.5 text-brand-gold flex-shrink-0" />
                 <span>4840 Roswell Rd E-250<br />Atlanta, GA 30342</span>
               </li>
-              <li className="flex items-center justify-center md:justify-start space-x-3">
+              <li className="flex items-center justify-center space-x-3">
                 <Phone className="w-4 h-4 text-brand-gold flex-shrink-0" />
                 <span>678.929.0889</span>
               </li>
-              <li className="flex items-center justify-center md:justify-start space-x-3">
+              <li className="flex items-center justify-center space-x-3">
                 <Mail className="w-4 h-4 text-brand-gold flex-shrink-0" />
                 <span>info@laurenbaysbeauty.com</span>
               </li>
