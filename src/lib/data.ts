@@ -43,11 +43,11 @@ export const services = [
     image: PlaceHolderImages.find(img => img.id === 'service-facial')?.imageUrl
   },
   {
-    id: 'chemical-peels',
+    id: 'biorepeel',
     category: 'Skin Rejuvenation',
-    title: 'Clinical Chemical Peels',
-    description: 'Medical-grade exfoliants tailored to your skin concerns, from congestion to hyperpigmentation and fine lines.',
-    benefits: ['Deep exfoliation', 'Cellular turnover', 'Clarifying results'],
+    title: 'BioRePeel Blue',
+    description: 'An innovative peel treatment that uses biphasic technology to provide bio-stimulation and revitalization without the traditional peeling downtime.',
+    benefits: ['Instant glow', 'No downtime', 'Improves texture'],
     image: PlaceHolderImages.find(img => img.id === 'service-facial')?.imageUrl
   },
   {
