@@ -4,6 +4,7 @@
 import Image from "next/image";
 import { galleryItems } from "@/lib/data";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
+import { Badge } from "@/components/ui/badge";
 
 export default function GalleryPage() {
   return (
@@ -14,13 +15,13 @@ export default function GalleryPage() {
           <h1 className="text-4xl md:text-6xl font-headline mb-8 leading-tight">The Art of Transformation</h1>
         </div>
 
-        {/* Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* Results Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
           {galleryItems.map((item) => (
             <Dialog key={item.id}>
               <DialogTrigger asChild>
-                <div className="group cursor-pointer bg-white overflow-hidden border border-brand-gold/10 hover:border-brand-gold/30 transition-all shadow-sm">
-                  <div className="relative aspect-square overflow-hidden">
+                <div className="group cursor-pointer bg-white overflow-hidden border border-brand-gold/10 hover:border-brand-gold/30 transition-all shadow-lg">
+                  <div className="relative aspect-[16/9] overflow-hidden">
                     {item.image && (
                       <Image 
                         src={item.image} 
@@ -29,17 +30,22 @@ export default function GalleryPage() {
                         className="object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                     )}
-                    <div className="absolute inset-0 bg-brand-navy/10 group-hover:bg-brand-navy/0 transition-colors" />
+                    <div className="absolute top-4 left-4">
+                      <Badge className="bg-brand-navy/80 hover:bg-brand-navy text-white rounded-none px-4 py-1 uppercase tracking-widest text-[8px] border-none">
+                        Before & After
+                      </Badge>
+                    </div>
+                    <div className="absolute inset-0 bg-brand-navy/5 group-hover:bg-transparent transition-colors" />
                   </div>
-                  <div className="p-8">
-                    <span className="text-[10px] uppercase tracking-widest text-brand-rose font-medium block mb-2">{item.category}</span>
-                    <h3 className="text-xl font-headline mb-3">{item.title}</h3>
-                    <p className="text-xs text-muted-foreground leading-relaxed italic line-clamp-2">{item.description}</p>
+                  <div className="p-8 text-center">
+                    <span className="text-[10px] uppercase tracking-widest text-brand-rose font-bold block mb-2">{item.category}</span>
+                    <h3 className="text-2xl font-headline mb-4 text-brand-navy">{item.title}</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed italic font-light">{item.description}</p>
                   </div>
                 </div>
               </DialogTrigger>
-              <DialogContent className="max-w-4xl p-0 bg-transparent border-none">
-                <div className="relative aspect-square w-full">
+              <DialogContent className="max-w-5xl p-0 bg-transparent border-none">
+                <div className="relative aspect-[16/9] w-full bg-black">
                   {item.image && (
                     <Image 
                       src={item.image} 
@@ -49,12 +55,21 @@ export default function GalleryPage() {
                     />
                   )}
                 </div>
-                <div className="bg-brand-cream/95 p-8 mt-4">
-                  <h2 className="text-3xl font-headline mb-2">{item.title}</h2>
-                  <p className="text-sm text-muted-foreground mb-6">{item.description}</p>
-                  <p className="text-[10px] text-brand-navy/60 uppercase tracking-widest font-bold">
-                    Disclaimer: Individual results may vary. A consultation is recommended to determine the most appropriate treatment plan.
-                  </p>
+                <div className="bg-brand-cream/95 p-10 mt-4 border-l-4 border-brand-gold">
+                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div>
+                      <span className="text-[10px] uppercase tracking-widest text-brand-rose font-bold block mb-1">{item.category}</span>
+                      <h2 className="text-3xl font-headline text-brand-navy">{item.title}</h2>
+                    </div>
+                    <p className="text-sm text-muted-foreground max-w-md italic font-light">
+                      {item.description}
+                    </p>
+                  </div>
+                  <div className="mt-8 pt-6 border-t border-brand-gold/20">
+                    <p className="text-[9px] text-brand-navy/60 uppercase tracking-widest font-bold">
+                      Disclaimer: Individual results may vary. A consultation is recommended to determine the most appropriate treatment plan for your unique needs.
+                    </p>
+                  </div>
                 </div>
               </DialogContent>
             </Dialog>
@@ -62,8 +77,8 @@ export default function GalleryPage() {
         </div>
 
         <div className="mt-24 p-12 bg-brand-navy/5 border border-brand-gold/20 text-center max-w-4xl mx-auto">
-          <p className="text-xs italic text-muted-foreground leading-relaxed">
-            "Individual results may vary. A consultation with our experts is recommended to determine the most appropriate treatment plan for your unique needs and expectations."
+          <p className="text-xs italic text-muted-foreground leading-relaxed font-light">
+            "Every face is unique. Our clinical expertise ensures your results are as natural as they are beautiful."
           </p>
         </div>
       </div>
