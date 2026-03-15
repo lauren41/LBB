@@ -11,11 +11,11 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       {/* Hero Section - Philosophy Focus */}
-      <section className="relative min-h-[800px] pt-48 pb-24 flex items-center justify-center bg-brand-cream border-b border-brand-gold/10 overflow-hidden">
+      <section className="relative min-h-[600px] pt-48 pb-24 flex items-center justify-center bg-brand-cream border-b border-brand-gold/10 overflow-hidden">
         <div className="container mx-auto px-6 relative z-10 text-center">
           <div className="max-w-4xl mx-auto animate-fade-in space-y-12">
             <div className="space-y-6">
-              <h1 className="text-2xl md:text-3xl lg:text-4xl font-headline leading-[1.2] text-brand-navy italic tracking-tight text-center">
+              <h1 className="text-xl md:text-2xl lg:text-3xl font-headline leading-[1.4] text-brand-navy italic tracking-tight text-center max-w-3xl mx-auto">
                 An elevated approach to clinical beauty, where every treatment plan is individually curated to achieve natural results.
               </h1>
               <p className="text-lg leading-relaxed text-muted-foreground font-light max-w-2xl mx-auto">
