@@ -27,22 +27,6 @@ export const services = [
     image: PlaceHolderImages.find(img => img.id === 'service-facial')?.imageUrl
   },
   {
-    id: 'vi-peel',
-    category: 'Chemical Peels',
-    title: 'VI Peel®',
-    description: 'A medium-depth chemical peel that penetrates the dermis to address fine lines, wrinkles, acne, and hyperpigmentation with minimal downtime.',
-    benefits: ['Corrects Pigment', 'Smooths Texture', 'Anti-Aging'],
-    image: PlaceHolderImages.find(img => img.id === 'service-facial')?.imageUrl
-  },
-  {
-    id: 'biorepeel',
-    category: 'Chemical Peels',
-    title: 'BioRePeel Blue',
-    description: 'An innovative, biphasic peel that provides bio-stimulation and revitalization without the traditional peeling downtime. Perfect for instant luminosity.',
-    benefits: ['No Downtime', 'Instant Glow', 'Improved Texture'],
-    image: PlaceHolderImages.find(img => img.id === 'service-facial')?.imageUrl
-  },
-  {
     id: 'lip-blushing',
     category: 'Lips & Brows',
     title: 'Lip Blushing',
@@ -59,12 +43,20 @@ export const services = [
     image: PlaceHolderImages.find(img => img.id === 'gallery-ba-2')?.imageUrl
   },
   {
-    id: 'moxi',
-    category: 'Lasers',
-    title: 'MOXI™ Laser',
-    description: 'A gentle but powerful fractionated laser designed to improve skin texture and correct initial signs of sun damage. Suitable for all skin types year-round.',
-    benefits: ['Refines Texture', 'Brightens Tone', 'Low Downtime'],
-    image: PlaceHolderImages.find(img => img.id === 'service-laser')?.imageUrl
+    id: 'vi-peel',
+    category: 'Chemical Peels',
+    title: 'VI Peel®',
+    description: 'A medium-depth chemical peel that penetrates the dermis to address fine lines, wrinkles, acne, and hyperpigmentation with minimal downtime.',
+    benefits: ['Corrects Pigment', 'Smooths Texture', 'Anti-Aging'],
+    image: PlaceHolderImages.find(img => img.id === 'service-facial')?.imageUrl
+  },
+  {
+    id: 'biorepeel',
+    category: 'Chemical Peels',
+    title: 'BioRePeel Blue',
+    description: 'An innovative, biphasic peel that provides bio-stimulation and revitalization without the traditional peeling downtime. Perfect for instant luminosity.',
+    benefits: ['No Downtime', 'Instant Glow', 'Improved Texture'],
+    image: PlaceHolderImages.find(img => img.id === 'service-facial')?.imageUrl
   },
   {
     id: 'bbl-hero',
@@ -72,6 +64,14 @@ export const services = [
     title: 'BBL® HERO™',
     description: 'The world’s most powerful IPL device. Effectively treats pigment, sun damage, and redness with unmatched speed and comfort.',
     benefits: ['Evens Skin Tone', 'Reduces Redness', 'Full Body Capability'],
+    image: PlaceHolderImages.find(img => img.id === 'service-laser')?.imageUrl
+  },
+  {
+    id: 'moxi',
+    category: 'Lasers',
+    title: 'MOXI™ Laser',
+    description: 'A gentle but powerful fractionated laser designed to improve skin texture and correct initial signs of sun damage. Suitable for all skin types year-round.',
+    benefits: ['Refines Texture', 'Brightens Tone', 'Low Downtime'],
     image: PlaceHolderImages.find(img => img.id === 'service-laser')?.imageUrl
   },
   {
