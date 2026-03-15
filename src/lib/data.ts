@@ -43,6 +43,22 @@ export const services = [
     image: PlaceHolderImages.find(img => img.id === 'service-facial')?.imageUrl
   },
   {
+    id: 'lip-blushing',
+    category: 'Lips & Brows',
+    title: 'Lip Blushing',
+    description: 'A semi-permanent cosmetic tattoo that enhances the natural color and shape of your lips, providing a soft, tinted appearance and defining the vermillion border.',
+    benefits: ['Enhanced Color', 'Defined Shape', 'Long-lasting Result'],
+    image: PlaceHolderImages.find(img => img.id === 'gallery-ba-1')?.imageUrl
+  },
+  {
+    id: 'ombre-brows',
+    category: 'Lips & Brows',
+    title: 'Ombre Powder Brows',
+    description: 'A semi-permanent brow technique that creates a soft, misty, powdered effect similar to wearing brow makeup. Ideal for all skin types.',
+    benefits: ['Defined Brows', 'Soft Makeup Look', 'Smudge-proof'],
+    image: PlaceHolderImages.find(img => img.id === 'gallery-ba-2')?.imageUrl
+  },
+  {
     id: 'moxi',
     category: 'Laser Treatments',
     title: 'MOXI™ Laser',
