@@ -1,5 +1,4 @@
-
-"use client";
+'use client';
 
 import Link from "next/link";
 import { Instagram, MapPin, Phone, Mail } from "lucide-react";
@@ -55,7 +54,6 @@ export default function Footer() {
           <p>&copy; {new Date().getFullYear()} Lauren Bays Beauty. All Rights Reserved.</p>
           <div className="flex space-x-8 mt-6 md:mt-0">
             <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
           </div>
         </div>
       </div>
