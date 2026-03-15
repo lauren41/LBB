@@ -22,7 +22,7 @@ export default function BookingButton({ label = "Book Appointment", className, v
       onClick={handleBooking}
       className={cn(
         "font-medium tracking-wide uppercase text-xs px-8 py-6 rounded-none transition-all",
-        variant === "default" ? "bg-brand-rose hover:bg-brand-gold text-white" : "",
+        variant === "default" ? "bg-brand-navy hover:bg-brand-gold text-white" : "",
         className
       )}
       variant={variant}
