@@ -1,4 +1,3 @@
-
 import { MapPin, Phone, Mail, Instagram, Clock } from "lucide-react";
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -27,9 +26,10 @@ export default function ContactPage() {
               </div>
               <div className="p-8 bg-white shadow-sm border border-brand-gold/10">
                 <Phone className="w-6 h-6 text-brand-gold mb-4" />
-                <h3 className="text-xs uppercase tracking-widest font-bold mb-4">Call Us</h3>
+                <h3 className="text-xs uppercase tracking-widest font-bold mb-4">Call or Text</h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">
-                  678.929.0889
+                  Call: 678.929.0889<br />
+                  Text: 678.929.9090
                 </p>
               </div>
               <div className="p-8 bg-white shadow-sm border border-brand-gold/10">

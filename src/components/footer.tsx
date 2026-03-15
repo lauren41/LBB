@@ -40,7 +40,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center justify-center space-x-3">
                 <Phone className="w-4 h-4 text-brand-gold flex-shrink-0" />
-                <span>678.929.0889</span>
+                <span>678.929.0889 (Call) / 678.929.9090 (Text)</span>
               </li>
               <li className="flex items-center justify-center space-x-3">
                 <Mail className="w-4 h-4 text-brand-gold flex-shrink-0" />

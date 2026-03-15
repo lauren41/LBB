@@ -1,4 +1,3 @@
-
 import { Mail, MapPin, Phone } from "lucide-react";
 
 export default function PrivacyPolicyPage() {
@@ -95,7 +94,7 @@ export default function PrivacyPolicyPage() {
                 </div>
                 <div className="flex items-center gap-3">
                   <Phone className="w-4 h-4 text-brand-gold" />
-                  <span>678.929.0889</span>
+                  <span>Call: 678.929.0889 | Text: 678.929.9090</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <Mail className="w-4 h-4 text-brand-gold" />
