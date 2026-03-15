@@ -42,8 +42,8 @@ export default function Footer() {
           <div className="space-y-6">
             <h4 className="text-white font-headline text-lg uppercase tracking-wider italic">Navigation</h4>
             <ul className="grid grid-cols-2 gap-4 text-[10px] uppercase tracking-[0.2em] font-medium">
-              <li><Link href="/about" className="hover:text-brand-gold transition-colors">About Us</Link></li>
-              <li><Link href="/services" className="hover:text-brand-gold transition-colors">Services</Link></li>
+              <li><Link href="/" className="hover:text-brand-gold transition-colors">Home</Link></li>
+              <li><Link href="/services" className="hover:text-brand-gold transition-colors">Treatments</Link></li>
               <li><Link href="/gallery" className="hover:text-brand-gold transition-colors">Before & After</Link></li>
               <li><Link href="/ai-advisor" className="hover:text-brand-gold transition-colors">Treatment Advisor</Link></li>
               <li><Link href="/products" className="hover:text-brand-gold transition-colors">Products</Link></li>
