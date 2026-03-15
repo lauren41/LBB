@@ -1,12 +1,10 @@
-
 'use client';
 
 import { useState } from 'react';
 import { useAuth, useUser } from '@/firebase';
-import { signInWithEmailAndPassword, signOut, GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
+import { signOut, GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 import { useIsAdmin } from '@/hooks/use-is-admin';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { Lock, LogOut, Loader2, ShieldCheck, AlertCircle, Copy, Chrome } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -16,24 +14,8 @@ export default function AdminPage() {
   const auth = useAuth();
   const { user, isUserLoading: isAuthLoading } = useUser();
   const { isAdmin, isLoading: isAdminLoading } = useIsAdmin();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
   const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
-  const handleLogin = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!auth) return;
-    setIsLoggingIn(true);
-    setError(null);
-    try {
-      await signInWithEmailAndPassword(auth, email, password);
-    } catch (err: any) {
-      setError(err.message || 'Failed to sign in. Please check your credentials.');
-    } finally {
-      setIsLoggingIn(false);
-    }
-  };
 
   const handleGoogleLogin = async () => {
     if (!auth) return;
@@ -114,7 +96,7 @@ export default function AdminPage() {
             <CardHeader className="text-center">
               <AlertCircle className="w-10 h-10 text-brand-rose mx-auto mb-4" />
               <CardTitle className="text-2xl font-headline">Setup Required</CardTitle>
-              <CardDescription>You are logged in, but this account is not yet an administrator.</CardDescription>
+              <CardDescription>You are logged in via Google, but this account is not yet an administrator.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="space-y-4">
@@ -163,66 +145,29 @@ export default function AdminPage() {
           <CardHeader className="text-center">
             <Lock className="w-10 h-10 text-brand-navy mx-auto mb-4" />
             <CardTitle className="text-2xl font-headline">Secure Access</CardTitle>
-            <CardDescription>Please enter your administrator credentials.</CardDescription>
+            <CardDescription>Authorize using your Google Account.</CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4">
-            <form onSubmit={handleLogin} className="space-y-6">
-              {error && (
-                <Alert variant="destructive" className="rounded-none">
-                  <AlertCircle className="h-4 w-4" />
-                  <AlertTitle>Error</AlertTitle>
-                  <AlertDescription className="text-[10px]">{error}</AlertDescription>
-                </Alert>
-              )}
-              <div className="space-y-2">
-                <label className="text-[10px] uppercase tracking-widest font-bold">Email Address</label>
-                <Input 
-                  type="email" 
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@laurenbaysbeauty.com" 
-                  className="rounded-none focus-visible:ring-brand-gold"
-                  required
-                />
-              </div>
-              <div className="space-y-2">
-                <label className="text-[10px] uppercase tracking-widest font-bold">Password</label>
-                <Input 
-                  type="password" 
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••" 
-                  className="rounded-none focus-visible:ring-brand-gold"
-                  required
-                />
-              </div>
-              <Button 
-                type="submit" 
-                disabled={isLoggingIn}
-                className="w-full py-8 bg-brand-navy text-white hover:bg-brand-gold rounded-none uppercase tracking-[0.3em] text-xs transition-all"
-              >
-                {isLoggingIn ? <Loader2 className="animate-spin mr-2" /> : null}
-                Authorize Access
-              </Button>
-            </form>
-
-            <div className="relative">
-              <div className="absolute inset-0 flex items-center">
-                <span className="w-full border-t border-brand-gold/20" />
-              </div>
-              <div className="relative flex justify-center text-xs uppercase">
-                <span className="bg-brand-cream px-2 text-muted-foreground text-[8px] tracking-widest font-bold">Or continue with</span>
-              </div>
-            </div>
-
+          <CardContent className="space-y-6">
+            {error && (
+              <Alert variant="destructive" className="rounded-none">
+                <AlertCircle className="h-4 w-4" />
+                <AlertTitle>Error</AlertTitle>
+                <AlertDescription className="text-[10px]">{error}</AlertDescription>
+              </Alert>
+            )}
+            
             <Button 
               onClick={handleGoogleLogin}
               disabled={isLoggingIn}
-              variant="outline"
-              className="w-full py-8 border-brand-gold/30 text-brand-navy hover:bg-brand-gold hover:text-white rounded-none uppercase tracking-[0.3em] text-xs transition-all"
+              className="w-full py-8 bg-brand-navy text-white hover:bg-brand-gold rounded-none uppercase tracking-[0.3em] text-xs transition-all flex items-center justify-center gap-4"
             >
-              <Chrome className="w-4 h-4 mr-2" /> Google Account
+              {isLoggingIn ? <Loader2 className="animate-spin" /> : <Chrome className="w-5 h-5" />}
+              Sign in with Google
             </Button>
+
+            <p className="text-[10px] text-center text-muted-foreground leading-relaxed italic">
+              Access restricted to authorized personnel. Please ensure Google Auth is enabled in your Firebase console.
+            </p>
           </CardContent>
         </Card>
       </div>
