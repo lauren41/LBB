@@ -15,7 +15,7 @@ export default function Home() {
         <div className="container mx-auto px-6 relative z-10 text-center">
           <div className="max-w-4xl mx-auto animate-fade-in space-y-12">
             <div className="space-y-6">
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-headline leading-[1.2] text-brand-navy italic tracking-tight text-center">
+              <h1 className="text-2xl md:text-3xl lg:text-4xl font-headline leading-[1.2] text-brand-navy italic tracking-tight text-center">
                 An elevated approach to clinical beauty, where every treatment plan is individually curated to achieve natural results.
               </h1>
               <p className="text-lg leading-relaxed text-muted-foreground font-light max-w-2xl mx-auto">
@@ -65,13 +65,13 @@ export default function Home() {
         <div className="container mx-auto px-6">
           <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
             <div className="max-w-xl">
-              <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium mb-4 block">Services</span>
+              <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium mb-4 block">Treatments</span>
               <h2 className="text-4xl md:text-6xl font-headline leading-tight text-brand-navy">
                 Curated Treatments.<br />Radiant Natural Results.
               </h2>
             </div>
             <Link href="/services" className="text-xs uppercase tracking-widest border-b border-brand-rose text-brand-rose hover:text-brand-navy transition-all pb-1 mb-2">
-              View All Services
+              View All Treatments
             </Link>
           </div>
 
@@ -92,7 +92,7 @@ export default function Home() {
                   <span className="text-[10px] uppercase tracking-[0.3em] text-brand-rose font-medium block mb-3">{service.category}</span>
                   <h3 className="text-2xl font-headline mb-4">{service.title}</h3>
                   <p className="text-sm text-muted-foreground mb-8 leading-relaxed">{service.description}</p>
-                  <BookingButton label="Book Now" variant="outline" className="w-full border-brand-gold/30 hover:border-brand-gold" />
+                  <BookingButton label="Book Treatment" variant="outline" className="w-full border-brand-gold/30 hover:border-brand-gold" />
                 </div>
               </div>
             ))}
