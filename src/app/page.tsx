@@ -1,9 +1,9 @@
 
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Sparkles, ShieldCheck, Heart } from "lucide-react";
 import BookingButton from "@/components/booking-button";
 import { services, providers, productLines } from "@/lib/data";
+import { EditableImage } from "@/components/editable-image";
 
 export default function Home() {
   return (
@@ -56,14 +56,15 @@ export default function Home() {
             {providers.map((provider) => (
               <div key={provider.id} className="flex flex-col gap-6 p-8 bg-white shadow-sm border border-brand-rose">
                 <div className="relative w-full aspect-[4/5] flex-shrink-0">
-                  {provider.image && (
-                    <Image 
-                      src={provider.image} 
-                      alt={provider.name} 
-                      fill 
-                      className="object-cover"
-                    />
-                  )}
+                  <EditableImage 
+                    collectionName="providers"
+                    docId={provider.id}
+                    fieldName="headshotURL"
+                    fallbackUrl={provider.image || ""}
+                    alt={provider.name} 
+                    fill 
+                    className="object-cover"
+                  />
                 </div>
                 <div className="flex flex-col">
                   <h3 className="text-2xl font-headline mb-1">{provider.name}</h3>
@@ -90,14 +91,15 @@ export default function Home() {
             {services.slice(0, 3).map((service) => (
               <div key={service.id} className="group flex flex-col items-center text-center p-8 bg-brand-cream/30 border border-brand-rose hover:border-brand-rose/60 transition-all duration-500">
                 <div className="relative w-full aspect-square mb-8 overflow-hidden shadow-lg">
-                  {service.image && (
-                    <Image 
-                      src={service.image} 
-                      alt={service.title} 
-                      fill 
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                  )}
+                  <EditableImage 
+                    collectionName="services"
+                    docId={service.id}
+                    fieldName="imageURL"
+                    fallbackUrl={service.image || ""}
+                    alt={service.title} 
+                    fill 
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
                 </div>
                 <h3 className="text-xl font-headline mb-2 text-brand-navy">{service.title}</h3>
                 <span className="text-[10px] uppercase tracking-widest text-brand-gold font-bold mb-4">{service.price}</span>
@@ -127,14 +129,15 @@ export default function Home() {
             {productLines.slice(0, 3).map((line) => (
               <div key={line.id} className="bg-white group overflow-hidden border border-brand-rose hover:shadow-xl transition-all duration-500">
                 <div className="relative aspect-square overflow-hidden bg-brand-cream/50 p-8">
-                  {line.image && (
-                    <Image 
-                      src={line.image} 
-                      alt={line.name} 
-                      fill 
-                      className="object-contain p-8 group-hover:scale-105 transition-transform duration-700"
-                    />
-                  )}
+                  <EditableImage 
+                    collectionName="products"
+                    docId={line.id}
+                    fieldName="imageURL"
+                    fallbackUrl={line.image || ""}
+                    alt={line.name} 
+                    fill 
+                    className="object-contain p-8 group-hover:scale-105 transition-transform duration-700"
+                  />
                 </div>
                 <div className="p-8 text-center">
                   <h3 className="text-xl font-headline mb-4">{line.name}</h3>
