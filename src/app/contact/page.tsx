@@ -5,6 +5,8 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 import BookingButton from "@/components/booking-button";
 
 export default function ContactPage() {
+  const teamPhoto = PlaceHolderImages.find(img => img.id === 'team-photo-contact')?.imageUrl;
+
   return (
     <div className="pt-40 pb-32 bg-brand-cream/20">
       <div className="container mx-auto px-6">
@@ -34,10 +36,10 @@ export default function ContactPage() {
                   Text: 678.929.9090
                 </p>
               </div>
-              <div className="px-3 py-5 md:px-4 bg-white shadow-sm border border-brand-gold/10 overflow-hidden">
+              <div className="p-4 md:p-5 bg-white shadow-sm border border-brand-gold/10 overflow-hidden">
                 <Mail className="w-6 h-6 text-brand-taupe mb-4" />
                 <h3 className="text-xs uppercase tracking-widest font-bold mb-4">Email</h3>
-                <p className="text-[13px] leading-relaxed text-muted-foreground break-all" title="info@laurenbaysbeauty.com">
+                <p className="text-[12px] leading-relaxed text-muted-foreground break-all" title="info@laurenbaysbeauty.com">
                   info@laurenbaysbeauty.com
                 </p>
               </div>
@@ -82,6 +84,15 @@ export default function ContactPage() {
 
           {/* Map area with Team Photo Background */}
           <div className="relative h-[600px] bg-brand-gold/5 overflow-hidden shadow-2xl border border-brand-gold/20">
+            {/* Visual background using the uploaded team photo */}
+            {teamPhoto && (
+              <Image 
+                src={teamPhoto}
+                alt="Lauren Bays Beauty Team"
+                fill
+                className="object-cover opacity-60"
+              />
+            )}
             {/* Map Placeholder Overlay */}
             <div className="absolute inset-0 z-10 bg-brand-navy/10 backdrop-blur-[1px] flex items-center justify-center">
               <div className="p-8 bg-white/95 shadow-2xl text-center max-w-xs border border-brand-gold/20">
@@ -98,13 +109,6 @@ export default function ContactPage() {
                 </a>
               </div>
             </div>
-            {/* Visual background using the uploaded team photo */}
-            <Image 
-              src={PlaceHolderImages.find(img => img.id === 'team-photo-contact')?.imageUrl || ""}
-              alt="Lauren Bays Beauty Team"
-              fill
-              className="object-cover opacity-60"
-            />
           </div>
         </div>
       </div>

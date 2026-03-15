@@ -10,7 +10,7 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       {/* Hero Section - Philosophy Focus */}
-      <section className="relative min-h-[600px] pt-80 pb-24 flex flex-col items-center justify-center bg-brand-cream border-b border-brand-gold/10 overflow-hidden">
+      <section className="relative min-h-[700px] pt-96 pb-24 flex flex-col items-center justify-center bg-brand-cream border-b border-brand-gold/10 overflow-hidden">
         <div className="container mx-auto px-6 relative z-10 text-center">
           <div className="max-w-4xl mx-auto animate-fade-in space-y-12">
             <div className="space-y-6">
@@ -47,13 +47,6 @@ export default function Home() {
             </div>
           </div>
         </div>
-
-        {/* Quote Box */}
-        <div className="container mx-auto px-6 mt-20 relative z-10 text-center">
-          <div className="p-8 border-l-2 border-brand-gold bg-white italic font-headline text-xl text-brand-navy leading-relaxed max-w-2xl mx-auto shadow-sm">
-            "True beauty isn't about perfection; it's about the confidence that comes from feeling your best in your own skin."
-          </div>
-        </div>
       </section>
 
       {/* Meet Providers Preview */}
@@ -65,7 +58,7 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
             {providers.map((provider) => (
-              <div key={provider.id} className="flex flex-col gap-6 p-8 bg-white shadow-sm border border-brand-rose/30">
+              <div key={provider.id} className="flex flex-col gap-6 p-8 bg-white shadow-sm border border-brand-rose">
                 <div className="relative w-full aspect-[4/5] flex-shrink-0">
                   {provider.image && (
                     <Image 
@@ -99,7 +92,7 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-6xl mx-auto mb-16">
             {services.slice(0, 3).map((service) => (
-              <div key={service.id} className="group flex flex-col items-center text-center p-8 bg-brand-cream/30 border border-brand-rose/30 hover:border-brand-rose/60 transition-all duration-500">
+              <div key={service.id} className="group flex flex-col items-center text-center p-8 bg-brand-cream/30 border border-brand-rose hover:border-brand-rose/60 transition-all duration-500">
                 <div className="relative w-full aspect-square mb-8 overflow-hidden shadow-lg">
                   {service.image && (
                     <Image 
@@ -133,7 +126,7 @@ export default function Home() {
           <h2 className="text-4xl md:text-6xl font-headline mb-16 leading-tight text-brand-navy">The Art of Transformation</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16 max-w-5xl mx-auto">
             {galleryItems.map((item) => (
-              <div key={item.id} className="relative group overflow-hidden bg-white shadow-xl border border-brand-rose/30">
+              <div key={item.id} className="relative group overflow-hidden bg-white shadow-xl border border-brand-rose">
                 <div className="relative aspect-square md:aspect-[16/10]">
                   {item.image && (
                     <Image 

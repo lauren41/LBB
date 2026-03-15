@@ -20,7 +20,7 @@ export default function GalleryPage() {
           {galleryItems.map((item) => (
             <Dialog key={item.id}>
               <DialogTrigger asChild>
-                <div className="group cursor-pointer bg-white overflow-hidden border border-brand-gold/10 hover:border-brand-gold/30 transition-all shadow-lg">
+                <div className="group cursor-pointer bg-white overflow-hidden border border-brand-rose hover:border-brand-rose/60 transition-all shadow-lg">
                   <div className="relative aspect-[16/9] overflow-hidden">
                     {item.image && (
                       <Image 
@@ -37,7 +37,7 @@ export default function GalleryPage() {
                     </div>
                     <div className="absolute inset-0 bg-brand-navy/5 group-hover:bg-transparent transition-colors" />
                   </div>
-                  <div className="p-8 text-center">
+                  <div className="p-8 text-center bg-white border-t border-brand-gold/10">
                     <span className="text-[10px] uppercase tracking-widest text-brand-rose font-bold block mb-2">{item.category}</span>
                     <h3 className="text-2xl font-headline mb-4 text-brand-navy">{item.title}</h3>
                     <p className="text-sm text-muted-foreground leading-relaxed italic font-light">{item.description}</p>
