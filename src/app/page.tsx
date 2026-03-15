@@ -8,6 +8,7 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 export default function Home() {
   const heroImage = PlaceHolderImages.find(img => img.id === 'hero-lifestyle')?.imageUrl;
   const advisorImage = PlaceHolderImages.find(img => img.id === 'service-facial')?.imageUrl;
+  const founderImage = PlaceHolderImages.find(img => img.id === 'provider-1')?.imageUrl;
 
   return (
     <div className="flex flex-col">
@@ -71,8 +72,38 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Featured Services */}
+      {/* Added Our Story / Philosophy Narrative Section */}
       <section className="py-32 bg-white">
+        <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+          <div className="relative h-[600px] w-full group">
+            {founderImage && (
+              <Image 
+                src={founderImage}
+                alt="Lauren Bays"
+                fill
+                className="object-cover shadow-2xl transition-transform duration-700 group-hover:scale-105"
+              />
+            )}
+            <div className="absolute -bottom-10 -right-10 w-48 h-48 border-[20px] border-brand-gold/10 pointer-events-none hidden md:block" />
+          </div>
+          <div className="space-y-8">
+            <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium block">Our Story</span>
+            <h2 className="text-4xl md:text-5xl font-headline leading-tight text-brand-navy italic">Where clinical expertise meets restorative luxury.</h2>
+            <p className="text-lg leading-relaxed text-muted-foreground font-light">
+              Lauren Bays Beauty was founded on the belief that aesthetic treatments should be as restorative as they are effective. We focus on subtle, natural results that honor your unique features.
+            </p>
+            <div className="p-8 border-l-2 border-brand-gold bg-brand-cream/30 italic font-headline text-xl text-brand-navy leading-relaxed">
+              "True beauty isn't about perfection; it's about the confidence that comes from feeling your best in your own skin."
+            </div>
+            <Link href="/about" className="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-brand-rose hover:text-brand-navy transition-colors pt-4">
+              Learn More About Us <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Services */}
+      <section className="py-32 bg-brand-cream/30">
         <div className="container mx-auto px-6">
           <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
             <div className="max-w-xl">
@@ -86,7 +117,7 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {services.slice(0, 3).map((service) => (
-              <div key={service.id} className="group relative overflow-hidden bg-brand-cream border border-transparent hover:border-brand-gold/20 transition-all duration-500 shadow-sm hover:shadow-xl">
+              <div key={service.id} className="group relative overflow-hidden bg-white border border-transparent hover:border-brand-gold/20 transition-all duration-500 shadow-sm hover:shadow-xl">
                 <div className="relative h-80 w-full overflow-hidden">
                   {service.image && (
                     <Image 

@@ -11,6 +11,10 @@ export default function AboutPage() {
         {/* Our Story Header */}
         <div className="text-center max-w-3xl mx-auto mb-20">
           <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium mb-6 block">Our Story</span>
+          <h1 className="text-4xl md:text-6xl font-headline mb-8 leading-tight">Lauren Bays Philosophy</h1>
+          <p className="text-lg text-muted-foreground font-light leading-relaxed">
+            Lauren Bays Beauty was founded on the belief that aesthetic treatments should be as restorative as they are effective, blending clinical expertise with an elevated wellness experience.
+          </p>
         </div>
 
         {/* Narrative Section */}
