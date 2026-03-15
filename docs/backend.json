@@ -1,3 +1,4 @@
+
 {
   "entities": {
     "Category": {
@@ -356,7 +357,8 @@
   "auth": {
     "providers": [
       "password",
-      "anonymous"
+      "anonymous",
+      "google.com"
     ]
   },
   "firestore": {
@@ -368,7 +370,7 @@
           "schema": {
             "$ref": "#/backend/entities/Category"
           },
-          "description": "Stores classifications used for grouping services and gallery items. This collection is publicly readable. Admin users can create, update, and delete entries. Does not contain denormalized authorization fields as it's publicly readable.",
+          "description": "Stores classifications used for grouping services and gallery items.",
           "params": [
             {
               "name": "categoryId",
@@ -384,7 +386,7 @@
           "schema": {
             "$ref": "#/backend/entities/Service"
           },
-          "description": "Stores details about beauty and wellness services offered. This collection is publicly readable. Admin users can create, update, and delete entries, including the 'imageURL'. Does not contain denormalized authorization fields as it's publicly readable.",
+          "description": "Stores details about beauty and wellness services offered.",
           "params": [
             {
               "name": "serviceId",
@@ -400,7 +402,7 @@
           "schema": {
             "$ref": "#/backend/entities/Provider"
           },
-          "description": "Stores information about beauty and wellness providers (staff members). This collection is publicly readable. Admin users can create, update, and delete entries, including the 'headshotURL'. Does not contain denormalized authorization fields as it's publicly readable.",
+          "description": "Stores information about beauty and wellness providers.",
           "params": [
             {
               "name": "providerId",
@@ -416,7 +418,7 @@
           "schema": {
             "$ref": "#/backend/entities/Product"
           },
-          "description": "Stores details about products showcased on the website. This collection is publicly readable. Admin users can create, update, and delete entries, including the 'imageURL'. Does not contain denormalized authorization fields as it's publicly readable.",
+          "description": "Stores details about products showcased on the website.",
           "params": [
             {
               "name": "productId",
@@ -432,7 +434,7 @@
           "schema": {
             "$ref": "#/backend/entities/GalleryItem"
           },
-          "description": "Stores before-and-after image sets for the gallery. This collection is publicly readable. Admin users can create, update, and delete entries, including 'beforeImageURL' and 'afterImageURL'. Does not contain denormalized authorization fields as it's publicly readable.",
+          "description": "Stores before-and-after image sets for the gallery.",
           "params": [
             {
               "name": "galleryItemId",
@@ -448,7 +450,7 @@
           "schema": {
             "$ref": "#/backend/entities/SiteConfiguration"
           },
-          "description": "Stores global website configuration and contact information as a single, singleton document ('singleton'). This document is publicly readable. Admin users can update all fields, including various image URLs like 'heroImageURL'. Does not contain denormalized authorization fields as it's publicly readable.",
+          "description": "Stores global website configuration.",
           "params": []
         }
       },
@@ -459,7 +461,7 @@
           "schema": {
             "$ref": "#/backend/entities/StayConnectedLead"
           },
-          "description": "Stores leads captured through the 'Stay Connected' signup form. This collection is writable by any user (authenticated or unauthenticated for submission) but is only readable, updated, or deleted by administrators. This ensures sensitive lead data is not publicly exposed.",
+          "description": "Stores leads captured through the signup form.",
           "params": [
             {
               "name": "leadId",
@@ -475,16 +477,15 @@
           "schema": {
             "$ref": "#/backend/entities/User"
           },
-          "description": "A dedicated collection for Database Access Control (DBAC). The existence of a document in this collection, where the document ID matches a user's UID, signifies that the user is an administrator. This collection is only readable and writable by other administrators, ensuring robust access control for managing admin users. This is a crucial collection for Authorization Independence.",
+          "description": "Collection for administrative role assignment.",
           "params": [
             {
               "name": "userId",
-              "description": "The Firebase Authentication UID of the user with administrator privileges."
+              "description": "The Firebase UID of the administrator."
             }
           ]
         }
       }
-    ],
-    "reasoning": "The recommended Firestore structure is designed to be secure, scalable, and highly debuggable, strictly adhering to the core design principles. It primarily utilizes top-level collections for all content, ensuring clear separation of concerns and simplified security rules. Authorization independence is paramount, meaning no document's access control depends on a hierarchical parent document's data. This is achieved by storing all authorization contexts (specifically admin roles) in a flat, denormalized collection.\n\nFor **Authorization Independence**, all public-facing content entities (Categories, Services, Providers, Products, Gallery Items, Site Configuration) are housed in top-level collections (e.g., '/services/{serviceId}'). Their security rules will explicitly permit public read access globally. Admin write access to these public content collections, and all access to sensitive data like leads, is governed by a flat `/roles_admin/{userId}` collection. An administrator's status is verified by a simple `get(/databases/$(database)/documents/roles_admin/$(request.auth.uid)).exists()` check. This pattern eliminates complex hierarchical lookups in security rules, enabling atomic updates and significantly reducing rule complexity and potential for errors. The `imageURL` fields within these documents, which are subject to admin edits, are updated directly via this admin access, further simplifying the process without requiring separate image asset entities in Firestore for authorization.\n\n**QAPs (Queries Are Not Filters)** are fully supported by the structural segregation. All public content collections are entirely readable by any user, meaning a `list` operation will always return all relevant documents without requiring any filtering logic in the security rules (e.g., `allow read: if true;`). This is the most efficient and robust way to serve public data. For sensitive data, such as `stayConnectedLeads`, the collection is designed for public `create` (allowing form submissions) but restricts `read`, `update`, and `delete` operations exclusively to authenticated administrators. This ensures that non-admin `list` operations on sensitive data will fail by default, upholding the QAP principle by design. The `/roles_admin` collection itself is accessible only to authenticated administrators, preventing unauthorized users from even querying for role information. This clear division of collections based on their security posture guarantees that queries inherently reflect authorized access without implicit filtering, making the system highly predictable and debuggable."
+    ]
   }
 }

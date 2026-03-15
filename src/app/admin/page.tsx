@@ -3,12 +3,12 @@
 
 import { useState } from 'react';
 import { useAuth, useUser } from '@/firebase';
-import { signInWithEmailAndPassword, signOut } from 'firebase/auth';
+import { signInWithEmailAndPassword, signOut, GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 import { useIsAdmin } from '@/hooks/use-is-admin';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
-import { Lock, LogOut, Loader2, ShieldCheck, AlertCircle, Copy, CheckCircle2 } from 'lucide-react';
+import { Lock, LogOut, Loader2, ShieldCheck, AlertCircle, Copy, Chrome } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { toast } from '@/hooks/use-toast';
 
@@ -30,6 +30,20 @@ export default function AdminPage() {
       await signInWithEmailAndPassword(auth, email, password);
     } catch (err: any) {
       setError(err.message || 'Failed to sign in. Please check your credentials.');
+    } finally {
+      setIsLoggingIn(false);
+    }
+  };
+
+  const handleGoogleLogin = async () => {
+    if (!auth) return;
+    setIsLoggingIn(true);
+    setError(null);
+    const provider = new GoogleAuthProvider();
+    try {
+      await signInWithPopup(auth, provider);
+    } catch (err: any) {
+      setError(err.message || 'Failed to sign in with Google.');
     } finally {
       setIsLoggingIn(false);
     }
@@ -151,7 +165,7 @@ export default function AdminPage() {
             <CardTitle className="text-2xl font-headline">Secure Access</CardTitle>
             <CardDescription>Please enter your administrator credentials.</CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="space-y-4">
             <form onSubmit={handleLogin} className="space-y-6">
               {error && (
                 <Alert variant="destructive" className="rounded-none">
@@ -191,6 +205,24 @@ export default function AdminPage() {
                 Authorize Access
               </Button>
             </form>
+
+            <div className="relative">
+              <div className="absolute inset-0 flex items-center">
+                <span className="w-full border-t border-brand-gold/20" />
+              </div>
+              <div className="relative flex justify-center text-xs uppercase">
+                <span className="bg-brand-cream px-2 text-muted-foreground text-[8px] tracking-widest font-bold">Or continue with</span>
+              </div>
+            </div>
+
+            <Button 
+              onClick={handleGoogleLogin}
+              disabled={isLoggingIn}
+              variant="outline"
+              className="w-full py-8 border-brand-gold/30 text-brand-navy hover:bg-brand-gold hover:text-white rounded-none uppercase tracking-[0.3em] text-xs transition-all"
+            >
+              <Chrome className="w-4 h-4 mr-2" /> Google Account
+            </Button>
           </CardContent>
         </Card>
       </div>
