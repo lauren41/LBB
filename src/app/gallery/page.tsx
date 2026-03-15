@@ -4,6 +4,7 @@
 import Image from "next/image";
 import { galleryItems } from "@/lib/data";
 import { Badge } from "@/components/ui/badge";
+import { EditableImage } from "@/components/editable-image";
 
 export default function GalleryPage() {
   return (
@@ -18,14 +19,15 @@ export default function GalleryPage() {
           {galleryItems.map((item) => (
             <div key={item.id} className="bg-white overflow-hidden border border-brand-rose shadow-lg">
               <div className="relative aspect-[16/9] overflow-hidden">
-                {item.image && (
-                  <Image 
-                    src={item.image} 
-                    alt={item.title} 
-                    fill 
-                    className="object-cover"
-                  />
-                )}
+                <EditableImage 
+                  collectionName="galleryItems"
+                  docId={item.id}
+                  fieldName="afterImageURL"
+                  fallbackUrl={item.image || ""}
+                  alt={item.title} 
+                  fill 
+                  className="object-cover"
+                />
                 <div className="absolute top-4 left-4">
                   <Badge className="bg-brand-navy/80 text-white rounded-none px-4 py-1 uppercase tracking-widest text-[8px] border-none">
                     Before & After
