@@ -12,7 +12,7 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       {/* Hero Section - Philosophy Focus */}
-      <section className="relative min-h-[600px] pt-48 pb-24 flex items-center justify-center bg-brand-cream border-b border-brand-gold/10 overflow-hidden">
+      <section className="relative min-h-[600px] pt-48 pb-24 flex flex-col items-center justify-center bg-brand-cream border-b border-brand-gold/10 overflow-hidden">
         <div className="container mx-auto px-6 relative z-10 text-center">
           <div className="max-w-4xl mx-auto animate-fade-in space-y-12">
             <div className="space-y-6">
@@ -26,33 +26,30 @@ export default function Home() {
             </div>
           </div>
         </div>
-      </section>
 
-      {/* Value Props Section */}
-      <section className="py-32 bg-brand-cream/50">
-        <div className="container mx-auto px-6 text-center max-w-4xl">
-          <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium mb-6 block">Our Values</span>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mt-20 text-center">
+        {/* Value Props Integrated into Hero Flow */}
+        <div className="container mx-auto px-6 mt-24 max-w-5xl">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
             <div className="flex flex-col items-center">
               <div className="w-16 h-16 rounded-full bg-brand-rose/10 flex items-center justify-center mb-6">
                 <Sparkles className="w-6 h-6 text-brand-rose" />
               </div>
               <h3 className="font-headline text-xl mb-4">Luxury Experience</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">Every detail of your visit is curated to provide a serene, high-end environment.</p>
+              <p className="text-sm text-muted-foreground leading-relaxed max-w-[250px]">Every detail of your visit is curated to provide a serene, high-end environment.</p>
             </div>
             <div className="flex flex-col items-center">
               <div className="w-16 h-16 rounded-full bg-brand-gold/10 flex items-center justify-center mb-6">
                 <ShieldCheck className="w-6 h-6 text-brand-gold" />
               </div>
               <h3 className="font-headline text-xl mb-4">Clinical Excellence</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">Advanced medical-grade treatments administered by expert aesthetic specialists.</p>
+              <p className="text-sm text-muted-foreground leading-relaxed max-w-[250px]">Advanced medical-grade treatments administered by expert specialists.</p>
             </div>
             <div className="flex flex-col items-center">
               <div className="w-16 h-16 rounded-full bg-brand-taupe/10 flex items-center justify-center mb-6">
                 <Heart className="w-6 h-6 text-brand-taupe" />
               </div>
               <h3 className="font-headline text-xl mb-4">Curated Results</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">No two faces are alike. We customize every plan to honor your unique beauty.</p>
+              <p className="text-sm text-muted-foreground leading-relaxed max-w-[250px]">No two faces are alike. We customize every plan to honor your unique beauty.</p>
             </div>
           </div>
         </div>
@@ -127,16 +124,15 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Meet Providers */}
+      {/* Meet Providers Preview */}
       <section className="py-32 bg-brand-cream">
         <div className="container mx-auto px-6">
           <div className="text-center max-w-3xl mx-auto mb-20">
             <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium mb-6 block">Our Team</span>
             <h2 className="text-4xl md:text-6xl font-headline mb-8 leading-tight text-brand-navy">Elevated Expertise</h2>
-            <p className="text-muted-foreground leading-relaxed">Led by Lauren Bays, our team of dedicated specialists is committed to providing the highest standard of aesthetic care.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-6xl mx-auto">
-            {providers.map((provider) => (
+            {providers.slice(0, 2).map((provider) => (
               <div key={provider.id} className="flex flex-col md:flex-row gap-8 items-center md:items-start text-center md:text-left p-8 bg-white shadow-sm border border-brand-gold/10">
                 <div className="relative w-48 h-64 flex-shrink-0">
                   {provider.image && (
@@ -199,7 +195,7 @@ export default function Home() {
       </section>
 
       {/* Stay Connected CTA */}
-      <section className="py-32 bg-brand-cream flex justify-center">
+      <section className="py-32 bg-brand-cream flex justify-center border-t border-brand-gold/10">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 className="text-4xl md:text-5xl font-headline mb-6 leading-tight text-brand-navy">Elevate Your Skincare Journey</h2>
           <p className="text-lg text-muted-foreground mb-12 font-light">Join our exclusive mailing list for the latest treatments, events, and luxury skincare advice.</p>
