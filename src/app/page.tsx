@@ -12,13 +12,23 @@ export default function Home() {
 
   return (
     <div className="flex flex-col">
-      {/* Hero Section */}
-      <section className="relative min-h-[700px] pt-64 pb-20 flex items-center justify-center bg-brand-cream border-b border-brand-gold/10 overflow-hidden">
+      {/* Hero Section - Replaced with Our Story Narrative */}
+      <section className="relative min-h-[800px] pt-48 pb-24 flex items-center justify-center bg-brand-cream border-b border-brand-gold/10 overflow-hidden">
         <div className="container mx-auto px-6 relative z-10 text-center">
           <div className="max-w-4xl mx-auto animate-fade-in space-y-12">
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-headline leading-[1.2] text-brand-navy tracking-tight text-center">
-              Elevated Aesthetic Care.
-            </h1>
+            <div className="space-y-6">
+              <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium block">Our Story</span>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-headline leading-[1.2] text-brand-navy italic tracking-tight text-center">
+                Where clinical expertise meets restorative luxury.
+              </h1>
+              <p className="text-lg leading-relaxed text-muted-foreground font-light max-w-2xl mx-auto">
+                Lauren Bays Beauty was founded on the belief that aesthetic treatments should be as restorative as they are effective. Every member of our team is hand-selected not just for their clinical expertise, but for their commitment to an elevated patient experience.
+              </p>
+            </div>
+
+            <div className="p-8 border-l-2 border-brand-gold bg-white italic font-headline text-xl text-brand-navy leading-relaxed max-w-2xl mx-auto shadow-sm">
+              "True beauty isn't about perfection; it's about the confidence that comes from feeling your best in your own skin."
+            </div>
             
             {/* Unified Action Box */}
             <div className="bg-white p-10 md:p-14 inline-block shadow-2xl border border-brand-gold/5 relative">
@@ -68,36 +78,6 @@ export default function Home() {
               <h3 className="font-headline text-xl mb-4">Curated Results</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">No two faces are alike. We customize every plan to honor your unique beauty.</p>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Our Story Section */}
-      <section className="py-32 bg-white">
-        <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-          <div className="relative h-[600px] w-full group">
-            {founderImage && (
-              <Image 
-                src={founderImage}
-                alt="Lauren Bays"
-                fill
-                className="object-cover shadow-2xl transition-transform duration-700 group-hover:scale-105"
-              />
-            )}
-            <div className="absolute -bottom-10 -right-10 w-48 h-48 border-[20px] border-brand-gold/10 pointer-events-none hidden md:block" />
-          </div>
-          <div className="space-y-8">
-            <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium block">Our Story</span>
-            <h2 className="text-4xl md:text-5xl font-headline leading-tight text-brand-navy italic">Where clinical expertise meets restorative luxury.</h2>
-            <p className="text-lg leading-relaxed text-muted-foreground font-light">
-              Lauren Bays Beauty was founded on the belief that aesthetic treatments should be as restorative as they are effective. Every member of our team is hand-selected not just for their clinical expertise, but for their commitment to an elevated patient experience.
-            </p>
-            <div className="p-8 border-l-2 border-brand-gold bg-brand-cream/30 italic font-headline text-xl text-brand-navy leading-relaxed">
-              "True beauty isn't about perfection; it's about the confidence that comes from feeling your best in your own skin."
-            </div>
-            <Link href="/about" className="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-brand-rose hover:text-brand-navy transition-colors pt-4">
-              Learn More About Us <ArrowRight className="w-4 h-4" />
-            </Link>
           </div>
         </div>
       </section>
