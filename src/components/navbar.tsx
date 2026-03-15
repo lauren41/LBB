@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -85,9 +86,10 @@ export default function Navbar() {
             ))}
             <button
               onClick={handleBooking}
-              className="text-[10px] uppercase tracking-[0.25em] font-bold text-brand-rose hover:text-brand-gold transition-colors whitespace-nowrap border-b border-brand-rose/30 hover:border-brand-gold pb-0.5"
+              className="text-[10px] uppercase tracking-[0.25em] font-bold text-brand-rose hover:text-brand-gold transition-colors text-center border-b border-brand-rose/30 hover:border-brand-gold pb-0.5 flex flex-col leading-tight"
             >
-              Book Appointment
+              <span>Book</span>
+              <span>Treatment</span>
             </button>
           </div>
 
@@ -123,9 +125,10 @@ export default function Navbar() {
               setIsOpen(false);
               handleBooking();
             }}
-            className="text-lg font-headline uppercase tracking-widest text-brand-rose hover:text-brand-gold transition-colors border-b-2 border-brand-rose/30"
+            className="text-lg font-headline uppercase tracking-widest text-brand-rose hover:text-brand-gold transition-colors border-b-2 border-brand-rose/30 flex flex-col items-center leading-tight"
           >
-            Book Appointment
+            <span>Book</span>
+            <span>Treatment</span>
           </button>
         </div>
       </div>

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Button, ButtonProps } from "@/components/ui/button";
@@ -7,7 +8,7 @@ interface BookingButtonProps extends ButtonProps {
   label?: string;
 }
 
-export default function BookingButton({ label = "Book Appointment", className, variant = "default", ...props }: BookingButtonProps) {
+export default function BookingButton({ label = "Book Treatment", className, variant = "default", ...props }: BookingButtonProps) {
   const handleBooking = () => {
     if (typeof window !== 'undefined' && (window as any).Mangomint?.open) {
       (window as any).Mangomint.open();
