@@ -15,7 +15,7 @@ export default function GalleryPage() {
           <h1 className="text-4xl md:text-6xl font-headline mb-8 leading-tight">The Art of Transformation</h1>
         </div>
 
-        {/* Results Grid */}
+        {/* Results Grid - Simplified without filters */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
           {galleryItems.map((item) => (
             <Dialog key={item.id}>
