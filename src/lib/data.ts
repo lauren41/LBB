@@ -60,7 +60,7 @@ export const services = [
   },
   {
     id: 'skinpen',
-    category: 'Skin Rejuvenation',
+    category: 'Radio-Frequency',
     title: 'SkinPen® Microneedling',
     description: 'The first FDA-cleared microneedling device to treat acne scars and fine lines by stimulating natural collagen production.',
     benefits: ['Collagen Induction', 'Scar Reduction', 'Safe for All Tones'],
