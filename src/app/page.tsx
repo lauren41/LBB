@@ -3,14 +3,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Sparkles, ShieldCheck, Heart } from "lucide-react";
 import BookingButton from "@/components/booking-button";
-import { services, providers, galleryItems } from "@/lib/data";
+import { services, providers } from "@/lib/data";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export default function Home() {
   return (
     <div className="flex flex-col">
       {/* Hero Section - Philosophy Focus */}
-      <section className="relative min-h-[700px] pt-[450px] pb-24 flex flex-col items-center justify-center bg-brand-cream border-b border-brand-gold/10 overflow-hidden">
+      <section className="relative min-h-[700px] pt-[500px] pb-24 flex flex-col items-center justify-center bg-brand-cream border-b border-brand-gold/10 overflow-hidden">
         <div className="container mx-auto px-6 relative z-10 text-center">
           <div className="max-w-4xl mx-auto animate-fade-in space-y-12">
             <div className="space-y-6">
@@ -72,7 +72,7 @@ export default function Home() {
                 <div className="flex flex-col">
                   <h3 className="text-2xl font-headline mb-1">{provider.name}</h3>
                   <p className="text-xs uppercase tracking-widest text-brand-rose font-medium mb-4">{provider.title}</p>
-                  <p className="text-sm text-muted-foreground mb-6 leading-relaxed line-clamp-3">{provider.bio}</p>
+                  <p className="text-sm text-muted-foreground mb-6 leading-relaxed line-clamp-3 font-light">{provider.bio}</p>
                   <Link href="/providers" className="text-[10px] uppercase tracking-widest font-bold flex items-center gap-2 hover:text-brand-gold mt-auto">
                     View Full Bio <ArrowRight className="w-3 h-3" />
                   </Link>
@@ -119,44 +119,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Before & After Gallery Preview */}
-      <section className="py-32 bg-brand-cream/50">
-        <div className="container mx-auto px-6 text-center">
-          <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium mb-6 block">Real Results</span>
-          <h2 className="text-4xl md:text-6xl font-headline mb-16 leading-tight text-brand-navy">The Art of Transformation</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16 max-w-5xl mx-auto">
-            {galleryItems.map((item) => (
-              <div key={item.id} className="relative group overflow-hidden bg-white shadow-xl border border-brand-rose">
-                <div className="relative aspect-square md:aspect-[16/10]">
-                  {item.image && (
-                    <Image 
-                      src={item.image} 
-                      alt={item.title} 
-                      fill 
-                      className="object-cover"
-                    />
-                  )}
-                  <div className="absolute inset-0 bg-brand-navy/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                    <Link href="/gallery" className="px-8 py-4 bg-white text-brand-navy text-[10px] uppercase tracking-widest font-bold">
-                      View Results
-                    </Link>
-                  </div>
-                </div>
-                <div className="p-8">
-                  <h4 className="font-headline text-2xl mb-2">{item.title}</h4>
-                  <p className="text-[10px] text-brand-rose uppercase tracking-widest font-bold">{item.category}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <Link href="/gallery" className="inline-block px-12 py-5 border border-brand-rose text-brand-rose uppercase text-xs tracking-[0.2em] font-medium hover:bg-brand-rose hover:text-white transition-all">
-            Enter Full Gallery
-          </Link>
-        </div>
-      </section>
-
       {/* Stay Connected CTA */}
-      <section className="py-32 bg-white flex justify-center border-t border-brand-gold/10">
+      <section className="py-32 bg-brand-cream/50 flex justify-center border-t border-brand-gold/10">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 className="text-4xl md:text-5xl font-headline mb-6 leading-tight text-brand-navy">Elevate Your Skincare Journey</h2>
           <p className="text-lg text-muted-foreground mb-12 font-light">Join our exclusive mailing list for the latest treatments, events, and luxury skincare advice.</p>
