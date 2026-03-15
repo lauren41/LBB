@@ -43,7 +43,8 @@ export default function ContactPage() {
                 <Clock className="w-6 h-6 text-brand-navy mb-4" />
                 <h3 className="text-xs uppercase tracking-widest font-bold mb-4">Hours</h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">
-                  By Appointment Only
+                  Mon - Thu: 9am - 5pm<br />
+                  Fri: 9am - 3pm
                 </p>
               </div>
             </div>
