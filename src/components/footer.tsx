@@ -26,7 +26,7 @@ export default function Footer() {
           <div className="flex space-x-8">
             <a href="https://instagram.com/laurenbaysbeauty" target="_blank" rel="noopener noreferrer" className="hover:text-brand-gold transition-colors flex items-center gap-2">
               <Instagram className="w-5 h-5" />
-              <span className="text-[10px] uppercase tracking-widest font-bold">Instagram</span>
+              <span className="text-[10px] uppercase tracking-widest font-bold">@laurenbaysbeauty</span>
             </a>
           </div>
         </div>

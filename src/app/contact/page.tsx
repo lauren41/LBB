@@ -59,12 +59,24 @@ export default function ContactPage() {
               <BookingButton className="w-full bg-brand-gold text-white hover:bg-white hover:text-brand-navy" />
             </div>
 
-            <div className="flex items-center space-x-6">
-              <span className="text-xs uppercase tracking-widest font-bold">Follow us</span>
-              <div className="h-px flex-1 bg-brand-gold/20" />
-              <a href="https://instagram.com/laurenbaysbeauty" className="p-3 bg-white border border-brand-gold/20 rounded-full hover:text-brand-rose transition-colors">
-                <Instagram className="w-5 h-5" />
-              </a>
+            <div className="flex items-center justify-between p-6 bg-white border border-brand-gold/10">
+              <div className="flex items-center space-x-4">
+                <div className="p-3 bg-brand-rose/10 rounded-full">
+                  <Instagram className="w-5 h-5 text-brand-rose" />
+                </div>
+                <div>
+                  <p className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/60">Follow our journey</p>
+                  <a 
+                    href="https://instagram.com/laurenbaysbeauty" 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="text-sm font-headline italic text-brand-navy hover:text-brand-rose transition-colors"
+                  >
+                    @laurenbaysbeauty
+                  </a>
+                </div>
+              </div>
+              <div className="h-px w-20 bg-brand-gold/20" />
             </div>
           </div>
 
