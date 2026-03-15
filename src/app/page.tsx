@@ -63,7 +63,7 @@ export default function Home() {
             <h2 className="text-4xl md:text-6xl font-headline mb-8 leading-tight text-brand-navy">Elevated Expertise</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-6xl mx-auto">
-            {providers.slice(0, 2).map((provider) => (
+            {providers.map((provider) => (
               <div key={provider.id} className="flex flex-col md:flex-row gap-8 items-center md:items-start text-center md:text-left p-8 bg-white shadow-sm border border-brand-gold/10">
                 <div className="relative w-48 h-64 flex-shrink-0">
                   {provider.image && (
