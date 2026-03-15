@@ -1,21 +1,11 @@
 
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import { galleryItems } from "@/lib/data";
-import { cn } from "@/lib/utils";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 
-const categories = ["All", "Injectables", "Skin Treatments", "Laser", "Facials"];
-
 export default function GalleryPage() {
-  const [activeCategory, setActiveCategory] = useState("All");
-
-  const filteredItems = activeCategory === "All" 
-    ? galleryItems 
-    : galleryItems.filter(item => item.category === activeCategory);
-
   return (
     <div className="pt-40 pb-32 min-h-screen bg-brand-cream/20">
       <div className="container mx-auto px-6">
@@ -24,27 +14,9 @@ export default function GalleryPage() {
           <h1 className="text-4xl md:text-6xl font-headline mb-8 leading-tight">The Art of Transformation</h1>
         </div>
 
-        {/* Filters */}
-        <div className="flex flex-wrap justify-center gap-4 md:gap-8 mb-16">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className={cn(
-                "text-[10px] uppercase tracking-[0.3em] font-bold py-2 px-4 transition-all border-b-2",
-                activeCategory === cat 
-                  ? "text-brand-navy border-brand-gold" 
-                  : "text-muted-foreground border-transparent hover:text-brand-rose"
-              )}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-
         {/* Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredItems.map((item) => (
+          {galleryItems.map((item) => (
             <Dialog key={item.id}>
               <DialogTrigger asChild>
                 <div className="group cursor-pointer bg-white overflow-hidden border border-brand-gold/10 hover:border-brand-gold/30 transition-all shadow-sm">
