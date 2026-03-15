@@ -1,11 +1,17 @@
+
 import { services } from "@/lib/data";
 import BookingButton from "@/components/booking-button";
 import Image from "next/image";
 import { Check } from "lucide-react";
 
 export default function ServicesPage() {
-  // Filter out the Injectables category from the display
-  const categories = Array.from(new Set(services.map(s => s.category))).filter(c => c !== 'Injectables');
+  // Define the order of categories we want to display
+  const categoryOrder = ['Laser Treatments', 'Skin Rejuvenation', 'Facials'];
+  
+  // Filter and sort categories based on the order, excluding Injectables
+  const categories = categoryOrder.filter(cat => 
+    services.some(s => s.category === cat)
+  );
 
   return (
     <div className="pt-40 pb-32 bg-brand-cream/20">
@@ -49,7 +55,7 @@ export default function ServicesPage() {
                           ))}
                         </ul>
                       </div>
-                      <BookingButton size="sm" className="w-full md:w-auto self-start" />
+                      <BookingButton size="sm" label="Book This Treatment" className="w-full md:w-auto self-start" />
                     </div>
                   </div>
                 ))}
