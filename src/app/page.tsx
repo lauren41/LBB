@@ -9,7 +9,7 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       {/* Hero Section - Philosophy Focus */}
-      <section className="relative min-h-[600px] pt-64 pb-24 flex flex-col items-center justify-center bg-brand-cream border-b border-brand-gold/10 overflow-hidden">
+      <section className="relative min-h-[600px] pt-72 pb-24 flex flex-col items-center justify-center bg-brand-cream border-b border-brand-gold/10 overflow-hidden">
         <div className="container mx-auto px-6 relative z-10 text-center">
           <div className="max-w-4xl mx-auto animate-fade-in space-y-12">
             <div className="space-y-6">
@@ -132,7 +132,7 @@ export default function Home() {
           <h2 className="text-4xl md:text-6xl font-headline mb-16 leading-tight text-brand-navy">The Art of Transformation</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16 max-w-5xl mx-auto">
             {galleryItems.map((item) => (
-              <div key={item.id} className="relative group overflow-hidden bg-white shadow-xl">
+              <div key={item.id} className="relative group overflow-hidden bg-white shadow-xl border border-brand-rose/30">
                 <div className="relative aspect-square md:aspect-[16/10]">
                   {item.image && (
                     <Image 
