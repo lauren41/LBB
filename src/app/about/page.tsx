@@ -8,6 +8,11 @@ export default function AboutPage() {
   return (
     <div className="pt-40 pb-32 bg-brand-cream/20 overflow-hidden">
       <div className="container mx-auto px-6">
+        {/* Our Story Header */}
+        <div className="text-center max-w-3xl mx-auto mb-20">
+          <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium mb-6 block">Our Story</span>
+        </div>
+
         {/* Narrative Section */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center mb-40">
           <div className="relative h-[700px] w-full group">
