@@ -59,6 +59,14 @@ export const services = [
     image: PlaceHolderImages.find(img => img.id === 'service-facial')?.imageUrl
   },
   {
+    id: 'skinpen',
+    category: 'Microneedling',
+    title: 'SkinPen® Microneedling',
+    description: 'The first FDA-cleared microneedling device to treat acne scars and fine lines by stimulating natural collagen production.',
+    benefits: ['Collagen Induction', 'Scar Reduction', 'Safe for All Tones'],
+    image: PlaceHolderImages.find(img => img.id === 'service-facial')?.imageUrl
+  },
+  {
     id: 'bbl-hero',
     category: 'Lasers',
     title: 'BBL® HERO™',
@@ -73,14 +81,6 @@ export const services = [
     description: 'A gentle but powerful fractionated laser designed to improve skin texture and correct initial signs of sun damage. Suitable for all skin types year-round.',
     benefits: ['Refines Texture', 'Brightens Tone', 'Low Downtime'],
     image: PlaceHolderImages.find(img => img.id === 'service-laser')?.imageUrl
-  },
-  {
-    id: 'skinpen',
-    category: 'Radio-Frequency',
-    title: 'SkinPen® Microneedling',
-    description: 'The first FDA-cleared microneedling device to treat acne scars and fine lines by stimulating natural collagen production.',
-    benefits: ['Collagen Induction', 'Scar Reduction', 'Safe for All Tones'],
-    image: PlaceHolderImages.find(img => img.id === 'service-facial')?.imageUrl
   },
   {
     id: 'consultation',

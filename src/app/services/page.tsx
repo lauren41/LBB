@@ -6,7 +6,7 @@ import { Check } from "lucide-react";
 
 export default function ServicesPage() {
   // Ordered categories based on user preference
-  const categoryOrder = ['Facials', 'Lips & Brows', 'Chemical Peels', 'Lasers', 'Radio-Frequency'];
+  const categoryOrder = ['Facials', 'Lips & Brows', 'Chemical Peels', 'Microneedling', 'Lasers', 'Radio-Frequency'];
   
   const categories = categoryOrder.filter(cat => 
     services.some(s => s.category === cat)
