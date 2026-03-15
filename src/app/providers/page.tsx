@@ -8,14 +8,6 @@ export default function ProvidersPage() {
   return (
     <div className="pt-40 pb-32 bg-brand-cream/20">
       <div className="container mx-auto px-6">
-        <div className="text-center max-w-3xl mx-auto mb-20">
-          <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium mb-6 block">Our Experts</span>
-          <h1 className="text-4xl md:text-6xl font-headline mb-8 leading-tight">Elevated Expertise</h1>
-          <p className="text-lg text-muted-foreground font-light leading-relaxed">
-            Lauren Bays Beauty was founded on the belief that aesthetic treatments should be as restorative as they are effective. Every member of our team is hand-selected not just for their clinical expertise, but for their commitment to an elevated patient experience.
-          </p>
-        </div>
-
         <div className="space-y-32">
           {providers.map((provider, index) => (
             <div 
