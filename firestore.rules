@@ -1,0 +1,163 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * Lauren Bays Beauty - Security Rules Strategy
+     * 
+     * Core Philosophy:
+     * This ruleset implements a CMS-style security model where the majority of site content 
+     * (Services, Products, Providers, Gallery Items) is publicly readable but restricted 
+     * to "Admin" users for all modifications. Admin status is determined by a lookup in 
+     * a dedicated /roles_admin/ collection.
+     * 
+     * Data Structure:
+     * The application uses a flat, top-level collection structure for all primary entities. 
+     * This minimizes hierarchical complexity and ensures that authorization decisions 
+     * are independent of document nesting.
+     * 
+     * Key Security Decisions:
+     * 1. Public Content: All marketing and informational collections are globally readable 
+     *    to ensure SEO compatibility and ease of access for unauthenticated visitors.
+     * 2. Admin Lookup: Authorization for writes is decoupled from the content itself. 
+     *    An existence check on the /roles_admin/{userId} path serves as the "source of truth" 
+     *    for administrative privileges.
+     * 3. Lead Privacy: The 'StayConnectedLead' collection is designed as a "write-only" 
+     *    mailbox for the public. Anyone can submit a lead (create), but only admins 
+     *    can view or manage them.
+     * 4. Structural Segregation: Administrative roles are stored in a separate, 
+     *    isolated collection to prevent accidental exposure of user lists or permissions.
+     */
+
+    // --- Helper Functions ---
+
+    /** Checks if the user is authenticated with Firebase Auth. */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /** 
+     * Checks if the authenticated user has an administrator record. 
+     * Uses a lookup to the dedicated /roles_admin collection.
+     */
+    function isAdmin() {
+      return isSignedIn() && exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
+    }
+
+    /** Verifies that a document exists before an update or delete operation. */
+    function isExisting() {
+      return resource != null;
+    }
+
+    // --- Collection Rules ---
+
+    /**
+     * @description Publicly readable classifications for services and gallery treatments.
+     * @path /categories/{categoryId}
+     * @allow (get/list) Public access for site visitors.
+     * @allow (create/update/delete) Admin users only.
+     * @deny Writes from non-admin users.
+     * @principle Public read with role-based write access.
+     */
+    match /categories/{categoryId} {
+      allow get, list: if true;
+      allow create: if isAdmin();
+      allow update, delete: if isAdmin() && isExisting();
+    }
+
+    /**
+     * @description Beauty and wellness service details, including image URLs for CMS editing.
+     * @path /services/{serviceId}
+     * @allow (get/list) Public access for marketing display.
+     * @allow (create/update/delete) Admin users only (enables the image-edit feature).
+     * @deny Write access for anonymous or non-admin users.
+     * @principle Decoupled role-based authorization for public content.
+     */
+    match /services/{serviceId} {
+      allow get, list: if true;
+      allow create: if isAdmin();
+      allow update, delete: if isAdmin() && isExisting();
+    }
+
+    /**
+     * @description Staff provider bios and headshots.
+     * @path /providers/{providerId}
+     * @allow (get/list) Public access to view staff.
+     * @allow (create/update/delete) Admin users only.
+     * @deny Writes from standard users.
+     * @principle Global read access for business information.
+     */
+    match /providers/{providerId} {
+      allow get, list: if true;
+      allow create: if isAdmin();
+      allow update, delete: if isAdmin() && isExisting();
+    }
+
+    /**
+     * @description Display-only products showcased on the website.
+     * @path /products/{productId}
+     * @allow (get/list) Public access to browse products.
+     * @allow (create/update/delete) Admin users only.
+     * @deny Modifying product display order or images by non-admins.
+     * @principle Role-based content management.
+     */
+    match /products/{productId} {
+      allow get, list: if true;
+      allow create: if isAdmin();
+      allow update, delete: if isAdmin() && isExisting();
+    }
+
+    /**
+     * @description Before-and-after gallery items and their associated image URLs.
+     * @path /galleryItems/{galleryItemId}
+     * @allow (get/list) Public access to the gallery.
+     * @allow (create/update/delete) Admin users only.
+     * @deny Uploading/Changing gallery content by non-admins.
+     * @principle Public consumption with strictly authorized curation.
+     */
+    match /galleryItems/{galleryItemId} {
+      allow get, list: if true;
+      allow create: if isAdmin();
+      allow update, delete: if isAdmin() && isExisting();
+    }
+
+    /**
+     * @description Global site configuration singleton (phone, email, hero images).
+     * @path /siteConfiguration/singleton
+     * @allow (get/list) Public access for site metadata.
+     * @allow (update) Admin users only to modify site-wide settings.
+     * @deny (create/delete) Prevent deletion or creation of extra config docs.
+     * @principle Singleton resource management for site settings.
+     */
+    match /siteConfiguration/{configId} {
+      allow get, list: if true;
+      allow update: if isAdmin() && isExisting();
+      allow create, delete: if isAdmin(); // Allow admins to manage the singleton if necessary.
+    }
+
+    /**
+     * @description Sensitive lead data captured from the website form.
+     * @path /stayConnectedLeads/{leadId}
+     * @allow (create) Public "mailbox" access for anyone to submit the form.
+     * @allow (get/list/update/delete) Admin users only to review leads.
+     * @deny (get/list) Reading leads by site visitors or competitors.
+     * @principle Write-only public access for data collection; role-restricted reading.
+     */
+    match /stayConnectedLeads/{leadId} {
+      allow create: if true;
+      allow get, list, update, delete: if isAdmin();
+    }
+
+    /**
+     * @description Internal authorization table defining which UIDs are administrators.
+     * @path /roles_admin/{userId}
+     * @allow (get/list/create/update/delete) Admin users only.
+     * @deny Access to the permission list by any non-admin.
+     * @principle Authorization Independence (DBAC).
+     */
+    match /roles_admin/{userId} {
+      allow get, list, create, update, delete: if isAdmin();
+    }
+
+  }
+}

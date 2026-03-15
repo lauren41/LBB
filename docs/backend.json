@@ -1,0 +1,490 @@
+{
+  "entities": {
+    "Category": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Category",
+      "type": "object",
+      "description": "Represents a classification category used for grouping services or gallery items (e.g., 'Injectables', 'BBL').",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Category entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the category (e.g., 'Injectables', 'Laser Treatments')."
+        },
+        "type": {
+          "type": "string",
+          "description": "Indicates the type of content this category applies to, enabling differentiation for services versus gallery treatments.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "type"
+      ]
+    },
+    "Service": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Service",
+      "type": "object",
+      "description": "Represents a beauty or wellness service offered by Lauren Bays Beauty.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Service entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the service."
+        },
+        "description": {
+          "type": "string",
+          "description": "A detailed description of the service."
+        },
+        "benefits": {
+          "type": "array",
+          "description": "A list of key benefits a client can expect from this service.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "imageURL": {
+          "type": "string",
+          "description": "The URL for an image representing the service, used in service cards or detail pages. (Relationship: Service 1:1 ImageAsset)",
+          "format": "uri"
+        },
+        "categoryIds": {
+          "type": "array",
+          "description": "References to Categories this service belongs to. (Relationship: Service N:N Category)",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "benefits"
+      ]
+    },
+    "Provider": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Provider",
+      "type": "object",
+      "description": "Represents a beauty or wellness provider (staff member) at Lauren Bays Beauty.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Provider entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The full name of the provider."
+        },
+        "title": {
+          "type": "string",
+          "description": "The professional title of the provider (e.g., 'Aesthetician', 'Nurse Practitioner')."
+        },
+        "bio": {
+          "type": "string",
+          "description": "A short biographical description of the provider."
+        },
+        "specialties": {
+          "type": "array",
+          "description": "A list of specialties or areas of expertise for the provider.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "credentials": {
+          "type": "array",
+          "description": "A list of academic or professional credentials and certifications.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "headshotURL": {
+          "type": "string",
+          "description": "The URL for the provider's headshot image. (Relationship: Provider 1:1 ImageAsset)",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "title",
+        "bio",
+        "specialties",
+        "headshotURL"
+      ]
+    },
+    "Product": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Product",
+      "type": "object",
+      "description": "Represents a product showcased on the Lauren Bays Beauty website (display only, not e-commerce).",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Product entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the product."
+        },
+        "brand": {
+          "type": "string",
+          "description": "The brand of the product."
+        },
+        "description": {
+          "type": "string",
+          "description": "A short description of the product."
+        },
+        "imageURL": {
+          "type": "string",
+          "description": "The URL for the product's image. (Relationship: Product 1:1 ImageAsset)",
+          "format": "uri"
+        },
+        "displayOrder": {
+          "type": "number",
+          "description": "An optional numerical value to control the display order of products on the website."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "brand",
+        "description",
+        "imageURL"
+      ]
+    },
+    "GalleryItem": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "GalleryItem",
+      "type": "object",
+      "description": "Represents a before-and-after image set for the gallery.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the GalleryItem entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "An optional title for the gallery item, used for internal reference or alt text."
+        },
+        "caption": {
+          "type": "string",
+          "description": "A short caption describing the before and after transformation."
+        },
+        "beforeImageURL": {
+          "type": "string",
+          "description": "The URL for the 'before' image. (Relationship: GalleryItem 1:1 ImageAsset)",
+          "format": "uri"
+        },
+        "afterImageURL": {
+          "type": "string",
+          "description": "The URL for the 'after' image. (Relationship: GalleryItem 1:1 ImageAsset)",
+          "format": "uri"
+        },
+        "treatmentCategoryIds": {
+          "type": "array",
+          "description": "References to Categories used for filtering gallery items by treatment. (Relationship: GalleryItem N:N Category)",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "caption",
+        "beforeImageURL",
+        "afterImageURL",
+        "treatmentCategoryIds"
+      ]
+    },
+    "StayConnectedLead": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "StayConnectedLead",
+      "type": "object",
+      "description": "Represents a lead captured through the 'Stay Connected' signup form.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the StayConnectedLead entity."
+        },
+        "firstName": {
+          "type": "string",
+          "description": "The first name of the lead."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "The last name of the lead."
+        },
+        "email": {
+          "type": "string",
+          "description": "The email address of the lead.",
+          "format": "email"
+        },
+        "phone": {
+          "type": "string",
+          "description": "The optional phone number of the lead."
+        },
+        "marketingConsent": {
+          "type": "boolean",
+          "description": "Indicates whether the lead has given consent for marketing communications."
+        },
+        "submissionDateTime": {
+          "type": "string",
+          "description": "The date and time when the lead form was submitted.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "firstName",
+        "lastName",
+        "email",
+        "submissionDateTime"
+      ]
+    },
+    "SiteConfiguration": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "SiteConfiguration",
+      "type": "object",
+      "description": "Stores global website configuration and contact information, typically as a singleton entity.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the SiteConfiguration entity (e.g., 'singleton')."
+        },
+        "companyName": {
+          "type": "string",
+          "description": "The official name of the company."
+        },
+        "mainPhoneNumber": {
+          "type": "string",
+          "description": "The primary contact phone number for the business."
+        },
+        "mainEmail": {
+          "type": "string",
+          "description": "The primary contact email address for the business.",
+          "format": "email"
+        },
+        "physicalAddress": {
+          "type": "string",
+          "description": "The physical street address of the business."
+        },
+        "instagramURL": {
+          "type": "string",
+          "description": "The URL to the business's Instagram profile.",
+          "format": "uri"
+        },
+        "facebookURL": {
+          "type": "string",
+          "description": "The URL to the business's Facebook page (optional).",
+          "format": "uri"
+        },
+        "tiktokURL": {
+          "type": "string",
+          "description": "The URL to the business's TikTok profile (optional).",
+          "format": "uri"
+        },
+        "youtubeURL": {
+          "type": "string",
+          "description": "The URL to the business's YouTube channel (optional).",
+          "format": "uri"
+        },
+        "businessHoursDescription": {
+          "type": "string",
+          "description": "A textual description of the business operating hours."
+        },
+        "heroImageURL": {
+          "type": "string",
+          "description": "The URL for the main hero image displayed on the homepage. (Relationship: SiteConfiguration 1:1 ImageAsset)",
+          "format": "uri"
+        },
+        "aboutPageHeroImageURL": {
+          "type": "string",
+          "description": "The URL for the hero image displayed on the About page. (Relationship: SiteConfiguration 1:1 ImageAsset)",
+          "format": "uri"
+        },
+        "galleryDisclaimer": {
+          "type": "string",
+          "description": "The legal disclaimer text to be displayed on the Before & After Gallery page."
+        },
+        "seoTitlePrefix": {
+          "type": "string",
+          "description": "A prefix applied to page titles for SEO purposes (e.g., 'Lauren Bays Beauty |')."
+        },
+        "seoDescriptionSuffix": {
+          "type": "string",
+          "description": "A suffix applied to meta descriptions for SEO purposes."
+        },
+        "mangomintCompanyId": {
+          "type": "string",
+          "description": "The unique company ID used for Mangomint booking integration."
+        },
+        "mangomintBookingURL": {
+          "type": "string",
+          "description": "The direct booking URL for Mangomint, used as a fallback.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "companyName",
+        "mainPhoneNumber",
+        "mainEmail",
+        "physicalAddress",
+        "instagramURL",
+        "businessHoursDescription",
+        "heroImageURL",
+        "galleryDisclaimer",
+        "seoTitlePrefix",
+        "seoDescriptionSuffix",
+        "mangomintCompanyId",
+        "mangomintBookingURL"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/categories/{categoryId}",
+        "definition": {
+          "entityName": "Category",
+          "schema": {
+            "$ref": "#/backend/entities/Category"
+          },
+          "description": "Stores classifications used for grouping services and gallery items. This collection is publicly readable. Admin users can create, update, and delete entries. Does not contain denormalized authorization fields as it's publicly readable.",
+          "params": [
+            {
+              "name": "categoryId",
+              "description": "The unique identifier for the category."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/services/{serviceId}",
+        "definition": {
+          "entityName": "Service",
+          "schema": {
+            "$ref": "#/backend/entities/Service"
+          },
+          "description": "Stores details about beauty and wellness services offered. This collection is publicly readable. Admin users can create, update, and delete entries, including the 'imageURL'. Does not contain denormalized authorization fields as it's publicly readable.",
+          "params": [
+            {
+              "name": "serviceId",
+              "description": "The unique identifier for the service."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/providers/{providerId}",
+        "definition": {
+          "entityName": "Provider",
+          "schema": {
+            "$ref": "#/backend/entities/Provider"
+          },
+          "description": "Stores information about beauty and wellness providers (staff members). This collection is publicly readable. Admin users can create, update, and delete entries, including the 'headshotURL'. Does not contain denormalized authorization fields as it's publicly readable.",
+          "params": [
+            {
+              "name": "providerId",
+              "description": "The unique identifier for the provider."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/products/{productId}",
+        "definition": {
+          "entityName": "Product",
+          "schema": {
+            "$ref": "#/backend/entities/Product"
+          },
+          "description": "Stores details about products showcased on the website. This collection is publicly readable. Admin users can create, update, and delete entries, including the 'imageURL'. Does not contain denormalized authorization fields as it's publicly readable.",
+          "params": [
+            {
+              "name": "productId",
+              "description": "The unique identifier for the product."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/galleryItems/{galleryItemId}",
+        "definition": {
+          "entityName": "GalleryItem",
+          "schema": {
+            "$ref": "#/backend/entities/GalleryItem"
+          },
+          "description": "Stores before-and-after image sets for the gallery. This collection is publicly readable. Admin users can create, update, and delete entries, including 'beforeImageURL' and 'afterImageURL'. Does not contain denormalized authorization fields as it's publicly readable.",
+          "params": [
+            {
+              "name": "galleryItemId",
+              "description": "The unique identifier for the gallery item."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/siteConfiguration/singleton",
+        "definition": {
+          "entityName": "SiteConfiguration",
+          "schema": {
+            "$ref": "#/backend/entities/SiteConfiguration"
+          },
+          "description": "Stores global website configuration and contact information as a single, singleton document ('singleton'). This document is publicly readable. Admin users can update all fields, including various image URLs like 'heroImageURL'. Does not contain denormalized authorization fields as it's publicly readable.",
+          "params": []
+        }
+      },
+      {
+        "path": "/stayConnectedLeads/{leadId}",
+        "definition": {
+          "entityName": "StayConnectedLead",
+          "schema": {
+            "$ref": "#/backend/entities/StayConnectedLead"
+          },
+          "description": "Stores leads captured through the 'Stay Connected' signup form. This collection is writable by any user (authenticated or unauthenticated for submission) but is only readable, updated, or deleted by administrators. This ensures sensitive lead data is not publicly exposed.",
+          "params": [
+            {
+              "name": "leadId",
+              "description": "The unique identifier for the submitted lead."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/roles_admin/{userId}",
+        "definition": {
+          "entityName": "AdminRole",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "A dedicated collection for Database Access Control (DBAC). The existence of a document in this collection, where the document ID matches a user's UID, signifies that the user is an administrator. This collection is only readable and writable by other administrators, ensuring robust access control for managing admin users. This is a crucial collection for Authorization Independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The Firebase Authentication UID of the user with administrator privileges."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The recommended Firestore structure is designed to be secure, scalable, and highly debuggable, strictly adhering to the core design principles. It primarily utilizes top-level collections for all content, ensuring clear separation of concerns and simplified security rules. Authorization independence is paramount, meaning no document's access control depends on a hierarchical parent document's data. This is achieved by storing all authorization contexts (specifically admin roles) in a flat, denormalized collection.\n\nFor **Authorization Independence**, all public-facing content entities (Categories, Services, Providers, Products, Gallery Items, Site Configuration) are housed in top-level collections (e.g., '/services/{serviceId}'). Their security rules will explicitly permit public read access globally. Admin write access to these public content collections, and all access to sensitive data like leads, is governed by a flat `/roles_admin/{userId}` collection. An administrator's status is verified by a simple `get(/databases/$(database)/documents/roles_admin/$(request.auth.uid)).exists()` check. This pattern eliminates complex hierarchical lookups in security rules, enabling atomic updates and significantly reducing rule complexity and potential for errors. The `imageURL` fields within these documents, which are subject to admin edits, are updated directly via this admin access, further simplifying the process without requiring separate image asset entities in Firestore for authorization.\n\n**QAPs (Queries Are Not Filters)** are fully supported by the structural segregation. All public content collections are entirely readable by any user, meaning a `list` operation will always return all relevant documents without requiring any filtering logic in the security rules (e.g., `allow read: if true;`). This is the most efficient and robust way to serve public data. For sensitive data, such as `stayConnectedLeads`, the collection is designed for public `create` (allowing form submissions) but restricts `read`, `update`, and `delete` operations exclusively to authenticated administrators. This ensures that non-admin `list` operations on sensitive data will fail by default, upholding the QAP principle by design. The `/roles_admin` collection itself is accessible only to authenticated administrators, preventing unauthorized users from even querying for role information. This clear division of collections based on their security posture guarantees that queries inherently reflect authorized access without implicit filtering, making the system highly predictable and debuggable."
+  }
+}
