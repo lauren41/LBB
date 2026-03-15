@@ -90,6 +90,12 @@
       "description": "Before and After - Skin Rejuvenation",
       "imageUrl": "https://picsum.photos/seed/skin-texture-improvement/800/800",
       "imageHint": "skin results"
+    },
+    {
+      "id": "team-photo-contact",
+      "description": "Lauren Bays Beauty team photo",
+      "imageUrl": "https://storage.googleapis.com/tag-and-search-dev-studio-images/nextn-1740955938837-1.png",
+      "imageHint": "team photo"
     }
   ]
 }

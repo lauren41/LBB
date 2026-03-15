@@ -1,3 +1,4 @@
+
 import { MapPin, Phone, Mail, Instagram, Clock } from "lucide-react";
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -79,11 +80,11 @@ export default function ContactPage() {
             </div>
           </div>
 
-          {/* Map Placeholder / Visual Side */}
+          {/* Map area with Team Photo Background */}
           <div className="relative h-[600px] bg-brand-gold/5 overflow-hidden shadow-2xl border border-brand-gold/20">
             {/* Map Placeholder Overlay */}
-            <div className="absolute inset-0 z-10 bg-brand-cream/10 backdrop-blur-[1px] flex items-center justify-center">
-              <div className="p-8 bg-white shadow-2xl text-center max-w-xs border border-brand-gold/20">
+            <div className="absolute inset-0 z-10 bg-brand-navy/10 backdrop-blur-[1px] flex items-center justify-center">
+              <div className="p-8 bg-white/95 shadow-2xl text-center max-w-xs border border-brand-gold/20">
                 <MapPin className="w-10 h-10 text-brand-gold mx-auto mb-4" />
                 <p className="text-xs uppercase tracking-widest font-bold mb-2">Lauren Bays Beauty</p>
                 <p className="text-xs text-muted-foreground">4840 Roswell Rd NE, E-250, Atlanta</p>
@@ -97,12 +98,12 @@ export default function ContactPage() {
                 </a>
               </div>
             </div>
-            {/* Visual background for the map area */}
+            {/* Visual background using the uploaded team photo */}
             <Image 
-              src={PlaceHolderImages.find(img => img.id === 'hero-lifestyle')?.imageUrl || ""}
-              alt="Studio Map Location"
+              src={PlaceHolderImages.find(img => img.id === 'team-photo-contact')?.imageUrl || ""}
+              alt="Lauren Bays Beauty Team"
               fill
-              className="object-cover opacity-30 grayscale"
+              className="object-cover opacity-60"
             />
           </div>
         </div>
