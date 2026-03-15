@@ -10,7 +10,7 @@ export default function ProductsPage() {
       <div className="container mx-auto px-6">
         <div className="text-center max-w-3xl mx-auto mb-20">
           <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium mb-6 block">Curation</span>
-          <h1 className="text-4xl md:text-6xl font-headline mb-8 leading-tight">Our Product Lines</h1>
+          <h1 className="text-4xl md:text-6xl font-headline mb-8 leading-tight text-brand-navy">Our Product Lines</h1>
           <p className="text-lg text-muted-foreground font-light leading-relaxed">
             We exclusively partner with medical-grade clinical brands that prioritize efficacy, high-purity ingredients, and scientifically proven results.
           </p>
@@ -18,7 +18,7 @@ export default function ProductsPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {productLines.map((line) => (
-            <div key={line.id} className="bg-white group overflow-hidden border border-brand-gold/10 hover:shadow-2xl transition-all duration-500">
+            <div key={line.id} className="bg-white group overflow-hidden border border-brand-rose/30 hover:shadow-2xl transition-all duration-500">
               <div className="relative aspect-square overflow-hidden bg-brand-cream p-12">
                 {line.image && (
                   <Image 
