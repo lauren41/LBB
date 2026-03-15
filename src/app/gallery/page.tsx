@@ -22,9 +22,6 @@ export default function GalleryPage() {
         <div className="text-center max-w-3xl mx-auto mb-20">
           <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium mb-6 block">Our Results</span>
           <h1 className="text-4xl md:text-6xl font-headline mb-8 leading-tight">The Art of Transformation</h1>
-          <p className="text-lg text-muted-foreground font-light leading-relaxed">
-            Real transformations from our valued clients. We believe in enhancing natural beauty through subtle, clinical expertise.
-          </p>
         </div>
 
         {/* Filters */}
