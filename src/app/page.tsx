@@ -98,7 +98,7 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-6xl mx-auto mb-16">
             {services.slice(0, 3).map((service) => (
-              <div key={service.id} className="group flex flex-col items-center text-center p-8 bg-brand-cream/30 border border-brand-gold/5 hover:border-brand-gold/20 transition-all duration-500">
+              <div key={service.id} className="group flex flex-col items-center text-center p-8 bg-brand-cream/30 border border-brand-rose/30 hover:border-brand-rose/60 transition-all duration-500">
                 <div className="relative w-full aspect-square mb-8 overflow-hidden shadow-lg">
                   {service.image && (
                     <Image 
