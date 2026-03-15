@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Button, ButtonProps } from "@/components/ui/button";
@@ -22,8 +21,8 @@ export default function BookingButton({ label = "Book Appointment", className, v
     <Button
       onClick={handleBooking}
       className={cn(
-        "font-medium tracking-wide uppercase text-xs px-8 py-6 rounded-none",
-        variant === "default" ? "bg-brand-gold hover:bg-brand-olive text-white" : "",
+        "font-medium tracking-wide uppercase text-xs px-8 py-6 rounded-none transition-all",
+        variant === "default" ? "bg-brand-rose hover:bg-brand-gold text-white" : "",
         className
       )}
       variant={variant}
