@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Sparkles, ShieldCheck, Heart } from "lucide-react";
@@ -18,9 +19,6 @@ export default function Home() {
               <h1 className="text-xl md:text-2xl lg:text-3xl font-headline leading-[1.4] text-brand-navy italic tracking-tight text-center max-w-3xl mx-auto">
                 An elevated approach to clinical beauty, where every treatment plan is individually curated to achieve natural results.
               </h1>
-              <p className="text-lg leading-relaxed text-muted-foreground font-light max-w-2xl mx-auto">
-                Lauren Bays Beauty was founded on the belief that aesthetic treatments should be as restorative as they are effective. Every member of our team is hand-selected not just for their clinical expertise, but for their commitment to an elevated patient experience.
-              </p>
             </div>
 
             <div className="p-8 border-l-2 border-brand-gold bg-white italic font-headline text-xl text-brand-navy leading-relaxed max-w-2xl mx-auto shadow-sm">

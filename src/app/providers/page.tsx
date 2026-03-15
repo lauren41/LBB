@@ -2,6 +2,7 @@
 import { providers } from "@/lib/data";
 import BookingButton from "@/components/booking-button";
 import Image from "next/image";
+import { cn } from "@/lib/utils";
 
 export default function ProvidersPage() {
   return (
@@ -11,7 +12,7 @@ export default function ProvidersPage() {
           <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium mb-6 block">Our Experts</span>
           <h1 className="text-4xl md:text-6xl font-headline mb-8 leading-tight">Elevated Expertise</h1>
           <p className="text-lg text-muted-foreground font-light leading-relaxed">
-            Our team of dedicated aesthetic specialists is committed to safety, education, and providing the highest standard of personalized care.
+            Lauren Bays Beauty was founded on the belief that aesthetic treatments should be as restorative as they are effective. Every member of our team is hand-selected not just for their clinical expertise, but for their commitment to an elevated patient experience.
           </p>
         </div>
 
@@ -54,8 +55,4 @@ export default function ProvidersPage() {
       </div>
     </div>
   );
-}
-
-function cn(...classes: any[]) {
-  return classes.filter(Boolean).join(' ');
 }
