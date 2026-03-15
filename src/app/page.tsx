@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Sparkles, ShieldCheck, Heart } from "lucide-react";
 import BookingButton from "@/components/booking-button";
-import { providers, galleryItems } from "@/lib/data";
+import { services, providers, galleryItems } from "@/lib/data";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export default function Home() {
@@ -89,15 +89,51 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Before & After Gallery Preview */}
+      {/* Featured Treatments Preview */}
       <section className="py-32 bg-white">
+        <div className="container mx-auto px-6">
+          <div className="text-center max-w-3xl mx-auto mb-20">
+            <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium mb-6 block">Our Services</span>
+            <h2 className="text-4xl md:text-6xl font-headline mb-8 leading-tight text-brand-navy">Curated Treatments</h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-6xl mx-auto mb-16">
+            {services.slice(0, 3).map((service) => (
+              <div key={service.id} className="group flex flex-col items-center text-center p-8 bg-brand-cream/30 border border-brand-gold/5 hover:border-brand-gold/20 transition-all duration-500">
+                <div className="relative w-full aspect-square mb-8 overflow-hidden shadow-lg">
+                  {service.image && (
+                    <Image 
+                      src={service.image} 
+                      alt={service.title} 
+                      fill 
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  )}
+                </div>
+                <h3 className="text-xl font-headline mb-4 text-brand-navy">{service.title}</h3>
+                <p className="text-sm text-muted-foreground mb-8 leading-relaxed line-clamp-2 font-light">{service.description}</p>
+                <Link href="/services" className="text-[10px] uppercase tracking-widest font-bold text-brand-rose hover:text-brand-navy flex items-center gap-2 transition-colors">
+                  Explore Treatment <ArrowRight className="w-3 h-3" />
+                </Link>
+              </div>
+            ))}
+          </div>
+          <div className="text-center">
+            <Link href="/services" className="inline-block px-12 py-5 border border-brand-navy text-brand-navy uppercase text-xs tracking-[0.2em] font-medium hover:bg-brand-navy hover:text-white transition-all">
+              View All Treatments
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Before & After Gallery Preview */}
+      <section className="py-32 bg-brand-cream/50">
         <div className="container mx-auto px-6 text-center">
           <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium mb-6 block">Real Results</span>
           <h2 className="text-4xl md:text-6xl font-headline mb-16 leading-tight text-brand-navy">The Art of Transformation</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16 max-w-5xl mx-auto">
             {galleryItems.map((item) => (
-              <div key={item.id} className="relative group overflow-hidden bg-brand-cream">
-                <div className="relative aspect-square">
+              <div key={item.id} className="relative group overflow-hidden bg-white shadow-xl">
+                <div className="relative aspect-square md:aspect-[16/10]">
                   {item.image && (
                     <Image 
                       src={item.image} 
@@ -112,9 +148,9 @@ export default function Home() {
                     </Link>
                   </div>
                 </div>
-                <div className="p-6">
-                  <h4 className="font-headline text-lg">{item.title}</h4>
-                  <p className="text-xs text-muted-foreground uppercase tracking-widest mt-2">{item.category}</p>
+                <div className="p-8">
+                  <h4 className="font-headline text-2xl mb-2">{item.title}</h4>
+                  <p className="text-[10px] text-brand-rose uppercase tracking-widest font-bold">{item.category}</p>
                 </div>
               </div>
             ))}
@@ -126,7 +162,7 @@ export default function Home() {
       </section>
 
       {/* Stay Connected CTA */}
-      <section className="py-32 bg-brand-cream flex justify-center border-t border-brand-gold/10">
+      <section className="py-32 bg-white flex justify-center border-t border-brand-gold/10">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 className="text-4xl md:text-5xl font-headline mb-6 leading-tight text-brand-navy">Elevate Your Skincare Journey</h2>
           <p className="text-lg text-muted-foreground mb-12 font-light">Join our exclusive mailing list for the latest treatments, events, and luxury skincare advice.</p>
