@@ -10,14 +10,13 @@ export default function Home() {
 
   return (
     <div className="flex flex-col">
-      {/* Hero Section - Narrative Focus */}
+      {/* Hero Section - Philosophy Focus */}
       <section className="relative min-h-[800px] pt-48 pb-24 flex items-center justify-center bg-brand-cream border-b border-brand-gold/10 overflow-hidden">
         <div className="container mx-auto px-6 relative z-10 text-center">
           <div className="max-w-4xl mx-auto animate-fade-in space-y-12">
             <div className="space-y-6">
-              <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium block">Our Story</span>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-headline leading-[1.2] text-brand-navy italic tracking-tight text-center">
-                Where clinical expertise meets restorative luxury.
+                An elevated approach to clinical beauty, where every treatment plan is individually curated to achieve natural results.
               </h1>
               <p className="text-lg leading-relaxed text-muted-foreground font-light max-w-2xl mx-auto">
                 Lauren Bays Beauty was founded on the belief that aesthetic treatments should be as restorative as they are effective. Every member of our team is hand-selected not just for their clinical expertise, but for their commitment to an elevated patient experience.
@@ -31,13 +30,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Philosophy Section */}
+      {/* Value Props Section */}
       <section className="py-32 bg-brand-cream/50">
         <div className="container mx-auto px-6 text-center max-w-4xl">
-          <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium mb-6 block">Our Philosophy</span>
-          <h2 className="text-4xl md:text-5xl font-headline mb-10 leading-tight text-brand-navy">
-            An elevated approach to clinical beauty, where every treatment plan is individually curated to achieve natural results.
-          </h2>
+          <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium mb-6 block">Our Values</span>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mt-20 text-center">
             <div className="flex flex-col items-center">
               <div className="w-16 h-16 rounded-full bg-brand-rose/10 flex items-center justify-center mb-6">
