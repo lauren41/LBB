@@ -60,7 +60,7 @@ export const services = [
   },
   {
     id: 'moxi',
-    category: 'Laser Treatments',
+    category: 'Lasers',
     title: 'MOXI™ Laser',
     description: 'A gentle but powerful fractionated laser designed to improve skin texture and correct initial signs of sun damage. Suitable for all skin types year-round.',
     benefits: ['Refines Texture', 'Brightens Tone', 'Low Downtime'],
@@ -68,7 +68,7 @@ export const services = [
   },
   {
     id: 'bbl-hero',
-    category: 'Laser Treatments',
+    category: 'Lasers',
     title: 'BBL® HERO™',
     description: 'The world’s most powerful IPL device. Effectively treats pigment, sun damage, and redness with unmatched speed and comfort.',
     benefits: ['Evens Skin Tone', 'Reduces Redness', 'Full Body Capability'],
