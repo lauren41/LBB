@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import BookingButton from "@/components/booking-button";
@@ -11,7 +12,7 @@ export default function AboutPage() {
         {/* Our Story Header */}
         <div className="text-center max-w-3xl mx-auto mb-20">
           <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium mb-6 block">Our Story</span>
-          <h1 className="text-4xl md:text-6xl font-headline mb-8 leading-tight">Lauren Bays Philosophy</h1>
+          <h1 className="text-4xl md:text-6xl font-headline mb-8 leading-tight text-brand-navy">Lauren Bays Philosophy</h1>
           <p className="text-lg text-muted-foreground font-light leading-relaxed">
             Lauren Bays Beauty was founded on the belief that aesthetic treatments should be as restorative as they are effective, blending clinical expertise with an elevated wellness experience.
           </p>
@@ -31,7 +32,8 @@ export default function AboutPage() {
             <div className="absolute -bottom-10 -right-10 w-64 h-64 border-[30px] border-brand-gold/10 pointer-events-none hidden md:block" />
           </div>
           <div className="space-y-10">
-            <div className="space-y-6">
+            <div className="space-y-8">
+              <h2 className="text-4xl md:text-5xl font-headline leading-tight text-brand-navy italic">Where clinical expertise meets restorative luxury.</h2>
               <p className="text-lg leading-relaxed text-muted-foreground font-light">
                 Every member of our team is hand-selected not just for their clinical expertise, but for their commitment to an elevated patient experience. We focus on subtle, natural results that leave people wondering why you look so refreshed.
               </p>
@@ -46,15 +48,15 @@ export default function AboutPage() {
         {/* Values Section */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center py-20 border-y border-brand-gold/10">
           <div className="space-y-4">
-            <h3 className="text-xl font-headline italic">Precision</h3>
+            <h3 className="text-xl font-headline italic text-brand-navy">Precision</h3>
             <p className="text-sm text-muted-foreground font-light leading-relaxed">Detailed analysis and precise application for optimal results.</p>
           </div>
           <div className="space-y-4">
-            <h3 className="text-xl font-headline italic">Purity</h3>
+            <h3 className="text-xl font-headline italic text-brand-navy">Purity</h3>
             <p className="text-sm text-muted-foreground font-light leading-relaxed">Only the highest quality products and advanced technology.</p>
           </div>
           <div className="space-y-4">
-            <h3 className="text-xl font-headline italic">Presence</h3>
+            <h3 className="text-xl font-headline italic text-brand-navy">Presence</h3>
             <p className="text-sm text-muted-foreground font-light leading-relaxed">A serene environment designed for your absolute comfort.</p>
           </div>
         </div>
