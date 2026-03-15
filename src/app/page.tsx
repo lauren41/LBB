@@ -20,15 +20,11 @@ export default function Home() {
                 An elevated approach to clinical beauty, where every treatment plan is individually curated to achieve natural results.
               </h1>
             </div>
-
-            <div className="p-8 border-l-2 border-brand-gold bg-white italic font-headline text-xl text-brand-navy leading-relaxed max-w-2xl mx-auto shadow-sm">
-              "True beauty isn't about perfection; it's about the confidence that comes from feeling your best in your own skin."
-            </div>
           </div>
         </div>
 
         {/* Value Props Integrated into Hero Flow */}
-        <div className="container mx-auto px-6 mt-24 max-w-5xl">
+        <div className="container mx-auto px-6 mt-20 max-w-5xl relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
             <div className="flex flex-col items-center">
               <div className="w-16 h-16 rounded-full bg-brand-rose/10 flex items-center justify-center mb-6">
@@ -51,6 +47,13 @@ export default function Home() {
               <h3 className="font-headline text-xl mb-4">Curated Results</h3>
               <p className="text-sm text-muted-foreground leading-relaxed max-w-[250px]">No two faces are alike. We customize every plan to honor your unique beauty.</p>
             </div>
+          </div>
+        </div>
+
+        {/* Quote Box - Now Under Values */}
+        <div className="container mx-auto px-6 mt-20 relative z-10 text-center">
+          <div className="p-8 border-l-2 border-brand-gold bg-white italic font-headline text-xl text-brand-navy leading-relaxed max-w-2xl mx-auto shadow-sm">
+            "True beauty isn't about perfection; it's about the confidence that comes from feeling your best in your own skin."
           </div>
         </div>
       </section>
