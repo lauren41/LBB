@@ -3,14 +3,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Sparkles, ShieldCheck, Heart } from "lucide-react";
 import BookingButton from "@/components/booking-button";
-import { services, providers } from "@/lib/data";
+import { services, providers, productLines } from "@/lib/data";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export default function Home() {
   return (
     <div className="flex flex-col">
       {/* Hero Section - Philosophy Focus */}
-      <section className="relative min-h-[700px] pt-[500px] pb-24 flex flex-col items-center justify-center bg-brand-cream border-b border-brand-gold/10 overflow-hidden">
+      <section className="relative min-h-[800px] pt-[550px] pb-24 flex flex-col items-center justify-center bg-brand-cream border-b border-brand-gold/10 overflow-hidden">
         <div className="container mx-auto px-6 relative z-10 text-center">
           <div className="max-w-4xl mx-auto animate-fade-in space-y-12">
             <div className="space-y-6">
@@ -114,6 +114,49 @@ export default function Home() {
           <div className="text-center">
             <Link href="/services" className="inline-block px-12 py-5 border border-brand-navy text-brand-navy uppercase text-xs tracking-[0.2em] font-medium hover:bg-brand-navy hover:text-white transition-all">
               View All Treatments
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Product Lines Preview */}
+      <section className="py-32 bg-brand-cream/30 border-t border-brand-gold/10">
+        <div className="container mx-auto px-6">
+          <div className="text-center max-w-3xl mx-auto mb-20">
+            <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium mb-6 block">Our Partners</span>
+            <h2 className="text-4xl md:text-6xl font-headline mb-8 leading-tight text-brand-navy">Medical-Grade Skincare</h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto mb-16">
+            {productLines.slice(0, 3).map((line) => (
+              <div key={line.id} className="bg-white group overflow-hidden border border-brand-rose hover:shadow-xl transition-all duration-500">
+                <div className="relative aspect-square overflow-hidden bg-brand-cream/50 p-8">
+                  {line.image && (
+                    <Image 
+                      src={line.image} 
+                      alt={line.name} 
+                      fill 
+                      className="object-contain p-8 group-hover:scale-105 transition-transform duration-700"
+                    />
+                  )}
+                </div>
+                <div className="p-8 text-center">
+                  <h3 className="text-xl font-headline mb-4">{line.name}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-6 line-clamp-2 font-light">
+                    {line.description}
+                  </p>
+                  <Link 
+                    href="/products" 
+                    className="text-[10px] uppercase tracking-widest font-bold text-brand-gold hover:text-brand-navy transition-all flex items-center justify-center gap-2"
+                  >
+                    Learn More <ArrowRight className="w-3 h-3" />
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="text-center">
+            <Link href="/products" className="inline-block px-12 py-5 border border-brand-navy text-brand-navy uppercase text-xs tracking-[0.2em] font-medium hover:bg-brand-navy hover:text-white transition-all">
+              Explore Our Product Lines
             </Link>
           </div>
         </div>
