@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Sparkles, ShieldCheck, Heart } from "lucide-react";
@@ -7,8 +6,6 @@ import { providers, galleryItems } from "@/lib/data";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export default function Home() {
-  const advisorImage = PlaceHolderImages.find(img => img.id === 'service-facial')?.imageUrl;
-
   return (
     <div className="flex flex-col">
       {/* Hero Section - Philosophy Focus */}
@@ -54,35 +51,6 @@ export default function Home() {
         <div className="container mx-auto px-6 mt-20 relative z-10 text-center">
           <div className="p-8 border-l-2 border-brand-gold bg-white italic font-headline text-xl text-brand-navy leading-relaxed max-w-2xl mx-auto shadow-sm">
             "True beauty isn't about perfection; it's about the confidence that comes from feeling your best in your own skin."
-          </div>
-        </div>
-      </section>
-
-      {/* AI Advisor CTA */}
-      <section className="py-24 bg-brand-navy text-brand-cream overflow-hidden">
-        <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <div>
-            <span className="text-brand-gold text-xs uppercase tracking-[0.4em] font-medium mb-6 block">Personalized Planning</span>
-            <h2 className="text-4xl md:text-6xl font-headline mb-8 leading-tight italic">Not sure where to begin?</h2>
-            <p className="text-lg opacity-80 mb-10 font-light leading-relaxed">
-              Use our AI-powered Treatment Advisor to receive custom recommendations based on your unique goals and skin concerns.
-            </p>
-            <Link 
-              href="/ai-advisor" 
-              className="inline-flex items-center gap-3 px-10 py-5 bg-brand-gold text-white uppercase text-xs tracking-[0.2em] font-medium hover:bg-white hover:text-brand-navy transition-all"
-            >
-              Start Advisor <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-          <div className="relative h-[500px] w-full lg:-mr-32 border-[20px] border-white/5">
-            {advisorImage && (
-              <Image 
-                src={advisorImage}
-                alt="Luxury Facial"
-                fill
-                className="object-cover"
-              />
-            )}
           </div>
         </div>
       </section>
