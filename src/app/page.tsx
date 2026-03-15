@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Sparkles, ShieldCheck, Heart } from "lucide-react";
 import BookingButton from "@/components/booking-button";
-import { services, providers, galleryItems } from "@/lib/data";
+import { providers, galleryItems } from "@/lib/data";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export default function Home() {
@@ -54,46 +54,6 @@ export default function Home() {
         <div className="container mx-auto px-6 mt-20 relative z-10 text-center">
           <div className="p-8 border-l-2 border-brand-gold bg-white italic font-headline text-xl text-brand-navy leading-relaxed max-w-2xl mx-auto shadow-sm">
             "True beauty isn't about perfection; it's about the confidence that comes from feeling your best in your own skin."
-          </div>
-        </div>
-      </section>
-
-      {/* Featured Services */}
-      <section className="py-32 bg-brand-cream/30">
-        <div className="container mx-auto px-6">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
-            <div className="max-w-xl">
-              <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium mb-4 block">Treatments</span>
-              <h2 className="text-4xl md:text-6xl font-headline leading-tight text-brand-navy">
-                Featured Treatments
-              </h2>
-            </div>
-            <Link href="/services" className="text-xs uppercase tracking-widest border-b border-brand-rose text-brand-rose hover:text-brand-navy transition-all pb-1 mb-2">
-              View All Treatments
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {services.slice(0, 3).map((service) => (
-              <div key={service.id} className="group relative overflow-hidden bg-white border border-transparent hover:border-brand-gold/20 transition-all duration-500 shadow-sm hover:shadow-xl">
-                <div className="relative h-80 w-full overflow-hidden">
-                  {service.image && (
-                    <Image 
-                      src={service.image} 
-                      alt={service.title} 
-                      fill 
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                  )}
-                </div>
-                <div className="p-10">
-                  <span className="text-[10px] uppercase tracking-[0.3em] text-brand-rose font-medium block mb-3">{service.category}</span>
-                  <h3 className="text-2xl font-headline mb-4">{service.title}</h3>
-                  <p className="text-sm text-muted-foreground mb-8 leading-relaxed">{service.description}</p>
-                  <BookingButton label="Book Treatment" variant="outline" className="w-full border-brand-gold/30 hover:border-brand-gold" />
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </section>
