@@ -3,68 +3,68 @@ import { PlaceHolderImages } from './placeholder-images';
 
 export const services = [
   {
-    id: 'botox',
-    category: 'Injectables',
-    title: 'Neurotoxins',
-    description: 'Precision treatments using Botox or Dysport to soften expression lines and prevent future aging.',
-    benefits: ['Softens wrinkles', 'Quick procedure', 'Natural movement'],
-    image: PlaceHolderImages.find(img => img.id === 'service-injectables')?.imageUrl
-  },
-  {
-    id: 'fillers',
-    category: 'Injectables',
-    title: 'Dermal Fillers',
-    description: 'Premium hyaluronic acid fillers to restore volume, contour features, and smooth deep lines.',
-    benefits: ['Volume restoration', 'Immediate results', 'Subtle enhancement'],
-    image: PlaceHolderImages.find(img => img.id === 'service-injectables')?.imageUrl
-  },
-  {
-    id: 'moxi',
-    category: 'Laser Treatments',
-    title: 'MOXI™ Laser',
-    description: 'A gentle but powerful fractionated laser treatment designed to improve skin texture and correct initial signs of sun damage.',
-    benefits: ['Refines texture', 'Brightens tone', 'Low downtime'],
-    image: PlaceHolderImages.find(img => img.id === 'service-laser')?.imageUrl
-  },
-  {
-    id: 'bbl-hero',
-    category: 'Laser Treatments',
-    title: 'BBL® HERO™',
-    description: 'The world’s most powerful IPL device, treating pigment, sun damage, and redness with unmatched speed and comfort.',
-    benefits: ['Evens skin tone', 'Reduces redness', 'Full body capability'],
-    image: PlaceHolderImages.find(img => img.id === 'service-laser')?.imageUrl
-  },
-  {
-    id: 'microneedling',
-    category: 'Skin Rejuvenation',
-    title: 'SkinPen® Microneedling',
-    description: 'The first FDA-cleared microneedling device to treat acne scars and fine lines by stimulating natural collagen production.',
-    benefits: ['Collagen induction', 'Scar reduction', 'Safe for all skin types'],
-    image: PlaceHolderImages.find(img => img.id === 'service-facial')?.imageUrl
-  },
-  {
-    id: 'biorepeel',
-    category: 'Skin Rejuvenation',
-    title: 'BioRePeel Blue',
-    description: 'An innovative peel treatment that uses biphasic technology to provide bio-stimulation and revitalization without the traditional peeling downtime.',
-    benefits: ['Instant glow', 'No downtime', 'Improves texture'],
-    image: PlaceHolderImages.find(img => img.id === 'service-facial')?.imageUrl
-  },
-  {
-    id: 'hydrafacial',
+    id: 'platinum-hydrafacial',
     category: 'Facials',
     title: 'Platinum Hydrafacial',
-    description: 'The ultimate Hydrafacial experience. Includes detoxification via lymphatic drainage, deep cleansing, and personalized boosters.',
-    benefits: ['Deep hydration', 'Lymphatic detox', 'Instant luminosity'],
+    description: 'The ultimate Hydrafacial experience. Includes detoxification via lymphatic drainage, deep cleansing, and personalized boosters to target specific concerns.',
+    benefits: ['Lymphatic Drainage', 'Custom Booster', 'LED Light Therapy'],
+    image: PlaceHolderImages.find(img => img.id === 'service-facial')?.imageUrl
+  },
+  {
+    id: 'deluxe-hydrafacial',
+    category: 'Facials',
+    title: 'Deluxe Hydrafacial',
+    description: 'An invigorating treatment that includes all the essentials of the Signature Hydrafacial while addressing specific skin concerns through specialized boosters.',
+    benefits: ['Custom Booster', 'LED Light Therapy', 'Deep Hydration'],
     image: PlaceHolderImages.find(img => img.id === 'service-facial')?.imageUrl
   },
   {
     id: 'custom-facial',
     category: 'Facials',
     title: 'Custom Clinical Facial',
-    description: 'A bespoke treatment combining clinical expertise with relaxation, tailored specifically to your skin’s needs on the day of treatment.',
-    benefits: ['Tailored approach', 'Restorative', 'Expert analysis'],
+    description: 'A bespoke treatment tailored specifically to your skin’s needs. Blends clinical expertise with an elevated wellness experience for immediate radiance.',
+    benefits: ['Bespoke Approach', 'Expert Analysis', 'Restorative'],
     image: PlaceHolderImages.find(img => img.id === 'service-facial')?.imageUrl
+  },
+  {
+    id: 'biorepeel',
+    category: 'Facials',
+    title: 'BioRePeel Blue',
+    description: 'An innovative peel treatment that provides bio-stimulation and revitalization without traditional peeling downtime. Perfect for instant luminosity.',
+    benefits: ['No Downtime', 'Instant Glow', 'Improved Texture'],
+    image: PlaceHolderImages.find(img => img.id === 'service-facial')?.imageUrl
+  },
+  {
+    id: 'moxi',
+    category: 'Laser Treatments',
+    title: 'MOXI™ Laser',
+    description: 'A gentle but powerful fractionated laser designed to improve skin texture and correct initial signs of sun damage. Suitable for all skin types year-round.',
+    benefits: ['Refines Texture', 'Brightens Tone', 'Low Downtime'],
+    image: PlaceHolderImages.find(img => img.id === 'service-laser')?.imageUrl
+  },
+  {
+    id: 'bbl-hero',
+    category: 'Laser Treatments',
+    title: 'BBL® HERO™',
+    description: 'The world’s most powerful IPL device. Effectively treats pigment, sun damage, and redness with unmatched speed and comfort.',
+    benefits: ['Evens Skin Tone', 'Reduces Redness', 'Full Body Capability'],
+    image: PlaceHolderImages.find(img => img.id === 'service-laser')?.imageUrl
+  },
+  {
+    id: 'skinpen',
+    category: 'Skin Rejuvenation',
+    title: 'SkinPen® Microneedling',
+    description: 'The first FDA-cleared microneedling device to treat acne scars and fine lines by stimulating natural collagen production.',
+    benefits: ['Collagen Induction', 'Scar Reduction', 'Safe for All Tones'],
+    image: PlaceHolderImages.find(img => img.id === 'service-facial')?.imageUrl
+  },
+  {
+    id: 'consultation',
+    category: 'Consultations',
+    title: 'Initial Consultation',
+    description: 'A comprehensive skin analysis and treatment roadmap tailored to your unique aesthetic goals and concerns.',
+    benefits: ['Expert Analysis', 'Customized Plan', 'Clinical Strategy'],
+    image: PlaceHolderImages.find(img => img.id === 'provider-1')?.imageUrl
   }
 ];
 

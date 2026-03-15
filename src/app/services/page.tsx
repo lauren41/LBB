@@ -5,8 +5,8 @@ import Image from "next/image";
 import { Check } from "lucide-react";
 
 export default function ServicesPage() {
-  // Define the order of categories we want to display, explicitly excluding Injectables as per request
-  const categoryOrder = ['Laser Treatments', 'Skin Rejuvenation', 'Facials'];
+  // Ordered explicitly to start with Facials, and excluding Injectables
+  const categoryOrder = ['Facials', 'Laser Treatments', 'Skin Rejuvenation'];
   
   const categories = categoryOrder.filter(cat => 
     services.some(s => s.category === cat)
