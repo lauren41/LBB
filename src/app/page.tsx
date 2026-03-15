@@ -64,7 +64,7 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-6xl mx-auto">
             {providers.map((provider) => (
-              <div key={provider.id} className="flex flex-col md:flex-row gap-8 items-center md:items-start text-center md:text-left p-8 bg-white shadow-sm border border-brand-gold/10">
+              <div key={provider.id} className="flex flex-col md:flex-row gap-8 items-center md:items-start text-center md:text-left p-8 bg-white shadow-sm border border-brand-rose/30">
                 <div className="relative w-48 h-64 flex-shrink-0">
                   {provider.image && (
                     <Image 
