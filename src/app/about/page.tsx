@@ -8,10 +8,6 @@ export default function AboutPage() {
   return (
     <div className="pt-40 pb-32 bg-brand-cream/20 overflow-hidden">
       <div className="container mx-auto px-6">
-        <div className="text-center max-w-3xl mx-auto mb-20">
-          <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium mb-6 block">Our Story</span>
-        </div>
-
         {/* Narrative Section */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center mb-40">
           <div className="relative h-[700px] w-full group">
@@ -27,10 +23,6 @@ export default function AboutPage() {
           </div>
           <div className="space-y-10">
             <div className="space-y-6">
-              <h2 className="text-4xl md:text-5xl font-headline leading-tight italic text-brand-navy">The Lauren Bays Philosophy</h2>
-              <p className="text-lg leading-relaxed text-muted-foreground font-light">
-                We believe that aesthetics is as much an art as it is a science. Our approach is never about changing who you are, but about refining your natural features to reflect how you feel inside.
-              </p>
               <p className="text-lg leading-relaxed text-muted-foreground font-light">
                 Every member of our team is hand-selected not just for their clinical expertise, but for their commitment to an elevated patient experience. We focus on subtle, natural results that leave people wondering why you look so refreshed.
               </p>
