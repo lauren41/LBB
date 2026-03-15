@@ -24,13 +24,13 @@ export default function Home() {
               <div className="flex flex-col gap-4 items-center">
                 <Link 
                   href="/services" 
-                  className="bg-brand-navy hover:bg-brand-gold text-white px-12 py-5 text-[11px] font-bold tracking-[0.2em] w-[280px] md:w-[350px] h-16 flex items-center justify-center text-center uppercase transition-all"
+                  className="bg-brand-gold hover:bg-brand-navy text-white px-12 py-5 text-[11px] font-bold tracking-[0.2em] w-[280px] md:w-[350px] h-16 flex items-center justify-center text-center uppercase transition-all"
                 >
                   Explore Services
                 </Link>
                 <BookingButton 
                   label="Book Appointment" 
-                  className="bg-brand-navy hover:bg-brand-gold text-white px-12 py-5 text-[11px] font-bold tracking-[0.2em] w-[280px] md:w-[350px] h-16" 
+                  className="bg-brand-gold hover:bg-brand-navy text-white px-12 py-5 text-[11px] font-bold tracking-[0.2em] w-[280px] md:w-[350px] h-16" 
                 />
               </div>
             </div>
