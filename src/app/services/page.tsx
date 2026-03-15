@@ -1,10 +1,11 @@
 import { services } from "@/lib/data";
 import BookingButton from "@/components/booking-button";
 import Image from "next/image";
-import { ArrowRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 
 export default function ServicesPage() {
-  const categories = Array.from(new Set(services.map(s => s.category)));
+  // Filter out the Injectables category from the display
+  const categories = Array.from(new Set(services.map(s => s.category))).filter(c => c !== 'Injectables');
 
   return (
     <div className="pt-40 pb-32 bg-brand-cream/20">
