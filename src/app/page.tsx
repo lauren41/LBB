@@ -6,13 +6,11 @@ import { services, providers, galleryItems } from "@/lib/data";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export default function Home() {
-  const heroImage = PlaceHolderImages.find(img => img.id === 'hero-lifestyle')?.imageUrl;
   const advisorImage = PlaceHolderImages.find(img => img.id === 'service-facial')?.imageUrl;
-  const founderImage = PlaceHolderImages.find(img => img.id === 'provider-1')?.imageUrl;
 
   return (
     <div className="flex flex-col">
-      {/* Hero Section - Replaced with Our Story Narrative */}
+      {/* Hero Section - Narrative Focus */}
       <section className="relative min-h-[800px] pt-48 pb-24 flex items-center justify-center bg-brand-cream border-b border-brand-gold/10 overflow-hidden">
         <div className="container mx-auto px-6 relative z-10 text-center">
           <div className="max-w-4xl mx-auto animate-fade-in space-y-12">
@@ -28,22 +26,6 @@ export default function Home() {
 
             <div className="p-8 border-l-2 border-brand-gold bg-white italic font-headline text-xl text-brand-navy leading-relaxed max-w-2xl mx-auto shadow-sm">
               "True beauty isn't about perfection; it's about the confidence that comes from feeling your best in your own skin."
-            </div>
-            
-            {/* Unified Action Box */}
-            <div className="bg-white p-10 md:p-14 inline-block shadow-2xl border border-brand-gold/5 relative">
-              <div className="flex flex-col gap-4 items-center">
-                <Link 
-                  href="/services" 
-                  className="bg-brand-gold hover:bg-brand-navy text-white px-12 py-5 text-[11px] font-bold tracking-[0.2em] w-[280px] md:w-[350px] h-16 flex items-center justify-center text-center uppercase transition-all"
-                >
-                  Explore Services
-                </Link>
-                <BookingButton 
-                  label="Book Appointment" 
-                  className="bg-brand-gold hover:bg-brand-navy text-white px-12 py-5 text-[11px] font-bold tracking-[0.2em] w-[280px] md:w-[350px] h-16" 
-                />
-              </div>
             </div>
           </div>
         </div>

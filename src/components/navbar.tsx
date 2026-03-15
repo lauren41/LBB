@@ -27,6 +27,14 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const handleBooking = () => {
+    if (typeof window !== 'undefined' && (window as any).Mangomint?.open) {
+      (window as any).Mangomint.open();
+    } else {
+      window.open("https://booking.mangomint.com/470523", "_blank");
+    }
+  };
+
   return (
     <nav className={cn(
       "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
@@ -75,6 +83,12 @@ export default function Navbar() {
                 {link.label}
               </Link>
             ))}
+            <button
+              onClick={handleBooking}
+              className="text-[10px] uppercase tracking-[0.25em] font-bold text-brand-rose hover:text-brand-gold transition-colors whitespace-nowrap border-b border-brand-rose/30 hover:border-brand-gold pb-0.5"
+            >
+              Book Appointment
+            </button>
           </div>
 
           {/* Mobile Toggle */}
@@ -104,6 +118,15 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
+          <button
+            onClick={() => {
+              setIsOpen(false);
+              handleBooking();
+            }}
+            className="text-lg font-headline uppercase tracking-widest text-brand-rose hover:text-brand-gold transition-colors border-b-2 border-brand-rose/30"
+          >
+            Book Appointment
+          </button>
         </div>
       </div>
     </nav>
