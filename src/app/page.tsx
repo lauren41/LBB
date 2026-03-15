@@ -8,8 +8,8 @@ import { EditableImage } from "@/components/editable-image";
 export default function Home() {
   return (
     <div className="flex flex-col">
-      {/* Hero Section */}
-      <section className="relative min-h-[850px] pt-[650px] pb-24 flex flex-col items-center justify-center bg-brand-cream border-b border-brand-gold/10 overflow-hidden">
+      {/* Hero Section - Padding top increased to move text down */}
+      <section className="relative min-h-[900px] pt-[650px] pb-24 flex flex-col items-center justify-center bg-brand-cream border-b border-brand-gold/10 overflow-hidden">
         <div className="container mx-auto px-6 relative z-10 text-center">
           <div className="max-w-4xl mx-auto animate-fade-in space-y-12">
             <h1 className="text-xl md:text-2xl lg:text-3xl font-headline leading-[1.4] text-brand-navy italic tracking-tight text-center max-w-3xl mx-auto">
@@ -118,7 +118,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Product Lines Section */}
+      {/* Product Lines Section - Now on Homepage */}
       <section className="py-32 bg-brand-cream/30 border-t border-brand-gold/10">
         <div className="container mx-auto px-6">
           <div className="text-center max-w-3xl mx-auto mb-20">

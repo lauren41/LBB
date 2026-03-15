@@ -1,8 +1,8 @@
 
 import { productLines } from "@/lib/data";
-import Image from "next/image";
 import { Info } from "lucide-react";
 import Link from "next/link";
+import { EditableImage } from "@/components/editable-image";
 
 export default function ProductsPage() {
   return (
@@ -19,14 +19,15 @@ export default function ProductsPage() {
           {productLines.map((line) => (
             <div key={line.id} className="bg-white group overflow-hidden border border-brand-rose hover:shadow-2xl transition-all duration-500">
               <div className="relative aspect-square overflow-hidden bg-brand-cream p-12">
-                {line.image && (
-                  <Image 
-                    src={line.image} 
-                    alt={line.name} 
-                    fill 
-                    className="object-contain p-12 group-hover:scale-105 transition-transform duration-700"
-                  />
-                )}
+                <EditableImage 
+                  collectionName="products"
+                  docId={line.id}
+                  fieldName="imageURL"
+                  fallbackUrl={line.image || ""}
+                  alt={line.name} 
+                  fill 
+                  className="object-contain p-12 group-hover:scale-105 transition-transform duration-700"
+                />
               </div>
               <div className="p-10 text-center">
                 <span className="text-[10px] uppercase tracking-[0.3em] text-brand-rose font-medium block mb-3">Partner Brand</span>
