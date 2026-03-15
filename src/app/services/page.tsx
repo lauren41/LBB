@@ -5,7 +5,6 @@ import Image from "next/image";
 import { Check } from "lucide-react";
 
 export default function ServicesPage() {
-  // Ordered categories based on user preference
   const categoryOrder = ['Facials', 'Lips & Brows', 'Chemical Peels', 'Microneedling', 'Lasers', 'Radio-Frequency'];
   
   const categories = categoryOrder.filter(cat => 
@@ -31,7 +30,7 @@ export default function ServicesPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
                 {services.filter(s => s.category === category).map((service) => (
-                  <div key={service.id} className="flex flex-col md:flex-row gap-8 bg-white p-8 shadow-sm border border-brand-gold/10 group hover:shadow-xl transition-all duration-500">
+                  <div key={service.id} className="flex flex-col md:flex-row gap-8 bg-white p-8 shadow-sm border border-brand-rose group hover:shadow-xl transition-all duration-500">
                     <div className="relative w-full md:w-48 aspect-square flex-shrink-0 overflow-hidden">
                       {service.image && (
                         <Image 
@@ -44,7 +43,10 @@ export default function ServicesPage() {
                     </div>
                     <div className="flex-1 flex flex-col justify-between">
                       <div>
-                        <h3 className="text-2xl font-headline mb-4">{service.title}</h3>
+                        <div className="flex flex-col mb-4">
+                          <h3 className="text-2xl font-headline text-brand-navy">{service.title}</h3>
+                          <span className="text-[10px] uppercase tracking-widest font-bold text-brand-gold mt-1">{service.price}</span>
+                        </div>
                         <p className="text-sm text-muted-foreground leading-relaxed mb-6">
                           {service.description}
                         </p>

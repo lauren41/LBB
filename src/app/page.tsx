@@ -4,24 +4,20 @@ import Link from "next/link";
 import { ArrowRight, Sparkles, ShieldCheck, Heart } from "lucide-react";
 import BookingButton from "@/components/booking-button";
 import { services, providers, productLines } from "@/lib/data";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export default function Home() {
   return (
     <div className="flex flex-col">
-      {/* Hero Section - Philosophy Focus */}
-      <section className="relative min-h-[800px] pt-[550px] pb-24 flex flex-col items-center justify-center bg-brand-cream border-b border-brand-gold/10 overflow-hidden">
+      {/* Hero Section */}
+      <section className="relative min-h-[850px] pt-[650px] pb-24 flex flex-col items-center justify-center bg-brand-cream border-b border-brand-gold/10 overflow-hidden">
         <div className="container mx-auto px-6 relative z-10 text-center">
           <div className="max-w-4xl mx-auto animate-fade-in space-y-12">
-            <div className="space-y-6">
-              <h1 className="text-xl md:text-2xl lg:text-3xl font-headline leading-[1.4] text-brand-navy italic tracking-tight text-center max-w-3xl mx-auto">
-                An elevated approach to clinical beauty, where every treatment plan is individually curated to achieve natural results.
-              </h1>
-            </div>
+            <h1 className="text-xl md:text-2xl lg:text-3xl font-headline leading-[1.4] text-brand-navy italic tracking-tight text-center max-w-3xl mx-auto">
+              An elevated approach to clinical beauty, where every treatment plan is individually curated to achieve natural results.
+            </h1>
           </div>
         </div>
 
-        {/* Value Props Integrated into Hero Flow */}
         <div className="container mx-auto px-6 mt-20 max-w-5xl relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
             <div className="flex flex-col items-center">
@@ -49,7 +45,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Meet Providers Preview */}
+      {/* Meet Providers Section */}
       <section className="py-32 bg-brand-cream">
         <div className="container mx-auto px-6">
           <div className="text-center max-w-3xl mx-auto mb-20">
@@ -83,7 +79,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Featured Treatments Preview */}
+      {/* Featured Treatments Section */}
       <section className="py-32 bg-white">
         <div className="container mx-auto px-6">
           <div className="text-center max-w-3xl mx-auto mb-20">
@@ -103,7 +99,8 @@ export default function Home() {
                     />
                   )}
                 </div>
-                <h3 className="text-xl font-headline mb-4 text-brand-navy">{service.title}</h3>
+                <h3 className="text-xl font-headline mb-2 text-brand-navy">{service.title}</h3>
+                <span className="text-[10px] uppercase tracking-widest text-brand-gold font-bold mb-4">{service.price}</span>
                 <p className="text-sm text-muted-foreground mb-8 leading-relaxed line-clamp-2 font-light">{service.description}</p>
                 <Link href="/services" className="text-[10px] uppercase tracking-widest font-bold text-brand-rose hover:text-brand-navy flex items-center gap-2 transition-colors">
                   Explore Treatment <ArrowRight className="w-3 h-3" />
@@ -119,7 +116,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Product Lines Preview */}
+      {/* Product Lines Section */}
       <section className="py-32 bg-brand-cream/30 border-t border-brand-gold/10">
         <div className="container mx-auto px-6">
           <div className="text-center max-w-3xl mx-auto mb-20">
@@ -162,7 +159,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Stay Connected CTA */}
+      {/* Newsletter CTA */}
       <section className="py-32 bg-brand-cream/50 flex justify-center border-t border-brand-gold/10">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 className="text-4xl md:text-5xl font-headline mb-6 leading-tight text-brand-navy">Elevate Your Skincare Journey</h2>

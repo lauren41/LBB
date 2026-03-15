@@ -3,7 +3,6 @@
 
 import Image from "next/image";
 import { galleryItems } from "@/lib/data";
-import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 
 export default function GalleryPage() {

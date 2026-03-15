@@ -6,6 +6,7 @@ export const services = [
     id: 'platinum-hydrafacial',
     category: 'Facials',
     title: 'Platinum Hydrafacial',
+    price: 'Starting at $325',
     description: 'The ultimate Hydrafacial experience. Includes detoxification via lymphatic drainage, deep cleansing, and personalized boosters to target specific concerns.',
     benefits: ['Lymphatic Drainage', 'Custom Booster', 'LED Light Therapy'],
     image: PlaceHolderImages.find(img => img.id === 'service-facial')?.imageUrl
@@ -14,6 +15,7 @@ export const services = [
     id: 'deluxe-hydrafacial',
     category: 'Facials',
     title: 'Deluxe Hydrafacial',
+    price: 'Starting at $275',
     description: 'An invigorating treatment that includes all the essentials of the Signature Hydrafacial while addressing specific skin concerns through specialized boosters.',
     benefits: ['Custom Booster', 'LED Light Therapy', 'Deep Hydration'],
     image: PlaceHolderImages.find(img => img.id === 'service-facial')?.imageUrl
@@ -22,6 +24,7 @@ export const services = [
     id: 'custom-facial',
     category: 'Facials',
     title: 'Custom Clinical Facial',
+    price: 'Starting at $150',
     description: 'A bespoke treatment tailored specifically to your skin’s needs. Blends clinical expertise with an elevated wellness experience for immediate radiance.',
     benefits: ['Bespoke Approach', 'Expert Analysis', 'Restorative'],
     image: PlaceHolderImages.find(img => img.id === 'service-facial')?.imageUrl
@@ -30,6 +33,7 @@ export const services = [
     id: 'lip-blushing',
     category: 'Lips & Brows',
     title: 'Lip Blushing',
+    price: 'Starting at $600',
     description: 'A semi-permanent cosmetic tattoo that enhances the natural color and shape of your lips, providing a soft, tinted appearance and defining the vermillion border.',
     benefits: ['Enhanced Color', 'Defined Shape', 'Long-lasting Result'],
     image: PlaceHolderImages.find(img => img.id === 'gallery-ba-1')?.imageUrl
@@ -38,6 +42,7 @@ export const services = [
     id: 'ombre-brows',
     category: 'Lips & Brows',
     title: 'Ombre Powder Brows',
+    price: 'Starting at $650',
     description: 'A semi-permanent brow technique that creates a soft, misty, powdered effect similar to wearing brow makeup. Ideal for all skin types.',
     benefits: ['Defined Brows', 'Soft Makeup Look', 'Smudge-proof'],
     image: PlaceHolderImages.find(img => img.id === 'gallery-ba-2')?.imageUrl
@@ -46,6 +51,7 @@ export const services = [
     id: 'vi-peel',
     category: 'Chemical Peels',
     title: 'VI Peel®',
+    price: 'Starting at $300',
     description: 'A medium-depth chemical peel that penetrates the dermis to address fine lines, wrinkles, acne, and hyperpigmentation with minimal downtime.',
     benefits: ['Corrects Pigment', 'Smooths Texture', 'Anti-Aging'],
     image: PlaceHolderImages.find(img => img.id === 'service-facial')?.imageUrl
@@ -54,6 +60,7 @@ export const services = [
     id: 'biorepeel',
     category: 'Chemical Peels',
     title: 'BioRePeel Blue',
+    price: 'Starting at $250',
     description: 'An innovative, biphasic peel that provides bio-stimulation and revitalization without the traditional peeling downtime. Perfect for instant luminosity.',
     benefits: ['No Downtime', 'Instant Glow', 'Improved Texture'],
     image: PlaceHolderImages.find(img => img.id === 'service-facial')?.imageUrl
@@ -62,6 +69,7 @@ export const services = [
     id: 'skinpen',
     category: 'Microneedling',
     title: 'SkinPen® Microneedling',
+    price: 'Starting at $350',
     description: 'The first FDA-cleared microneedling device to treat acne scars and fine lines by stimulating natural collagen production.',
     benefits: ['Collagen Induction', 'Scar Reduction', 'Safe for All Tones'],
     image: PlaceHolderImages.find(img => img.id === 'service-facial')?.imageUrl
@@ -70,6 +78,7 @@ export const services = [
     id: 'bbl-hero',
     category: 'Lasers',
     title: 'BBL® HERO™',
+    price: 'Starting at $450',
     description: 'The world’s most powerful IPL device. Effectively treats pigment, sun damage, and redness with unmatched speed and comfort.',
     benefits: ['Evens Skin Tone', 'Reduces Redness', 'Full Body Capability'],
     image: PlaceHolderImages.find(img => img.id === 'service-laser')?.imageUrl
@@ -78,6 +87,7 @@ export const services = [
     id: 'moxi',
     category: 'Lasers',
     title: 'MOXI™ Laser',
+    price: 'Starting at $600',
     description: 'A gentle but powerful fractionated laser designed to improve skin texture and correct initial signs of sun damage. Suitable for all skin types year-round.',
     benefits: ['Refines Texture', 'Brightens Tone', 'Low Downtime'],
     image: PlaceHolderImages.find(img => img.id === 'service-laser')?.imageUrl
@@ -86,6 +96,7 @@ export const services = [
     id: 'consultation',
     category: 'Consultations',
     title: 'Initial Consultation',
+    price: '$50 (Credited)',
     description: 'A comprehensive skin analysis and treatment roadmap tailored to your unique aesthetic goals and concerns.',
     benefits: ['Expert Analysis', 'Customized Plan', 'Clinical Strategy'],
     image: PlaceHolderImages.find(img => img.id === 'provider-1')?.imageUrl
