@@ -51,7 +51,7 @@ export default function ContactPage() {
             </div>
 
             <div className="p-10 bg-brand-navy text-brand-cream">
-              <h3 className="text-2xl font-headline mb-6 italic">Ready to reserve?</h3>
+              <h3 className="text-2xl font-headline mb-6 italic">Ready to Start your Transformation?</h3>
               <p className="text-sm opacity-80 mb-8 leading-relaxed">
                 Book your initial consultation or follow-up treatment directly through our secure online booking system.
               </p>
