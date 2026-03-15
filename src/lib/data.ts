@@ -27,10 +27,18 @@ export const services = [
     image: PlaceHolderImages.find(img => img.id === 'service-facial')?.imageUrl
   },
   {
+    id: 'vi-peel',
+    category: 'Chemical Peels',
+    title: 'VI Peel®',
+    description: 'A medium-depth chemical peel that penetrates the dermis to address fine lines, wrinkles, acne, and hyperpigmentation with minimal downtime.',
+    benefits: ['Corrects Pigment', 'Smooths Texture', 'Anti-Aging'],
+    image: PlaceHolderImages.find(img => img.id === 'service-facial')?.imageUrl
+  },
+  {
     id: 'biorepeel',
-    category: 'Facials',
+    category: 'Chemical Peels',
     title: 'BioRePeel Blue',
-    description: 'An innovative peel treatment that provides bio-stimulation and revitalization without traditional peeling downtime. Perfect for instant luminosity.',
+    description: 'An innovative, biphasic peel that provides bio-stimulation and revitalization without the traditional peeling downtime. Perfect for instant luminosity.',
     benefits: ['No Downtime', 'Instant Glow', 'Improved Texture'],
     image: PlaceHolderImages.find(img => img.id === 'service-facial')?.imageUrl
   },
