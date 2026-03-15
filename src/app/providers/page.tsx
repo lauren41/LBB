@@ -8,6 +8,14 @@ export default function ProvidersPage() {
   return (
     <div className="pt-40 pb-32 bg-brand-cream/20">
       <div className="container mx-auto px-6">
+        {/* Restored Intro Paragraph */}
+        <div className="text-center max-w-3xl mx-auto mb-20">
+          <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium mb-6 block">Our Specialists</span>
+          <p className="text-lg text-muted-foreground font-light leading-relaxed">
+            Every member of our team is hand-selected for their clinical expertise and commitment to an elevated patient experience. We focus on subtle, natural results that leave you feeling refreshed and confident.
+          </p>
+        </div>
+
         <div className="space-y-32">
           {providers.map((provider, index) => (
             <div 
