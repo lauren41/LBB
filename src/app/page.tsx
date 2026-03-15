@@ -90,7 +90,7 @@ export default function Home() {
             <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium block">Our Story</span>
             <h2 className="text-4xl md:text-5xl font-headline leading-tight text-brand-navy italic">Where clinical expertise meets restorative luxury.</h2>
             <p className="text-lg leading-relaxed text-muted-foreground font-light">
-              Lauren Bays Beauty was founded on the belief that aesthetic treatments should be as restorative as they are effective. We focus on subtle, natural results that honor your unique features.
+              Lauren Bays Beauty was founded on the belief that aesthetic treatments should be as restorative as they are effective. Every member of our team is hand-selected not just for their clinical expertise, but for their commitment to an elevated patient experience.
             </p>
             <div className="p-8 border-l-2 border-brand-gold bg-brand-cream/30 italic font-headline text-xl text-brand-navy leading-relaxed">
               "True beauty isn't about perfection; it's about the confidence that comes from feeling your best in your own skin."
@@ -108,7 +108,7 @@ export default function Home() {
           <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
             <div className="max-w-xl">
               <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium mb-4 block">Services</span>
-              <h2 className="text-4xl md:text-6xl font-headline leading-tight">
+              <h2 className="text-4xl md:text-6xl font-headline leading-tight text-brand-navy">
                 Curated Treatments.<br />Radiant Natural Results.
               </h2>
             </div>

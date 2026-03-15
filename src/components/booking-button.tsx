@@ -9,7 +9,6 @@ interface BookingButtonProps extends ButtonProps {
 
 export default function BookingButton({ label = "Book Appointment", className, variant = "default", ...props }: BookingButtonProps) {
   const handleBooking = () => {
-    // Check if Mangomint widget function is available
     if (typeof window !== 'undefined' && (window as any).Mangomint?.open) {
       (window as any).Mangomint.open();
     } else {
@@ -21,11 +20,11 @@ export default function BookingButton({ label = "Book Appointment", className, v
     <Button
       onClick={handleBooking}
       className={cn(
-        "font-medium tracking-wide uppercase text-xs px-8 py-6 rounded-none transition-all",
-        variant === "default" ? "bg-brand-gold hover:bg-brand-navy text-white" : "",
+        "font-bold tracking-[0.2em] uppercase text-[11px] px-8 py-6 rounded-none transition-all",
+        variant === "default" ? "bg-brand-gold hover:bg-brand-navy text-white" : "border-brand-gold/30 hover:border-brand-gold text-brand-navy",
         className
       )}
-      variant={variant}
+      variant={variant === "default" ? "default" : "outline"}
       {...props}
     >
       {label}

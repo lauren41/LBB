@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from "react";
@@ -35,10 +34,10 @@ export default function Navbar() {
     )}>
       <div className="container mx-auto px-6">
         <div className="flex items-center justify-between">
-          {/* Logo on the Left */}
+          {/* Logo Section */}
           <Link href="/" className="transition-transform duration-500 hover:scale-[1.02] flex items-center">
             <div className="flex flex-col items-center">
-              {/* Monogram Section - Significantly Larger */}
+              {/* Monogram Section */}
               <div className={cn(
                 "flex items-baseline mb-1 transition-all duration-500",
                 scrolled ? "opacity-0 h-0 overflow-hidden" : "opacity-100"
@@ -47,7 +46,7 @@ export default function Navbar() {
                 <span className="font-headline text-5xl md:text-6xl text-brand-rose leading-none -ml-1.5 md:-ml-2">B</span>
               </div>
               
-              {/* Text Logo Section */}
+              {/* Text Logo Section - Centered Layout */}
               <div className="flex flex-col items-center">
                 <span className={cn(
                   "font-headline tracking-[0.05em] uppercase leading-none text-brand-rose transition-all duration-500",
@@ -56,7 +55,7 @@ export default function Navbar() {
                   Lauren Bays
                 </span>
                 <span className={cn(
-                  "tracking-[0.4em] uppercase font-light leading-none mt-1 text-brand-rose/60 transition-all duration-500",
+                  "tracking-[0.4em] uppercase font-bold leading-none mt-1 text-brand-rose/60 transition-all duration-500",
                   scrolled ? "text-[6px]" : "text-[8px] md:text-[10px]"
                 )}>
                   Beauty
@@ -65,7 +64,7 @@ export default function Navbar() {
             </div>
           </Link>
 
-          {/* Desktop Nav - Right Aligned */}
+          {/* Desktop Nav */}
           <div className="hidden lg:flex items-center space-x-8">
             {navLinks.map((link) => (
               <Link

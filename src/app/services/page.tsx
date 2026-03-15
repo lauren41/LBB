@@ -11,7 +11,7 @@ export default function ServicesPage() {
       <div className="container mx-auto px-6">
         <div className="text-center max-w-3xl mx-auto mb-20">
           <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium mb-6 block">Our Offerings</span>
-          <h1 className="text-4xl md:text-6xl font-headline mb-8 leading-tight">
+          <h1 className="text-4xl md:text-6xl font-headline mb-8 leading-tight text-brand-navy">
             Curated Treatments.<br />Radiant Natural Results.
           </h1>
           <p className="text-lg text-muted-foreground font-light leading-relaxed">
