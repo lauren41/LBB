@@ -88,9 +88,9 @@ export default function PrivacyPolicyPage() {
             <div className="space-y-4">
               <p className="font-headline text-lg">Lauren Bays Beauty</p>
               <div className="space-y-3 font-light text-sm">
-                <div className="flex items-center gap-3">
-                  <MapPin className="w-4 h-4 text-brand-gold" />
-                  <span>4840 Roswell Rd NE #E-250, Atlanta, GA 30342</span>
+                <div className="flex items-start gap-3">
+                  <MapPin className="w-4 h-4 text-brand-gold mt-1" />
+                  <span>4840 Roswell Rd NE<br />E-250<br />Atlanta, GA 30342</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <Phone className="w-4 h-4 text-brand-gold" />

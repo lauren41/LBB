@@ -20,7 +20,8 @@ export default function ContactPage() {
                 <MapPin className="w-6 h-6 text-brand-rose mb-4" />
                 <h3 className="text-xs uppercase tracking-widest font-bold mb-4">Location</h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">
-                  4840 Roswell Rd E-250<br />
+                  4840 Roswell Rd NE<br />
+                  E-250<br />
                   Atlanta, GA 30342
                 </p>
               </div>
@@ -85,9 +86,9 @@ export default function ContactPage() {
               <div className="p-8 bg-white shadow-2xl text-center max-w-xs border border-brand-gold/20">
                 <MapPin className="w-10 h-10 text-brand-gold mx-auto mb-4" />
                 <p className="text-xs uppercase tracking-widest font-bold mb-2">Lauren Bays Beauty</p>
-                <p className="text-xs text-muted-foreground">4840 Roswell Rd E-250, Atlanta</p>
+                <p className="text-xs text-muted-foreground">4840 Roswell Rd NE, E-250, Atlanta</p>
                 <a 
-                  href="https://maps.google.com/?q=4840+Roswell+Rd+E-250,+Atlanta,+GA+30342" 
+                  href="https://maps.google.com/?q=4840+Roswell+Rd+NE+E-250,+Atlanta,+GA+30342" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="inline-block mt-4 text-[10px] uppercase tracking-widest font-bold border-b border-brand-gold text-brand-gold hover:text-brand-rose hover:border-brand-rose transition-all"

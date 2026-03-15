@@ -36,7 +36,7 @@ export default function Footer() {
             <ul className="space-y-4 text-sm font-light">
               <li className="flex items-start justify-center space-x-3">
                 <MapPin className="w-4 h-4 mt-0.5 text-brand-gold flex-shrink-0" />
-                <span>4840 Roswell Rd E-250<br />Atlanta, GA 30342</span>
+                <span>4840 Roswell Rd NE<br />E-250<br />Atlanta, GA 30342</span>
               </li>
               <li className="flex items-center justify-center space-x-3">
                 <Phone className="w-4 h-4 text-brand-gold flex-shrink-0" />
