@@ -16,7 +16,7 @@ export default function Home() {
       <section className="relative min-h-[700px] pt-64 pb-20 flex items-center justify-center bg-brand-cream border-b border-brand-gold/10 overflow-hidden">
         <div className="container mx-auto px-6 relative z-10 text-center">
           <div className="max-w-4xl mx-auto animate-fade-in space-y-12">
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-headline leading-[1.2] text-brand-burgundy tracking-tight">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-headline leading-[1.2] text-brand-navy tracking-tight">
               Curated Treatments.<br />Radiant Natural Results.
             </h1>
             
@@ -25,13 +25,13 @@ export default function Home() {
               <div className="flex flex-col gap-4 items-center">
                 <Link 
                   href="/services" 
-                  className="bg-brand-gold hover:bg-brand-burgundy text-white px-12 py-5 text-[11px] font-bold tracking-[0.2em] min-w-[280px] md:min-w-[350px] text-center uppercase transition-all"
+                  className="bg-brand-gold hover:bg-brand-navy text-white px-12 py-5 text-[11px] font-bold tracking-[0.2em] min-w-[280px] md:min-w-[350px] text-center uppercase transition-all"
                 >
                   Explore Services
                 </Link>
                 <BookingButton 
                   label="Book Appointment" 
-                  className="bg-brand-gold hover:bg-brand-burgundy text-white px-12 py-5 text-[11px] font-bold tracking-[0.2em] min-w-[280px] md:min-w-[350px]" 
+                  className="bg-brand-gold hover:bg-brand-navy text-white px-12 py-5 text-[11px] font-bold tracking-[0.2em] min-w-[280px] md:min-w-[350px]" 
                 />
               </div>
             </div>
@@ -43,7 +43,7 @@ export default function Home() {
       <section className="py-32 bg-brand-cream/50">
         <div className="container mx-auto px-6 text-center max-w-4xl">
           <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium mb-6 block">Our Philosophy</span>
-          <h2 className="text-4xl md:text-5xl font-headline mb-10 leading-tight text-brand-burgundy">
+          <h2 className="text-4xl md:text-5xl font-headline mb-10 leading-tight text-brand-navy">
             An elevated approach to clinical beauty, where every treatment plan is individually curated to achieve natural results.
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mt-20 text-center">
@@ -80,7 +80,7 @@ export default function Home() {
               <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium mb-4 block">Services</span>
               <h2 className="text-4xl md:text-6xl font-headline leading-tight">Curated Care for Every Concern</h2>
             </div>
-            <Link href="/services" className="text-xs uppercase tracking-widest border-b border-brand-rose text-brand-rose hover:text-brand-burgundy transition-all pb-1 mb-2">
+            <Link href="/services" className="text-xs uppercase tracking-widest border-b border-brand-rose text-brand-rose hover:text-brand-navy transition-all pb-1 mb-2">
               View All Services
             </Link>
           </div>
@@ -111,7 +111,7 @@ export default function Home() {
       </section>
 
       {/* AI Advisor CTA */}
-      <section className="py-24 bg-brand-burgundy text-brand-cream overflow-hidden">
+      <section className="py-24 bg-brand-navy text-brand-cream overflow-hidden">
         <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div>
             <span className="text-brand-gold text-xs uppercase tracking-[0.4em] font-medium mb-6 block">Personalized Planning</span>
@@ -121,7 +121,7 @@ export default function Home() {
             </p>
             <Link 
               href="/ai-advisor" 
-              className="inline-flex items-center gap-3 px-10 py-5 bg-brand-gold text-white uppercase text-xs tracking-[0.2em] font-medium hover:bg-white hover:text-brand-burgundy transition-all"
+              className="inline-flex items-center gap-3 px-10 py-5 bg-brand-gold text-white uppercase text-xs tracking-[0.2em] font-medium hover:bg-white hover:text-brand-navy transition-all"
             >
               Start Advisor <ArrowRight className="w-4 h-4" />
             </Link>
@@ -144,7 +144,7 @@ export default function Home() {
         <div className="container mx-auto px-6">
           <div className="text-center max-w-3xl mx-auto mb-20">
             <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium mb-6 block">Our Team</span>
-            <h2 className="text-4xl md:text-6xl font-headline mb-8 leading-tight text-brand-burgundy">Elevated Expertise</h2>
+            <h2 className="text-4xl md:text-6xl font-headline mb-8 leading-tight text-brand-navy">Elevated Expertise</h2>
             <p className="text-muted-foreground leading-relaxed">Led by Lauren Bays, our team of dedicated specialists is committed to providing the highest standard of aesthetic care.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-6xl mx-auto">
@@ -178,7 +178,7 @@ export default function Home() {
       <section className="py-32 bg-white">
         <div className="container mx-auto px-6 text-center">
           <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium mb-6 block">Real Results</span>
-          <h2 className="text-4xl md:text-6xl font-headline mb-16 leading-tight text-brand-burgundy">The Art of Transformation</h2>
+          <h2 className="text-4xl md:text-6xl font-headline mb-16 leading-tight text-brand-navy">The Art of Transformation</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16 max-w-5xl mx-auto">
             {galleryItems.map((item) => (
               <div key={item.id} className="relative group overflow-hidden bg-brand-cream">
@@ -191,8 +191,8 @@ export default function Home() {
                       className="object-cover"
                     />
                   )}
-                  <div className="absolute inset-0 bg-brand-burgundy/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                    <Link href="/gallery" className="px-8 py-4 bg-white text-brand-burgundy text-[10px] uppercase tracking-widest font-bold">
+                  <div className="absolute inset-0 bg-brand-navy/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <Link href="/gallery" className="px-8 py-4 bg-white text-brand-navy text-[10px] uppercase tracking-widest font-bold">
                       View Results
                     </Link>
                   </div>
@@ -213,9 +213,9 @@ export default function Home() {
       {/* Stay Connected CTA */}
       <section className="py-32 bg-brand-cream flex justify-center">
         <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="text-4xl md:text-5xl font-headline mb-6 leading-tight text-brand-burgundy">Elevate Your Skincare Journey</h2>
+          <h2 className="text-4xl md:text-5xl font-headline mb-6 leading-tight text-brand-navy">Elevate Your Skincare Journey</h2>
           <p className="text-lg text-muted-foreground mb-12 font-light">Join our exclusive mailing list for the latest treatments, events, and luxury skincare advice.</p>
-          <Link href="/stay-connected" className="inline-block px-12 py-6 bg-brand-burgundy text-white uppercase text-xs tracking-[0.3em] font-medium hover:bg-brand-gold transition-all">
+          <Link href="/stay-connected" className="inline-block px-12 py-6 bg-brand-navy text-white uppercase text-xs tracking-[0.3em] font-medium hover:bg-brand-gold transition-all">
             Join Our Community
           </Link>
         </div>

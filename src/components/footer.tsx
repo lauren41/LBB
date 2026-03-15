@@ -6,7 +6,7 @@ import { Instagram, MapPin, Phone, Mail } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="bg-brand-burgundy text-brand-cream/80 py-24">
+    <footer className="bg-brand-navy text-brand-cream/80 py-24">
       <div className="container mx-auto px-6">
         <div className="flex flex-col items-center mb-20">
           <Link href="/" className="mb-10 transition-opacity hover:opacity-80">

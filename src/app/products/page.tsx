@@ -37,7 +37,7 @@ export default function ProductsPage() {
                 </p>
                 <Link 
                   href="/contact" 
-                  className="inline-flex items-center gap-2 text-[10px] uppercase tracking-widest font-bold text-brand-gold hover:text-brand-burgundy transition-all"
+                  className="inline-flex items-center gap-2 text-[10px] uppercase tracking-widest font-bold text-brand-gold hover:text-brand-navy transition-all"
                 >
                   <Info className="w-3 h-3" /> Inquire About the Line
                 </Link>
@@ -53,7 +53,7 @@ export default function ProductsPage() {
           </p>
           <Link 
             href="/contact" 
-            className="inline-block px-10 py-5 bg-brand-burgundy text-white uppercase text-xs tracking-widest font-medium hover:bg-brand-gold transition-all"
+            className="inline-block px-10 py-5 bg-brand-navy text-white uppercase text-xs tracking-widest font-medium hover:bg-brand-gold transition-all"
           >
             Schedule a Consultation
           </Link>

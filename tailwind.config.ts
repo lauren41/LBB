@@ -50,7 +50,7 @@ export default {
           gold: '#E0BE4D',
           rose: '#CC8772',
           taupe: '#96837E',
-          burgundy: '#6B2335',
+          navy: '#001F3F',
           cream: '#FCFBF7',
           olive: '#84754E',
         },

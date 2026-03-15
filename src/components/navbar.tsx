@@ -71,7 +71,7 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-[10px] uppercase tracking-[0.25em] font-medium text-brand-gold hover:text-brand-burgundy transition-colors whitespace-nowrap"
+                className="text-[10px] uppercase tracking-[0.25em] font-medium text-brand-gold hover:text-brand-navy transition-colors whitespace-nowrap"
               >
                 {link.label}
               </Link>

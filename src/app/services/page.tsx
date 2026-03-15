@@ -22,7 +22,7 @@ export default function ServicesPage() {
           {categories.map((category) => (
             <div key={category} className="space-y-12">
               <div className="flex items-center gap-6">
-                <h2 className="text-3xl md:text-4xl font-headline italic text-brand-burgundy">{category}</h2>
+                <h2 className="text-3xl md:text-4xl font-headline italic text-brand-navy">{category}</h2>
                 <div className="h-px flex-1 bg-brand-gold/30" />
               </div>
 
@@ -60,7 +60,7 @@ export default function ServicesPage() {
           ))}
         </div>
 
-        <div className="mt-32 p-16 bg-brand-burgundy text-white text-center rounded-none relative overflow-hidden">
+        <div className="mt-32 p-16 bg-brand-navy text-white text-center rounded-none relative overflow-hidden">
           <div className="absolute top-0 right-0 p-12 opacity-10">
             <h2 className="text-9xl font-headline rotate-12">LB</h2>
           </div>
@@ -69,7 +69,7 @@ export default function ServicesPage() {
             <p className="text-lg opacity-80 mb-10 font-light leading-relaxed">
               Schedule an Initial Consultation to discuss your goals with our aesthetic specialists.
             </p>
-            <BookingButton label="Schedule Consultation" className="bg-brand-gold text-white hover:bg-white hover:text-brand-burgundy" />
+            <BookingButton label="Schedule Consultation" className="bg-brand-gold text-white hover:bg-white hover:text-brand-navy" />
           </div>
         </div>
       </div>

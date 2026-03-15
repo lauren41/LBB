@@ -43,7 +43,7 @@ export default function ContactPage() {
                 </p>
               </div>
               <div className="p-8 bg-white shadow-sm border border-brand-gold/10">
-                <Clock className="w-6 h-6 text-brand-burgundy mb-4" />
+                <Clock className="w-6 h-6 text-brand-navy mb-4" />
                 <h3 className="text-xs uppercase tracking-widest font-bold mb-4">Hours</h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">
                   By Appointment Only
@@ -51,12 +51,12 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="p-10 bg-brand-burgundy text-brand-cream">
+            <div className="p-10 bg-brand-navy text-brand-cream">
               <h3 className="text-2xl font-headline mb-6 italic">Ready to reserve?</h3>
               <p className="text-sm opacity-80 mb-8 leading-relaxed">
                 Book your initial consultation or follow-up treatment directly through our secure online booking system.
               </p>
-              <BookingButton className="w-full bg-brand-gold text-white hover:bg-white hover:text-brand-burgundy" />
+              <BookingButton className="w-full bg-brand-gold text-white hover:bg-white hover:text-brand-navy" />
             </div>
 
             <div className="flex items-center space-x-6">

@@ -47,7 +47,7 @@ export default function AIAdvisorPage() {
           <Card className="border-brand-gold/10 bg-white shadow-xl p-8 rounded-none">
             <form onSubmit={handleSubmit} className="space-y-8">
               <div className="space-y-4">
-                <label className="text-xs uppercase tracking-widest font-bold text-brand-burgundy">Your Aesthetic Goals</label>
+                <label className="text-xs uppercase tracking-widest font-bold text-brand-navy">Your Aesthetic Goals</label>
                 <Textarea 
                   placeholder="e.g. Reduce fine lines around my eyes, improve skin brightness..."
                   className="min-h-[120px] rounded-none focus-visible:ring-brand-gold"
@@ -57,7 +57,7 @@ export default function AIAdvisorPage() {
                 />
               </div>
               <div className="space-y-4">
-                <label className="text-xs uppercase tracking-widest font-bold text-brand-burgundy">Current Skin Concerns</label>
+                <label className="text-xs uppercase tracking-widest font-bold text-brand-navy">Current Skin Concerns</label>
                 <Textarea 
                   placeholder="e.g. Occasional dryness, uneven texture, sun spots..."
                   className="min-h-[120px] rounded-none focus-visible:ring-brand-gold"
@@ -68,7 +68,7 @@ export default function AIAdvisorPage() {
               </div>
               <Button 
                 type="submit" 
-                className="w-full py-8 bg-brand-burgundy text-white rounded-none uppercase tracking-[0.2em] hover:bg-brand-gold transition-all"
+                className="w-full py-8 bg-brand-navy text-white rounded-none uppercase tracking-[0.2em] hover:bg-brand-gold transition-all"
                 disabled={loading}
               >
                 {loading ? <Loader2 className="animate-spin mr-2" /> : <Sparkles className="mr-2 w-4 h-4" />}
@@ -98,7 +98,7 @@ export default function AIAdvisorPage() {
                 {result.suggestions.map((s: any, i: number) => (
                   <Card key={i} className="border-none bg-white shadow-sm rounded-none border-l-4 border-l-brand-gold overflow-hidden">
                     <CardHeader className="p-6">
-                      <CardTitle className="font-headline text-xl text-brand-burgundy">{s.treatmentName}</CardTitle>
+                      <CardTitle className="font-headline text-xl text-brand-navy">{s.treatmentName}</CardTitle>
                       <CardDescription className="text-sm leading-relaxed mt-2 text-muted-foreground">
                         {s.description}
                       </CardDescription>
@@ -106,7 +106,7 @@ export default function AIAdvisorPage() {
                     <CardContent className="px-6 pb-6">
                       <Link 
                         href={s.linkToServicePage} 
-                        className="text-[10px] uppercase tracking-widest font-bold text-brand-rose flex items-center gap-2 hover:text-brand-burgundy"
+                        className="text-[10px] uppercase tracking-widest font-bold text-brand-rose flex items-center gap-2 hover:text-brand-navy"
                       >
                         Learn More <ArrowRight className="w-3 h-3" />
                       </Link>
@@ -114,7 +114,7 @@ export default function AIAdvisorPage() {
                   </Card>
                 ))}
                 
-                <div className="bg-brand-burgundy/5 p-6 border-l-2 border-brand-burgundy">
+                <div className="bg-brand-navy/5 p-6 border-l-2 border-brand-navy">
                   <p className="text-[10px] leading-relaxed italic opacity-70">
                     {result.disclaimer}
                   </p>

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -35,7 +36,7 @@ export default function GalleryPage() {
               className={cn(
                 "text-[10px] uppercase tracking-[0.3em] font-bold py-2 px-4 transition-all border-b-2",
                 activeCategory === cat 
-                  ? "text-brand-burgundy border-brand-gold" 
+                  ? "text-brand-navy border-brand-gold" 
                   : "text-muted-foreground border-transparent hover:text-brand-rose"
               )}
             >
@@ -59,7 +60,7 @@ export default function GalleryPage() {
                         className="object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                     )}
-                    <div className="absolute inset-0 bg-brand-burgundy/10 group-hover:bg-brand-burgundy/0 transition-colors" />
+                    <div className="absolute inset-0 bg-brand-navy/10 group-hover:bg-brand-navy/0 transition-colors" />
                   </div>
                   <div className="p-8">
                     <span className="text-[10px] uppercase tracking-widest text-brand-rose font-medium block mb-2">{item.category}</span>
@@ -82,7 +83,7 @@ export default function GalleryPage() {
                 <div className="bg-brand-cream/95 p-8 mt-4">
                   <h2 className="text-3xl font-headline mb-2">{item.title}</h2>
                   <p className="text-sm text-muted-foreground mb-6">{item.description}</p>
-                  <p className="text-[10px] text-brand-burgundy/60 uppercase tracking-widest font-bold">
+                  <p className="text-[10px] text-brand-navy/60 uppercase tracking-widest font-bold">
                     Disclaimer: Individual results may vary. A consultation is recommended to determine the most appropriate treatment plan.
                   </p>
                 </div>
@@ -91,7 +92,7 @@ export default function GalleryPage() {
           ))}
         </div>
 
-        <div className="mt-24 p-12 bg-brand-burgundy/5 border border-brand-gold/20 text-center max-w-4xl mx-auto">
+        <div className="mt-24 p-12 bg-brand-navy/5 border border-brand-gold/20 text-center max-w-4xl mx-auto">
           <p className="text-xs italic text-muted-foreground leading-relaxed">
             "Individual results may vary. A consultation with our experts is recommended to determine the most appropriate treatment plan for your unique needs and expectations."
           </p>

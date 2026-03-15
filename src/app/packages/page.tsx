@@ -29,7 +29,7 @@ export default function PackagesPage() {
 
           <div className="space-y-12">
             <div className="space-y-6">
-              <h2 className="text-4xl font-headline leading-tight italic text-brand-burgundy">Your Path to Perfection</h2>
+              <h2 className="text-4xl font-headline leading-tight italic text-brand-navy">Your Path to Perfection</h2>
               <p className="text-lg leading-relaxed text-muted-foreground font-light">
                 Our packages are designed to provide comprehensive care for concerns such as aging, texture, and volume. By combining modalities, we can achieve more profound transformations.
               </p>
@@ -52,12 +52,12 @@ export default function PackagesPage() {
               </div>
             </div>
 
-            <div className="p-10 bg-brand-burgundy text-brand-cream space-y-8">
+            <div className="p-10 bg-brand-navy text-brand-cream space-y-8">
               <h3 className="text-2xl font-headline italic">How to Book</h3>
               <p className="text-sm opacity-80 leading-relaxed font-light">
                 All currently active packages can be viewed and reserved through our online booking portal. Selecting a package ensures your provider can dedicate the necessary time for multiple treatments in a single visit.
               </p>
-              <BookingButton label="View Packages & Book" className="bg-brand-gold text-white hover:bg-white hover:text-brand-burgundy w-full" />
+              <BookingButton label="View Packages & Book" className="bg-brand-gold text-white hover:bg-white hover:text-brand-navy w-full" />
             </div>
           </div>
         </div>

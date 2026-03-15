@@ -36,7 +36,7 @@ export default function StayConnectedPage() {
           </p>
           <Button 
             onClick={() => window.location.href = "/"}
-            className="px-12 py-6 bg-brand-burgundy rounded-none text-white uppercase tracking-widest text-xs"
+            className="px-12 py-6 bg-brand-navy rounded-none text-white uppercase tracking-widest text-xs"
           >
             Back to Home
           </Button>
@@ -54,7 +54,7 @@ export default function StayConnectedPage() {
           fill
           className="object-cover brightness-[0.7]"
         />
-        <div className="absolute inset-0 bg-brand-burgundy/30 mix-blend-multiply" />
+        <div className="absolute inset-0 bg-brand-navy/30 mix-blend-multiply" />
         <div className="absolute bottom-20 left-20 right-20 text-white">
           <h2 className="text-5xl font-headline mb-6">Radiance is an Evolution.</h2>
           <p className="text-xl font-light opacity-90 leading-relaxed max-w-lg">
@@ -102,7 +102,7 @@ export default function StayConnectedPage() {
 
             <Button 
               type="submit" 
-              className="w-full py-8 mt-8 bg-brand-burgundy text-white rounded-none uppercase tracking-[0.3em] text-xs hover:bg-brand-gold transition-all"
+              className="w-full py-8 mt-8 bg-brand-navy text-white rounded-none uppercase tracking-[0.3em] text-xs hover:bg-brand-gold transition-all"
               disabled={loading}
             >
               {loading ? <Loader2 className="animate-spin mr-2" /> : null}
