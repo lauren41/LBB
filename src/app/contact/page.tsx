@@ -16,7 +16,7 @@ export default function ContactPage() {
           {/* Info Side */}
           <div className="space-y-12">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="p-8 bg-white shadow-sm border border-brand-gold/10">
+              <div className="p-6 md:p-8 bg-white shadow-sm border border-brand-gold/10">
                 <MapPin className="w-6 h-6 text-brand-rose mb-4" />
                 <h3 className="text-xs uppercase tracking-widest font-bold mb-4">Location</h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">
@@ -25,7 +25,7 @@ export default function ContactPage() {
                   Atlanta, GA 30342
                 </p>
               </div>
-              <div className="p-8 bg-white shadow-sm border border-brand-gold/10">
+              <div className="p-6 md:p-8 bg-white shadow-sm border border-brand-gold/10">
                 <Phone className="w-6 h-6 text-brand-gold mb-4" />
                 <h3 className="text-xs uppercase tracking-widest font-bold mb-4">Call or Text</h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">
@@ -33,17 +33,17 @@ export default function ContactPage() {
                   Text: 678.929.9090
                 </p>
               </div>
-              <div className="p-8 bg-white shadow-sm border border-brand-gold/10">
+              <div className="p-6 md:p-8 bg-white shadow-sm border border-brand-gold/10">
                 <Mail className="w-6 h-6 text-brand-taupe mb-4" />
                 <h3 className="text-xs uppercase tracking-widest font-bold mb-4">Email</h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">
                   info@laurenbaysbeauty.com
                 </p>
               </div>
-              <div className="p-8 bg-white shadow-sm border border-brand-gold/10">
+              <div className="p-6 md:p-8 bg-white shadow-sm border border-brand-gold/10">
                 <Clock className="w-6 h-6 text-brand-navy mb-4" />
                 <h3 className="text-xs uppercase tracking-widest font-bold mb-4">Hours</h3>
-                <p className="text-sm leading-relaxed text-muted-foreground">
+                <p className="text-sm leading-relaxed text-muted-foreground whitespace-nowrap">
                   Mon - Thu: 9am - 5pm<br />
                   Fri: 9am - 3pm
                 </p>
