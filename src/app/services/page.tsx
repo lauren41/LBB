@@ -91,16 +91,16 @@ export default function ServicesPage() {
 
               return (
                 <div key={category} className="space-y-12">
-                  <div className="flex items-center justify-between gap-6">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                     <div className="flex items-center gap-6 flex-1">
-                      <h2 className="text-3xl md:text-4xl font-headline italic text-brand-navy">{category}</h2>
-                      <div className="h-px flex-1 bg-brand-gold/30" />
+                      <h2 className="text-3xl md:text-4xl font-headline italic text-brand-navy whitespace-nowrap">{category}</h2>
+                      <div className="hidden sm:block h-px flex-1 bg-brand-gold/30" />
                     </div>
                     {isAdmin && (
                       <Button 
                         onClick={() => handleAddService(category)}
                         variant="outline" 
-                        className="rounded-full border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-white"
+                        className="rounded-full border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-white shrink-0"
                       >
                         <Plus className="w-4 h-4 mr-2" /> Add {category}
                       </Button>
@@ -110,9 +110,9 @@ export default function ServicesPage() {
                   {servicesInCategory.length > 0 ? (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
                       {servicesInCategory.map((service) => (
-                        <div key={service.id} className="relative flex flex-col md:flex-row gap-8 bg-white p-8 shadow-sm border border-brand-rose group hover:shadow-xl transition-all duration-500">
+                        <div key={service.id} className="relative flex flex-col gap-8 bg-white p-8 shadow-sm border border-brand-rose group hover:shadow-xl transition-all duration-500 overflow-hidden">
                           {isAdmin && (
-                            <div className="absolute -top-3 -right-3 flex gap-2 z-10">
+                            <div className="absolute top-4 right-4 flex gap-2 z-10">
                               <div className="bg-white border border-brand-gold p-1 flex items-center shadow-lg">
                                 <ArrowUp01 className="w-3 h-3 text-brand-gold mr-1" />
                                 <Input 
@@ -130,48 +130,53 @@ export default function ServicesPage() {
                               </button>
                             </div>
                           )}
-                          <div className="relative w-full md:w-48 aspect-square flex-shrink-0 overflow-hidden">
-                            <EditableImage 
-                              collectionName="services"
-                              docId={service.id}
-                              fieldName="imageURL"
-                              fallbackUrl={service.image || service.imageURL || ""}
-                              alt={service.title} 
-                              fill 
-                              className="object-cover transition-transform duration-700 group-hover:scale-105"
-                            />
-                          </div>
-                          <div className="flex-1 flex flex-col justify-between">
-                            <div>
-                              <div className="flex flex-col mb-4">
-                                <EditableText 
-                                  collectionName="services"
-                                  docId={service.id}
-                                  fieldName="title"
-                                  fallbackValue={service.title}
-                                  tag="h3"
-                                  className="text-2xl font-headline text-brand-navy"
-                                />
-                                <EditableText 
-                                  collectionName="services"
-                                  docId={service.id}
-                                  fieldName="price"
-                                  fallbackValue={service.price}
-                                  tag="span"
-                                  className="text-[10px] uppercase tracking-widest font-bold text-brand-gold mt-1"
-                                />
-                              </div>
-                              <EditableText 
+                          
+                          <div className="flex flex-col lg:flex-row gap-8">
+                            <div className="relative w-full lg:w-48 aspect-square flex-shrink-0 overflow-hidden shadow-sm">
+                              <EditableImage 
                                 collectionName="services"
                                 docId={service.id}
-                                fieldName="description"
-                                fallbackValue={service.description}
-                                tag="p"
-                                multiline
-                                className="text-sm text-muted-foreground leading-relaxed mb-6"
+                                fieldName="imageURL"
+                                fallbackUrl={service.image || service.imageURL || ""}
+                                alt={service.title} 
+                                fill 
+                                className="object-cover transition-transform duration-700 group-hover:scale-105"
                               />
                             </div>
-                            <BookingButton size="sm" label="Book This Treatment" className="w-full md:w-auto self-start" />
+                            <div className="flex-1 flex flex-col justify-between space-y-4">
+                              <div>
+                                <div className="flex flex-col mb-4">
+                                  <EditableText 
+                                    collectionName="services"
+                                    docId={service.id}
+                                    fieldName="title"
+                                    fallbackValue={service.title}
+                                    tag="h3"
+                                    className="text-2xl font-headline text-brand-navy"
+                                  />
+                                  <EditableText 
+                                    collectionName="services"
+                                    docId={service.id}
+                                    fieldName="price"
+                                    fallbackValue={service.price}
+                                    tag="span"
+                                    className="text-[10px] uppercase tracking-widest font-bold text-brand-gold mt-1"
+                                  />
+                                </div>
+                                <EditableText 
+                                  collectionName="services"
+                                  docId={service.id}
+                                  fieldName="description"
+                                  fallbackValue={service.description}
+                                  tag="p"
+                                  multiline
+                                  className="text-sm text-muted-foreground leading-relaxed"
+                                />
+                              </div>
+                              <div className="pt-4">
+                                <BookingButton size="sm" label="Book This Treatment" className="w-full lg:w-auto" />
+                              </div>
+                            </div>
                           </div>
                         </div>
                       ))}
@@ -187,13 +192,13 @@ export default function ServicesPage() {
           </div>
         )}
 
-        <div className="mt-32 p-16 bg-brand-navy text-white text-center rounded-none relative overflow-hidden">
+        <div className="mt-32 p-8 md:p-16 bg-brand-navy text-white text-center rounded-none relative overflow-hidden">
           <div className="relative z-10 max-w-2xl mx-auto">
-            <h2 className="text-4xl font-headline mb-6">Not sure which treatment is right for you?</h2>
-            <p className="text-lg opacity-80 mb-10 font-light leading-relaxed">
+            <h2 className="text-3xl md:text-4xl font-headline mb-6">Not sure which treatment is right for you?</h2>
+            <p className="text-base md:text-lg opacity-80 mb-10 font-light leading-relaxed">
               Schedule an Initial Consultation to discuss your goals with our aesthetic specialists.
             </p>
-            <BookingButton label="Schedule Consultation" className="bg-brand-gold text-white hover:bg-white hover:text-brand-navy" />
+            <BookingButton label="Schedule Consultation" className="bg-brand-gold text-white hover:bg-white hover:text-brand-navy w-full md:w-auto" />
           </div>
         </div>
       </div>

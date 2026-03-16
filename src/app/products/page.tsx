@@ -74,9 +74,9 @@ export default function ProductsPage() {
           </div>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {displayProducts.map((line) => (
-            <div key={line.id} className="relative bg-white group overflow-hidden border border-brand-rose hover:shadow-2xl transition-all duration-500">
+            <div key={line.id} className="relative bg-white group overflow-hidden border border-brand-rose hover:shadow-2xl transition-all duration-500 flex flex-col h-full">
               {isAdmin && (
                 <div className="absolute top-4 right-4 flex gap-2 z-10">
                   <div className="bg-white border border-brand-gold p-1 flex items-center shadow-lg">
@@ -96,7 +96,7 @@ export default function ProductsPage() {
                   </button>
                 </div>
               )}
-              <div className="relative aspect-square overflow-hidden bg-brand-cream p-12">
+              <div className="relative aspect-square overflow-hidden bg-brand-cream p-12 shrink-0">
                 <EditableImage 
                   collectionName="products"
                   docId={line.id}
@@ -104,10 +104,10 @@ export default function ProductsPage() {
                   fallbackUrl={line.image || line.imageURL || ""}
                   alt={line.name} 
                   fill 
-                  className="object-contain p-12 group-hover:scale-105 transition-transform duration-700"
+                  className="object-contain p-4 md:p-12 group-hover:scale-105 transition-transform duration-700"
                 />
               </div>
-              <div className="p-10 text-center">
+              <div className="p-6 md:p-10 text-center flex flex-col flex-grow">
                 <span className="text-[10px] uppercase tracking-[0.3em] text-brand-rose font-medium block mb-3">Partner Brand</span>
                 <EditableText 
                   collectionName="products"
@@ -117,18 +117,20 @@ export default function ProductsPage() {
                   tag="h3"
                   className="text-2xl font-headline mb-4"
                 />
-                <EditableText 
-                  collectionName="products"
-                  docId={line.id}
-                  fieldName="description"
-                  fallbackValue={line.description}
-                  tag="p"
-                  multiline
-                  className="text-sm text-muted-foreground leading-relaxed mb-8 h-24 line-clamp-4 font-light"
-                />
+                <div className="flex-grow mb-8">
+                  <EditableText 
+                    collectionName="products"
+                    docId={line.id}
+                    fieldName="description"
+                    fallbackValue={line.description}
+                    tag="p"
+                    multiline
+                    className="text-sm text-muted-foreground leading-relaxed font-light line-clamp-4"
+                  />
+                </div>
                 <Link 
                   href="/contact" 
-                  className="inline-flex items-center gap-2 text-[10px] uppercase tracking-widest font-bold text-brand-gold hover:text-brand-navy transition-all"
+                  className="inline-flex items-center justify-center gap-2 text-[10px] uppercase tracking-widest font-bold text-brand-gold hover:text-brand-navy transition-all mt-auto"
                 >
                   <Info className="w-3 h-3" /> Inquire About the Line
                 </Link>
