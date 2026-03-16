@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from "next/link";
@@ -49,7 +48,7 @@ export default function Home() {
           />
         </div>
 
-        <div className="container mx-auto px-6 relative z-10 text-center mt-[400px]">
+        <div className="container mx-auto px-6 relative z-10 text-center mt-32">
           <div className="max-w-4xl mx-auto animate-fade-in space-y-12">
             <EditableText 
               collectionName="siteConfiguration"
@@ -58,29 +57,29 @@ export default function Home() {
               fallbackValue={heroTitleFallback}
               tag="h1"
               multiline
-              className="text-xl md:text-2xl lg:text-3xl font-headline leading-[1.4] text-brand-navy italic tracking-tight text-center max-w-3xl mx-auto"
+              className="text-4xl md:text-5xl lg:text-6xl font-headline leading-[1.2] text-brand-navy italic tracking-tight text-center max-w-4xl mx-auto drop-shadow-sm"
             />
           </div>
         </div>
 
-        <div className="container mx-auto px-6 mt-20 max-w-5xl relative z-10">
+        <div className="container mx-auto px-6 mt-32 max-w-5xl relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
-            <div className="flex flex-col items-center">
-              <div className="w-16 h-16 rounded-full bg-brand-rose/10 flex items-center justify-center mb-6">
+            <div className="flex flex-col items-center group">
+              <div className="w-16 h-16 rounded-full bg-brand-rose/10 flex items-center justify-center mb-6 transition-transform group-hover:scale-110 duration-500">
                 <Sparkles className="w-6 h-6 text-brand-rose" />
               </div>
               <h3 className="font-headline text-xl mb-4 text-brand-navy">Luxury Experience</h3>
               <p className="text-sm text-muted-foreground leading-relaxed max-w-[250px] font-light">Every detail of your visit is curated to provide a serene, high-end environment.</p>
             </div>
-            <div className="flex flex-col items-center">
-              <div className="w-16 h-16 rounded-full bg-brand-gold/10 flex items-center justify-center mb-6">
+            <div className="flex flex-col items-center group">
+              <div className="w-16 h-16 rounded-full bg-brand-gold/10 flex items-center justify-center mb-6 transition-transform group-hover:scale-110 duration-500">
                 <ShieldCheck className="w-6 h-6 text-brand-gold" />
               </div>
               <h3 className="font-headline text-xl mb-4 text-brand-navy">Clinical Excellence</h3>
               <p className="text-sm text-muted-foreground leading-relaxed max-w-[250px] font-light">Advanced medical-grade treatments administered by expert specialists.</p>
             </div>
-            <div className="flex flex-col items-center">
-              <div className="w-16 h-16 rounded-full bg-brand-taupe/10 flex items-center justify-center mb-6">
+            <div className="flex flex-col items-center group">
+              <div className="w-16 h-16 rounded-full bg-brand-taupe/10 flex items-center justify-center mb-6 transition-transform group-hover:scale-110 duration-500">
                 <Heart className="w-6 h-6 text-brand-taupe" />
               </div>
               <h3 className="font-headline text-xl mb-4 text-brand-navy">Curated Results</h3>
@@ -99,8 +98,8 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
             {displayProviders.slice(0, 3).map((provider) => (
-              <div key={provider.id} className="flex flex-col gap-6 p-8 bg-white shadow-sm border border-brand-rose">
-                <div className="relative w-full aspect-[4/5] flex-shrink-0">
+              <div key={provider.id} className="flex flex-col gap-6 p-8 bg-white shadow-sm border border-brand-rose group hover:shadow-xl transition-all duration-500">
+                <div className="relative w-full aspect-[4/5] flex-shrink-0 overflow-hidden">
                   <EditableImage 
                     collectionName="providers"
                     docId={provider.id}
@@ -108,7 +107,7 @@ export default function Home() {
                     fallbackUrl={provider.image || provider.headshotURL || ""}
                     alt={provider.name} 
                     fill 
-                    className="object-cover"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </div>
                 <div className="flex flex-col">
@@ -137,7 +136,7 @@ export default function Home() {
                     multiline
                     className="text-sm text-muted-foreground mb-6 leading-relaxed line-clamp-3 font-light"
                   />
-                  <Link href="/providers" className="text-[10px] uppercase tracking-widest font-bold flex items-center gap-2 hover:text-brand-gold mt-auto">
+                  <Link href="/providers" className="text-[10px] uppercase tracking-widest font-bold flex items-center gap-2 hover:text-brand-gold mt-auto group-hover:translate-x-1 transition-transform">
                     View Full Bio <ArrowRight className="w-3 h-3" />
                   </Link>
                 </div>
@@ -156,7 +155,7 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-6xl mx-auto mb-16">
             {displayServices.slice(0, 3).map((service) => (
-              <div key={service.id} className="group flex flex-col items-center text-center p-8 bg-brand-cream/30 border border-brand-rose hover:border-brand-rose/60 transition-all duration-500">
+              <div key={service.id} className="group flex flex-col items-center text-center p-8 bg-brand-cream/30 border border-brand-rose hover:border-brand-rose/60 transition-all duration-500 hover:shadow-2xl">
                 <div className="relative w-full aspect-square mb-8 overflow-hidden shadow-lg">
                   <EditableImage 
                     collectionName="services"
@@ -193,7 +192,7 @@ export default function Home() {
                   multiline
                   className="text-sm text-muted-foreground mb-8 leading-relaxed line-clamp-2 font-light"
                 />
-                <Link href="/services" className="text-[10px] uppercase tracking-widest font-bold text-brand-rose hover:text-brand-navy flex items-center gap-2 transition-colors">
+                <Link href="/services" className="text-[10px] uppercase tracking-widest font-bold text-brand-rose hover:text-brand-navy flex items-center gap-2 transition-colors group-hover:translate-x-1">
                   Explore Treatment <ArrowRight className="w-3 h-3" />
                 </Link>
               </div>
@@ -216,7 +215,7 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto mb-16">
             {displayProducts.slice(0, 3).map((line) => (
-              <div key={line.id} className="bg-white group overflow-hidden border border-brand-rose hover:shadow-xl transition-all duration-500">
+              <div key={line.id} className="bg-white group overflow-hidden border border-brand-rose hover:shadow-2xl transition-all duration-500">
                 <div className="relative aspect-square overflow-hidden bg-brand-cream/50 p-8">
                   <EditableImage 
                     collectionName="products"
@@ -248,7 +247,7 @@ export default function Home() {
                   />
                   <Link 
                     href="/products" 
-                    className="text-[10px] uppercase tracking-widest font-bold text-brand-gold hover:text-brand-navy transition-all flex items-center justify-center gap-2"
+                    className="text-[10px] uppercase tracking-widest font-bold text-brand-gold hover:text-brand-navy transition-all flex items-center justify-center gap-2 group-hover:translate-x-1"
                   >
                     Learn More <ArrowRight className="w-3 h-3" />
                   </Link>
