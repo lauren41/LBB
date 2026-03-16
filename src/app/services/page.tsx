@@ -1,16 +1,54 @@
-import { services } from "@/lib/data";
+
+'use client';
+
+import { services as staticServices } from "@/lib/data";
 import BookingButton from "@/components/booking-button";
-import Image from "next/image";
-import { Check } from "lucide-react";
+import { Check, Plus, Trash2, Loader2 } from "lucide-react";
 import { EditableImage } from "@/components/editable-image";
 import { EditableText } from "@/components/editable-text";
+import { useFirestore, useCollection, useMemoFirebase } from "@/firebase";
+import { collection } from "firebase/firestore";
+import { useIsAdmin } from "@/hooks/use-is-admin";
+import { addDocumentNonBlocking, deleteDocumentNonBlocking } from "@/firebase/non-blocking-updates";
+import { Button } from "@/components/ui/button";
+import { doc } from "firebase/firestore";
 
 export default function ServicesPage() {
-  const categoryOrder = ['Facials', 'Lips & Brows', 'Chemical Peels', 'Microneedling', 'Lasers', 'Radio-Frequency'];
+  const { isAdmin } = useIsAdmin();
+  const db = useFirestore();
+
+  const servicesRef = useMemoFirebase(() => {
+    if (!db) return null;
+    return collection(db, 'services');
+  }, [db]);
+
+  const { data: firestoreServices, isLoading } = useCollection(servicesRef);
+  
+  // Use firestore data if available, otherwise fallback to static for initial view
+  const displayServices = firestoreServices && firestoreServices.length > 0 ? firestoreServices : staticServices;
+
+  const categoryOrder = ['Facials', 'Lips & Brows', 'Chemical Peels', 'Microneedling', 'Lasers', 'Radio-Frequency', 'Consultations'];
   
   const categories = categoryOrder.filter(cat => 
-    services.some(s => s.category === cat)
+    displayServices.some(s => s.category === cat)
   );
+
+  const handleAddService = (category: string) => {
+    if (!servicesRef) return;
+    addDocumentNonBlocking(servicesRef, {
+      title: 'New Treatment',
+      category: category,
+      price: 'Starting at $0',
+      description: 'Describe the new luxury treatment here...',
+      benefits: ['Benefit 1', 'Benefit 2'],
+      imageURL: 'https://picsum.photos/seed/new-service/800/600'
+    });
+  };
+
+  const handleDeleteService = (id: string) => {
+    if (!db || !window.confirm("Are you sure you want to delete this service?")) return;
+    deleteDocumentNonBlocking(doc(db, 'services', id));
+  };
 
   return (
     <div className="pt-40 pb-32 bg-brand-cream/20">
@@ -21,23 +59,48 @@ export default function ServicesPage() {
           </h1>
         </div>
 
+        {isLoading && (
+          <div className="flex justify-center py-20">
+            <Loader2 className="w-10 h-10 animate-spin text-brand-gold" />
+          </div>
+        )}
+
         <div className="space-y-32">
           {categories.map((category) => (
             <div key={category} className="space-y-12">
-              <div className="flex items-center gap-6">
-                <h2 className="text-3xl md:text-4xl font-headline italic text-brand-navy">{category}</h2>
-                <div className="h-px flex-1 bg-brand-gold/30" />
+              <div className="flex items-center justify-between gap-6">
+                <div className="flex items-center gap-6 flex-1">
+                  <h2 className="text-3xl md:text-4xl font-headline italic text-brand-navy">{category}</h2>
+                  <div className="h-px flex-1 bg-brand-gold/30" />
+                </div>
+                {isAdmin && (
+                  <Button 
+                    onClick={() => handleAddService(category)}
+                    variant="outline" 
+                    className="rounded-full border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-white"
+                  >
+                    <Plus className="w-4 h-4 mr-2" /> Add {category}
+                  </Button>
+                )}
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-                {services.filter(s => s.category === category).map((service) => (
-                  <div key={service.id} className="flex flex-col md:flex-row gap-8 bg-white p-8 shadow-sm border border-brand-rose group hover:shadow-xl transition-all duration-500">
+                {displayServices.filter(s => s.category === category).map((service) => (
+                  <div key={service.id} className="relative flex flex-col md:flex-row gap-8 bg-white p-8 shadow-sm border border-brand-rose group hover:shadow-xl transition-all duration-500">
+                    {isAdmin && (
+                      <button 
+                        onClick={() => handleDeleteService(service.id)}
+                        className="absolute -top-3 -right-3 bg-white text-brand-rose border border-brand-rose p-2 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity z-10"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    )}
                     <div className="relative w-full md:w-48 aspect-square flex-shrink-0 overflow-hidden">
                       <EditableImage 
                         collectionName="services"
                         docId={service.id}
                         fieldName="imageURL"
-                        fallbackUrl={service.image || ""}
+                        fallbackUrl={service.image || service.imageURL || ""}
                         alt={service.title} 
                         fill 
                         className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -73,7 +136,7 @@ export default function ServicesPage() {
                           className="text-sm text-muted-foreground leading-relaxed mb-6"
                         />
                         <ul className="space-y-2 mb-8">
-                          {service.benefits.map((benefit, i) => (
+                          {(service.benefits || []).map((benefit: string, i: number) => (
                             <li key={i} className="flex items-center text-[10px] uppercase tracking-widest font-bold text-brand-rose/80">
                               <Check className="w-3 h-3 mr-2 text-brand-gold" /> {benefit}
                             </li>

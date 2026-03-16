@@ -1,11 +1,31 @@
+
+'use client';
+
 import Link from "next/link";
-import { ArrowRight, Sparkles, ShieldCheck, Heart } from "lucide-react";
+import { ArrowRight, Sparkles, ShieldCheck, Heart, Loader2 } from "lucide-react";
 import BookingButton from "@/components/booking-button";
-import { services, providers, productLines } from "@/lib/data";
+import { services as staticServices, providers as staticProviders, productLines as staticProducts } from "@/lib/data";
 import { EditableImage } from "@/components/editable-image";
 import { EditableText } from "@/components/editable-text";
+import { useFirestore, useCollection, useMemoFirebase } from "@/firebase";
+import { collection } from "firebase/firestore";
 
 export default function Home() {
+  const db = useFirestore();
+
+  // Firestore Collections
+  const providersRef = useMemoFirebase(() => db ? collection(db, 'providers') : null, [db]);
+  const servicesRef = useMemoFirebase(() => db ? collection(db, 'services') : null, [db]);
+  const productsRef = useMemoFirebase(() => db ? collection(db, 'products') : null, [db]);
+
+  const { data: firestoreProviders } = useCollection(providersRef);
+  const { data: firestoreServices } = useCollection(servicesRef);
+  const { data: firestoreProducts } = useCollection(productsRef);
+
+  const displayProviders = firestoreProviders && firestoreProviders.length > 0 ? firestoreProviders : staticProviders;
+  const displayServices = firestoreServices && firestoreServices.length > 0 ? firestoreServices : staticServices;
+  const displayProducts = firestoreProducts && firestoreProducts.length > 0 ? firestoreProducts : staticProducts;
+
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
@@ -53,14 +73,14 @@ export default function Home() {
             <h2 className="text-4xl md:text-6xl font-headline mb-8 leading-tight text-brand-navy">Elevated Expertise</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-            {providers.map((provider) => (
+            {displayProviders.slice(0, 3).map((provider) => (
               <div key={provider.id} className="flex flex-col gap-6 p-8 bg-white shadow-sm border border-brand-rose">
                 <div className="relative w-full aspect-[4/5] flex-shrink-0">
                   <EditableImage 
                     collectionName="providers"
                     docId={provider.id}
                     fieldName="headshotURL"
-                    fallbackUrl={provider.image || ""}
+                    fallbackUrl={provider.image || provider.headshotURL || ""}
                     alt={provider.name} 
                     fill 
                     className="object-cover"
@@ -110,14 +130,14 @@ export default function Home() {
             <h2 className="text-4xl md:text-6xl font-headline mb-8 leading-tight text-brand-navy">Curated Treatments</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-6xl mx-auto mb-16">
-            {services.slice(0, 3).map((service) => (
+            {displayServices.slice(0, 3).map((service) => (
               <div key={service.id} className="group flex flex-col items-center text-center p-8 bg-brand-cream/30 border border-brand-rose hover:border-brand-rose/60 transition-all duration-500">
                 <div className="relative w-full aspect-square mb-8 overflow-hidden shadow-lg">
                   <EditableImage 
                     collectionName="services"
                     docId={service.id}
                     fieldName="imageURL"
-                    fallbackUrl={service.image || ""}
+                    fallbackUrl={service.image || service.imageURL || ""}
                     alt={service.title} 
                     fill 
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -170,14 +190,14 @@ export default function Home() {
             <h2 className="text-4xl md:text-6xl font-headline mb-8 leading-tight text-brand-navy">Medical-Grade Skincare</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto mb-16">
-            {productLines.slice(0, 3).map((line) => (
+            {displayProducts.slice(0, 3).map((line) => (
               <div key={line.id} className="bg-white group overflow-hidden border border-brand-rose hover:shadow-xl transition-all duration-500">
                 <div className="relative aspect-square overflow-hidden bg-brand-cream/50 p-8">
                   <EditableImage 
                     collectionName="products"
                     docId={line.id}
                     fieldName="imageURL"
-                    fallbackUrl={line.image || ""}
+                    fallbackUrl={line.image || line.imageURL || ""}
                     alt={line.name} 
                     fill 
                     className="object-contain p-8 group-hover:scale-105 transition-transform duration-700"
