@@ -14,7 +14,7 @@ import {
   Lock, LogOut, Loader2, ShieldCheck, AlertCircle, Chrome, 
   Settings, Tag, Trash2, Database,
   Stethoscope, Users, ShoppingBag, Image as ImageIcon,
-  Upload, GripVertical, CheckCircle2
+  Upload, GripVertical, CheckCircle2, LayoutGrid, Layers
 } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { toast } from '@/hooks/use-toast';
@@ -23,6 +23,7 @@ import { addDocumentNonBlocking, deleteDocumentNonBlocking } from '@/firebase/no
 import Image from 'next/image';
 import { services as staticServices, providers as staticProviders, productLines as staticProducts, galleryItems as staticGallery } from '@/lib/data';
 import { EditableImage } from '@/components/editable-image';
+import { cn } from '@/lib/utils';
 
 // DND Kit Imports
 import {
@@ -67,6 +68,10 @@ function SortableItem({ id, item, colName, onDelete }: SortableItemProps) {
     opacity: isDragging ? 0.6 : 1,
   };
 
+  const displayTitle = item.title || item.name || 'Untitled Item';
+  const displaySubtitle = item.category || item.price || item.title || 'Live Record';
+  const displayImage = item.imageURL || item.headshotURL || item.afterImageURL || item.image || '/placeholder.png';
+
   return (
     <div 
       ref={setNodeRef} 
@@ -82,25 +87,23 @@ function SortableItem({ id, item, colName, onDelete }: SortableItemProps) {
         </button>
         <div className="relative w-14 h-14 bg-brand-cream border border-brand-rose/20 shrink-0 overflow-hidden">
            <Image 
-             src={item.imageURL || item.headshotURL || item.afterImageURL || item.image || '/placeholder.png'} 
+             src={displayImage} 
              alt="" fill className="object-cover" 
            />
         </div>
         <div className="min-w-0">
-          <p className="font-headline text-base leading-tight truncate text-brand-navy">{item.title || item.name}</p>
+          <p className="font-headline text-base leading-tight truncate text-brand-navy">{displayTitle}</p>
           <p className="text-[9px] uppercase tracking-[0.2em] text-brand-rose font-bold truncate mt-1">
-            {item.category || item.price || item.title || 'Live Item'}
+            {displaySubtitle}
           </p>
         </div>
       </div>
-      <Button variant="ghost" size="icon" onClick={() => onDelete(colName, id, item.title || item.name)} className="text-brand-rose hover:bg-brand-rose/10 shrink-0">
+      <Button variant="ghost" size="icon" onClick={() => onDelete(colName, id, displayTitle)} className="text-brand-rose hover:bg-brand-rose/10 shrink-0">
         <Trash2 className="w-4 h-4" />
       </Button>
     </div>
   );
 }
-
-import { cn } from '@/lib/utils';
 
 export default function AdminPage() {
   const auth = useAuth();
@@ -196,7 +199,6 @@ export default function AdminPage() {
 
     const newOrder = arrayMove(items, oldIndex, newIndex);
     
-    // Batch update order
     const batch = writeBatch(db);
     newOrder.forEach((item, index) => {
       const ref = doc(db, collectionName, item.id);
@@ -223,7 +225,6 @@ export default function AdminPage() {
     try {
       const batch = writeBatch(db);
 
-      // Seed Site Config
       batch.set(doc(db, 'siteConfiguration', 'singleton'), {
         companyName: 'Lauren Bays Beauty',
         heroTitle: 'An elevated approach to clinical beauty, where every treatment plan is individually curated to achieve natural results.',
@@ -234,14 +235,12 @@ export default function AdminPage() {
         mangomintCompanyId: '470523'
       }, { merge: true });
 
-      // Seed Categories (Idempotent by name)
       const catNames = Array.from(new Set(staticServices.map(s => s.category)));
       for (const [idx, name] of catNames.entries()) {
         const catId = name.toLowerCase().replace(/\s+/g, '-');
         batch.set(doc(db, 'categories', catId), { name, displayOrder: idx, type: 'service' }, { merge: true });
       }
 
-      // Seed Services
       for (const [idx, s] of staticServices.entries()) {
         batch.set(doc(db, 'services', s.id), {
           title: s.title,
@@ -254,7 +253,6 @@ export default function AdminPage() {
         }, { merge: true });
       }
 
-      // Seed Providers
       for (const [idx, p] of staticProviders.entries()) {
         batch.set(doc(db, 'providers', p.id), {
           name: p.name,
@@ -265,7 +263,6 @@ export default function AdminPage() {
         }, { merge: true });
       }
 
-      // Seed Products
       for (const [idx, pr] of staticProducts.entries()) {
         batch.set(doc(db, 'products', pr.id), {
           name: pr.name,
@@ -275,7 +272,6 @@ export default function AdminPage() {
         }, { merge: true });
       }
 
-      // Seed Gallery
       for (const [idx, g] of staticGallery.entries()) {
         batch.set(doc(db, 'galleryItems', g.id), {
           title: g.title,
@@ -352,10 +348,10 @@ export default function AdminPage() {
                 Branding
               </TabsTrigger>
               <TabsTrigger value="categories" className="rounded-none py-3 data-[state=active]:bg-brand-gold data-[state=active]:text-white uppercase tracking-widest text-[9px] font-bold">
-                Structure
+                Categories
               </TabsTrigger>
               <TabsTrigger value="services" className="rounded-none py-3 data-[state=active]:bg-brand-gold data-[state=active]:text-white uppercase tracking-widest text-[9px] font-bold">
-                Treatments
+                Services
               </TabsTrigger>
               <TabsTrigger value="providers" className="rounded-none py-3 data-[state=active]:bg-brand-gold data-[state=active]:text-white uppercase tracking-widest text-[9px] font-bold">
                 The Team
@@ -364,7 +360,7 @@ export default function AdminPage() {
                 Products
               </TabsTrigger>
               <TabsTrigger value="gallery" className="rounded-none py-3 data-[state=active]:bg-brand-gold data-[state=active]:text-white uppercase tracking-widest text-[9px] font-bold">
-                Artistry
+                Gallery
               </TabsTrigger>
             </TabsList>
 
@@ -393,8 +389,8 @@ export default function AdminPage() {
 
                 <Card className="border-brand-gold shadow-xl rounded-none bg-brand-navy text-white">
                   <CardHeader>
-                    <CardTitle className="text-xl font-headline italic">Maintenance</CardTitle>
-                    <CardDescription className="text-white/60">Initialize database from clinical files.</CardDescription>
+                    <CardTitle className="text-xl font-headline italic">Database Sync</CardTitle>
+                    <CardDescription className="text-white/60">Initialize your live content with our clinical defaults.</CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-6">
                     <Button 
@@ -403,11 +399,11 @@ export default function AdminPage() {
                       className="w-full bg-brand-gold hover:bg-white hover:text-brand-navy rounded-none uppercase tracking-[0.2em] text-[10px] font-bold py-8 transition-all"
                     >
                       {isSeeding ? <Loader2 className="animate-spin mr-2" /> : <Database className="w-4 h-4 mr-2" />}
-                      Sync Database Tables
+                      Sync Database Content
                     </Button>
                     <div className="flex items-start gap-3 p-4 bg-white/5 border border-white/10 italic text-[10px] leading-relaxed">
                       <CheckCircle2 className="w-4 h-4 shrink-0 text-brand-gold" />
-                      <p>Running sync will restore all default medical products and curated treatments if they were accidentally removed.</p>
+                      <p>Use this tool to populate your database with our medical-grade products and curated treatments if the tabs below are empty.</p>
                     </div>
                   </CardContent>
                 </Card>
@@ -465,13 +461,13 @@ export default function AdminPage() {
             <TabsContent value="categories">
               <Card className="border-brand-rose shadow-xl rounded-none">
                 <CardHeader>
-                  <CardTitle className="text-2xl font-headline italic">Page Structure</CardTitle>
-                  <CardDescription>Define and reorder the classification sections for your treatments.</CardDescription>
+                  <CardTitle className="text-2xl font-headline italic">Service Categories</CardTitle>
+                  <CardDescription>Manage the groupings (e.g., Facials, Lasers) for your treatments.</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-8">
                   <div className="flex gap-4 p-6 bg-brand-cream/30 border border-brand-gold/10">
                     <Input value={newCategoryName} onChange={(e) => setNewCategoryName(e.target.value)} placeholder="e.g. Laser Treatments" className="rounded-none h-12" />
-                    <Button onClick={handleAddCategory} className="bg-brand-navy text-white rounded-none uppercase tracking-widest px-8">Create</Button>
+                    <Button onClick={handleAddCategory} className="bg-brand-navy text-white rounded-none uppercase tracking-widest px-8">Create Category</Button>
                   </div>
                   
                   <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={(e) => handleDragEnd(e, sortedCategories, 'categories')}>
@@ -483,46 +479,48 @@ export default function AdminPage() {
                       </div>
                     </SortableContext>
                   </DndContext>
+                  
+                  {sortedCategories.length === 0 && (
+                    <div className="py-24 text-center border-2 border-dashed border-brand-gold/10 text-muted-foreground italic text-sm">
+                      No categories found. Use "Sync Database Content" in Overview to populate defaults.
+                    </div>
+                  )}
                 </CardContent>
               </Card>
             </TabsContent>
 
-            {['services', 'providers', 'products', 'galleryItems'].map((col) => {
-              const items = col === 'services' ? sortedServices : col === 'providers' ? sortedProviders : col === 'products' ? sortedProducts : sortedGallery;
-              const tabLabels: Record<string, string> = {
-                services: 'Treatments',
-                providers: 'The Team',
-                products: 'Medical Inventory',
-                galleryItems: 'Clinical Artistry'
-              };
-              
-              return (
-                <TabsContent key={col} value={col === 'galleryItems' ? 'gallery' : col}>
-                  <Card className="border-brand-rose shadow-xl rounded-none">
-                    <CardHeader>
-                      <CardTitle className="text-2xl font-headline italic">{tabLabels[col]}</CardTitle>
-                      <CardDescription>Drag handles to rearrange how these items appear to your patients.</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                      <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={(e) => handleDragEnd(e, items, col)}>
-                        <SortableContext items={items.map(i => i.id)} strategy={verticalListSortingStrategy}>
-                          <div className="space-y-2">
-                            {items.map((item: any) => (
-                              <SortableItem key={item.id} id={item.id} item={item} colName={col} onDelete={handleDelete} />
-                            ))}
-                          </div>
-                        </SortableContext>
-                      </DndContext>
-                      {items.length === 0 && (
-                        <div className="py-24 text-center border-2 border-dashed border-brand-gold/10 text-muted-foreground italic text-sm">
-                          No items in this collection. Use the "Sync" tool in the Overview tab to populate.
+            {/* Content Tabs (Services, Team, Products, Gallery) */}
+            {[
+              { id: 'services', label: 'Services', icon: Stethoscope, data: sortedServices },
+              { id: 'providers', label: 'The Team', icon: Users, data: sortedProviders },
+              { id: 'products', label: 'Products', icon: ShoppingBag, data: sortedProducts },
+              { id: 'galleryItems', label: 'Gallery', icon: ImageIcon, data: sortedGallery }
+            ].map((tab) => (
+              <TabsContent key={tab.id} value={tab.id === 'galleryItems' ? 'gallery' : tab.id}>
+                <Card className="border-brand-rose shadow-xl rounded-none">
+                  <CardHeader>
+                    <CardTitle className="text-2xl font-headline italic">{tab.label}</CardTitle>
+                    <CardDescription>Drag and drop items to rearrange their clinical presentation.</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={(e) => handleDragEnd(e, tab.data, tab.id)}>
+                      <SortableContext items={tab.data.map(i => i.id)} strategy={verticalListSortingStrategy}>
+                        <div className="space-y-2">
+                          {tab.data.map((item: any) => (
+                            <SortableItem key={item.id} id={item.id} item={item} colName={tab.id} onDelete={handleDelete} />
+                          ))}
                         </div>
-                      )}
-                    </CardContent>
-                  </Card>
-                </TabsContent>
-              );
-            })}
+                      </SortableContext>
+                    </DndContext>
+                    {tab.data.length === 0 && (
+                      <div className="py-24 text-center border-2 border-dashed border-brand-gold/10 text-muted-foreground italic text-sm">
+                        No {tab.label.toLowerCase()} found. Use "Sync Database Content" in Overview to populate defaults.
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+              </TabsContent>
+            ))}
           </Tabs>
         </div>
       </div>
