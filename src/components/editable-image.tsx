@@ -53,8 +53,8 @@ export function EditableImage({
 
   const { data: remoteData } = useDoc(docRef);
   
-  // Explicitly check for null (set to None) vs undefined (not yet in database)
-  const isExplicitlyNone = remoteData && fieldName in remoteData && remoteData[fieldName] === null;
+  // Explicitly check for null (set to None) or empty string vs undefined (not yet in database)
+  const isExplicitlyNone = remoteData && fieldName in remoteData && (remoteData[fieldName] === null || remoteData[fieldName] === '');
   
   const currentUrl = isExplicitlyNone 
     ? null 
@@ -96,7 +96,7 @@ export function EditableImage({
     if (!db || !docRef) return;
     setIsSaving(true);
     try {
-      // Set field to null to represent 'None'
+      // Set field to null to represent 'None' explicitly
       await setDoc(docRef, { [fieldName]: null }, { merge: true });
       setIsOpen(false);
     } catch (error) {

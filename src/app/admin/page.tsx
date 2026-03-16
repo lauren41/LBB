@@ -187,7 +187,8 @@ export default function AdminPage() {
         companyName: config.companyName || 'Lauren Bays Beauty',
         logoURL: config.logoURL || '',
         heroTitle: config.heroTitle || '',
-        heroImageURL: config.heroImageURL || '',
+        // Preserve null state to prevent fallback image flicker
+        heroImageURL: config.heroImageURL === null ? null : (config.heroImageURL || ''),
         heroFontSize: config.heroFontSize || '',
         heroTextAlignment: config.heroTextAlignment || 'center',
         heroVerticalAlignment: config.heroVerticalAlignment || 'center',
