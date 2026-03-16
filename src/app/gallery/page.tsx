@@ -8,9 +8,10 @@ import { EditableText } from "@/components/editable-text";
 import { useFirestore, useCollection, useMemoFirebase } from "@/firebase";
 import { collection, doc } from "firebase/firestore";
 import { useIsAdmin } from "@/hooks/use-is-admin";
-import { addDocumentNonBlocking, deleteDocumentNonBlocking } from "@/firebase/non-blocking-updates";
+import { addDocumentNonBlocking, deleteDocumentNonBlocking, updateDocumentNonBlocking } from "@/firebase/non-blocking-updates";
 import { Button } from "@/components/ui/button";
-import { Plus, Trash2, Loader2 } from "lucide-react";
+import { Plus, Trash2, Loader2, ArrowUp01 } from "lucide-react";
+import { Input } from "@/components/ui/input";
 
 export default function GalleryPage() {
   const { isAdmin } = useIsAdmin();
@@ -22,7 +23,8 @@ export default function GalleryPage() {
   }, [db]);
 
   const { data: firestoreGallery, isLoading } = useCollection(galleryRef);
-  const displayGallery = firestoreGallery && firestoreGallery.length > 0 ? firestoreGallery : staticGallery;
+  const displayGallery = (firestoreGallery && firestoreGallery.length > 0 ? firestoreGallery : staticGallery)
+    .sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
 
   const handleAddResult = () => {
     if (!galleryRef) return;
@@ -30,13 +32,21 @@ export default function GalleryPage() {
       title: 'New Transformation',
       category: 'Injectables',
       description: 'Describe the transformation and the treatment used...',
-      afterImageURL: 'https://picsum.photos/seed/new-result/800/800'
+      afterImageURL: 'https://picsum.photos/seed/new-result/800/800',
+      displayOrder: 0
     });
   };
 
   const handleDeleteResult = (id: string) => {
     if (!db || !window.confirm("Remove this gallery item?")) return;
     deleteDocumentNonBlocking(doc(db, 'galleryItems', id));
+  };
+
+  const handleUpdateOrder = (id: string, order: string) => {
+    if (!db) return;
+    const val = parseInt(order);
+    if (isNaN(val)) return;
+    updateDocumentNonBlocking(doc(db, 'galleryItems', id), { displayOrder: val });
   };
 
   return (
@@ -65,12 +75,23 @@ export default function GalleryPage() {
           {displayGallery.map((item) => (
             <div key={item.id} className="relative bg-white overflow-hidden border border-brand-rose shadow-lg group">
               {isAdmin && (
-                <button 
-                  onClick={() => handleDeleteResult(item.id)}
-                  className="absolute top-4 right-4 bg-white text-brand-rose border border-brand-rose p-2 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity z-10"
-                >
-                  <Trash2 className="w-4 h-4" />
-                </button>
+                <div className="absolute top-4 right-4 flex gap-2 z-10">
+                   <div className="bg-white border border-brand-gold p-1 flex items-center shadow-lg">
+                    <ArrowUp01 className="w-3 h-3 text-brand-gold mr-1" />
+                    <Input 
+                      type="number"
+                      className="w-12 h-6 text-[10px] p-1 border-none focus-visible:ring-0"
+                      value={item.displayOrder || 0}
+                      onChange={(e) => handleUpdateOrder(item.id, e.target.value)}
+                    />
+                  </div>
+                  <button 
+                    onClick={() => handleDeleteResult(item.id)}
+                    className="bg-white text-brand-rose border border-brand-rose p-2 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
               )}
               <div className="relative aspect-[16/9] overflow-hidden">
                 <EditableImage 
@@ -117,12 +138,6 @@ export default function GalleryPage() {
               </div>
             </div>
           ))}
-        </div>
-
-        <div className="mt-24 p-12 bg-brand-navy/5 border border-brand-rose text-center max-w-4xl mx-auto">
-          <p className="text-xs italic text-muted-foreground leading-relaxed font-light">
-            "Every face is unique. Our clinical expertise ensures your results are as natural as they are beautiful."
-          </p>
         </div>
       </div>
     </div>

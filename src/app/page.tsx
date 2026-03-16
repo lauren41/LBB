@@ -2,8 +2,7 @@
 'use client';
 
 import Link from "next/link";
-import { ArrowRight, Sparkles, ShieldCheck, Heart, Loader2 } from "lucide-react";
-import BookingButton from "@/components/booking-button";
+import { ArrowRight, Sparkles, ShieldCheck, Heart } from "lucide-react";
 import { services as staticServices, providers as staticProviders, productLines as staticProducts } from "@/lib/data";
 import { EditableImage } from "@/components/editable-image";
 import { EditableText } from "@/components/editable-text";
@@ -13,7 +12,6 @@ import { collection } from "firebase/firestore";
 export default function Home() {
   const db = useFirestore();
 
-  // Firestore Collections
   const providersRef = useMemoFirebase(() => db ? collection(db, 'providers') : null, [db]);
   const servicesRef = useMemoFirebase(() => db ? collection(db, 'services') : null, [db]);
   const productsRef = useMemoFirebase(() => db ? collection(db, 'products') : null, [db]);
@@ -22,9 +20,12 @@ export default function Home() {
   const { data: firestoreServices } = useCollection(servicesRef);
   const { data: firestoreProducts } = useCollection(productsRef);
 
-  const displayProviders = firestoreProviders && firestoreProviders.length > 0 ? firestoreProviders : staticProviders;
-  const displayServices = firestoreServices && firestoreServices.length > 0 ? firestoreServices : staticServices;
-  const displayProducts = firestoreProducts && firestoreProducts.length > 0 ? firestoreProducts : staticProducts;
+  const displayProviders = (firestoreProviders && firestoreProviders.length > 0 ? firestoreProviders : staticProviders)
+    .sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
+  const displayServices = (firestoreServices && firestoreServices.length > 0 ? firestoreServices : staticServices)
+    .sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
+  const displayProducts = (firestoreProducts && firestoreProducts.length > 0 ? firestoreProducts : staticProducts)
+    .sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
 
   return (
     <div className="flex flex-col">
@@ -236,17 +237,6 @@ export default function Home() {
               Explore Our Product Lines
             </Link>
           </div>
-        </div>
-      </section>
-
-      {/* Newsletter CTA */}
-      <section className="py-32 bg-brand-cream/50 flex justify-center border-t border-brand-gold/10">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="text-4xl md:text-5xl font-headline mb-6 leading-tight text-brand-navy">Elevate Your Skincare Journey</h2>
-          <p className="text-lg text-muted-foreground mb-12 font-light">Join our exclusive mailing list for the latest treatments, events, and luxury skincare advice.</p>
-          <Link href="/stay-connected" className="inline-block px-12 py-6 bg-brand-navy text-white uppercase text-xs tracking-[0.3em] font-medium hover:bg-brand-gold transition-all">
-            Join Our Community
-          </Link>
         </div>
       </section>
     </div>

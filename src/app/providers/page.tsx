@@ -9,9 +9,10 @@ import { EditableText } from "@/components/editable-text";
 import { useFirestore, useCollection, useMemoFirebase } from "@/firebase";
 import { collection, doc } from "firebase/firestore";
 import { useIsAdmin } from "@/hooks/use-is-admin";
-import { addDocumentNonBlocking, deleteDocumentNonBlocking } from "@/firebase/non-blocking-updates";
+import { addDocumentNonBlocking, deleteDocumentNonBlocking, updateDocumentNonBlocking } from "@/firebase/non-blocking-updates";
 import { Button } from "@/components/ui/button";
-import { Plus, Trash2, Loader2 } from "lucide-react";
+import { Plus, Trash2, Loader2, ArrowUp01 } from "lucide-react";
+import { Input } from "@/components/ui/input";
 
 export default function ProvidersPage() {
   const { isAdmin } = useIsAdmin();
@@ -23,7 +24,8 @@ export default function ProvidersPage() {
   }, [db]);
 
   const { data: firestoreProviders, isLoading } = useCollection(providersRef);
-  const displayProviders = firestoreProviders && firestoreProviders.length > 0 ? firestoreProviders : staticProviders;
+  const displayProviders = (firestoreProviders && firestoreProviders.length > 0 ? firestoreProviders : staticProviders)
+    .sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
 
   const handleAddProvider = () => {
     if (!providersRef) return;
@@ -31,13 +33,21 @@ export default function ProvidersPage() {
       name: 'New Provider',
       title: 'Aesthetic Specialist',
       bio: 'Describe the new team member\'s expertise and passion...',
-      headshotURL: 'https://picsum.photos/seed/new-provider/600/800'
+      headshotURL: 'https://picsum.photos/seed/new-provider/600/800',
+      displayOrder: 0
     });
   };
 
   const handleDeleteProvider = (id: string) => {
     if (!db || !window.confirm("Remove this provider from the team?")) return;
     deleteDocumentNonBlocking(doc(db, 'providers', id));
+  };
+
+  const handleUpdateOrder = (id: string, order: string) => {
+    if (!db) return;
+    const val = parseInt(order);
+    if (isNaN(val)) return;
+    updateDocumentNonBlocking(doc(db, 'providers', id), { displayOrder: val });
   };
 
   return (
@@ -67,19 +77,30 @@ export default function ProvidersPage() {
             <div 
               key={provider.id} 
               className={cn(
-                "flex flex-col lg:flex-row gap-16 items-center group",
+                "flex flex-col lg:flex-row gap-16 items-center group relative",
                 index % 2 === 1 ? "lg:flex-row-reverse" : ""
               )}
             >
-              <div className="relative w-full lg:w-2/5 aspect-[4/5] shadow-2xl overflow-hidden border border-brand-rose">
-                {isAdmin && (
+              {isAdmin && (
+                <div className="absolute top-0 right-0 flex gap-4 z-20">
+                  <div className="bg-white border border-brand-gold p-2 flex items-center shadow-lg">
+                    <ArrowUp01 className="w-4 h-4 text-brand-gold mr-2" />
+                    <Input 
+                      type="number"
+                      className="w-16 h-8 text-xs p-1"
+                      value={provider.displayOrder || 0}
+                      onChange={(e) => handleUpdateOrder(provider.id, e.target.value)}
+                    />
+                  </div>
                   <button 
                     onClick={() => handleDeleteProvider(provider.id)}
-                    className="absolute top-4 right-4 bg-white text-brand-rose border border-brand-rose p-2 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity z-10"
+                    className="bg-white text-brand-rose border border-brand-rose p-2 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
-                )}
+                </div>
+              )}
+              <div className="relative w-full lg:w-2/5 aspect-[4/5] shadow-2xl overflow-hidden border border-brand-rose">
                 <EditableImage 
                   collectionName="providers"
                   docId={provider.id}
@@ -89,7 +110,6 @@ export default function ProvidersPage() {
                   fill 
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 border-[20px] border-white/10 pointer-events-none" />
               </div>
               
               <div className="flex-1 space-y-8">

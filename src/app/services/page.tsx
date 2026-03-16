@@ -3,42 +3,37 @@
 
 import { services as staticServices } from "@/lib/data";
 import BookingButton from "@/components/booking-button";
-import { Check, Plus, Trash2, Loader2 } from "lucide-react";
+import { Check, Plus, Trash2, Loader2, ArrowUp01 } from "lucide-react";
 import { EditableImage } from "@/components/editable-image";
 import { EditableText } from "@/components/editable-text";
 import { useFirestore, useCollection, useMemoFirebase } from "@/firebase";
 import { collection, doc } from "firebase/firestore";
 import { useIsAdmin } from "@/hooks/use-is-admin";
-import { addDocumentNonBlocking, deleteDocumentNonBlocking } from "@/firebase/non-blocking-updates";
+import { addDocumentNonBlocking, deleteDocumentNonBlocking, updateDocumentNonBlocking } from "@/firebase/non-blocking-updates";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 export default function ServicesPage() {
   const { isAdmin } = useIsAdmin();
   const db = useFirestore();
 
-  // Firestore Collections
   const servicesRef = useMemoFirebase(() => db ? collection(db, 'services') : null, [db]);
   const categoriesRef = useMemoFirebase(() => db ? collection(db, 'categories') : null, [db]);
 
   const { data: firestoreServices, isLoading: isServicesLoading } = useCollection(servicesRef);
   const { data: firestoreCategories, isLoading: isCategoriesLoading } = useCollection(categoriesRef);
   
-  // Use firestore data if available, otherwise fallback to static for initial view
   const displayServices = firestoreServices && firestoreServices.length > 0 ? firestoreServices : staticServices;
 
-  // Combine categories
   const staticCategoryNames = Array.from(new Set(staticServices.map(s => s.category)));
   const firestoreCategoryMap = new Map(firestoreCategories?.map(c => [c.name, c]) || []);
   const allCategoryNames = Array.from(new Set([...firestoreCategoryMap.keys(), ...staticCategoryNames]));
 
-  // Sort categories - based on Firestore displayOrder, then fallback to alpha
   const sortedCategories = allCategoryNames.sort((a, b) => {
     const catA = firestoreCategoryMap.get(a);
     const catB = firestoreCategoryMap.get(b);
-    
     const orderA = catA?.displayOrder ?? 999;
     const orderB = catB?.displayOrder ?? 999;
-
     if (orderA !== orderB) return orderA - orderB;
     return a.localeCompare(b);
   });
@@ -50,14 +45,22 @@ export default function ServicesPage() {
       category: category,
       price: 'Starting at $0',
       description: 'Describe the new luxury treatment here...',
-      benefits: ['Benefit 1', 'Benefit 2'],
-      imageURL: 'https://picsum.photos/seed/new-service/800/600'
+      benefits: ['Custom Protocol', 'Clinical Results'],
+      imageURL: 'https://picsum.photos/seed/new-service/800/600',
+      displayOrder: 0
     });
   };
 
   const handleDeleteService = (id: string) => {
     if (!db || !window.confirm("Are you sure you want to delete this service?")) return;
     deleteDocumentNonBlocking(doc(db, 'services', id));
+  };
+
+  const handleUpdateOrder = (id: string, order: string) => {
+    if (!db) return;
+    const val = parseInt(order);
+    if (isNaN(val)) return;
+    updateDocumentNonBlocking(doc(db, 'services', id), { displayOrder: val });
   };
 
   const isLoading = isServicesLoading || isCategoriesLoading;
@@ -80,7 +83,10 @@ export default function ServicesPage() {
         {!isLoading && (
           <div className="space-y-32">
             {sortedCategories.map((category) => {
-              const servicesInCategory = displayServices.filter(s => s.category === category);
+              const servicesInCategory = displayServices
+                .filter(s => s.category === category)
+                .sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
+
               if (servicesInCategory.length === 0 && !isAdmin) return null;
 
               return (
@@ -106,12 +112,23 @@ export default function ServicesPage() {
                       {servicesInCategory.map((service) => (
                         <div key={service.id} className="relative flex flex-col md:flex-row gap-8 bg-white p-8 shadow-sm border border-brand-rose group hover:shadow-xl transition-all duration-500">
                           {isAdmin && (
-                            <button 
-                              onClick={() => handleDeleteService(service.id)}
-                              className="absolute -top-3 -right-3 bg-white text-brand-rose border border-brand-rose p-2 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity z-10"
-                            >
-                              <Trash2 className="w-4 h-4" />
-                            </button>
+                            <div className="absolute -top-3 -right-3 flex gap-2 z-10">
+                              <div className="bg-white border border-brand-gold p-1 flex items-center shadow-lg">
+                                <ArrowUp01 className="w-3 h-3 text-brand-gold mr-1" />
+                                <Input 
+                                  type="number"
+                                  className="w-12 h-6 text-[10px] p-1 border-none focus-visible:ring-0"
+                                  value={service.displayOrder || 0}
+                                  onChange={(e) => handleUpdateOrder(service.id, e.target.value)}
+                                />
+                              </div>
+                              <button 
+                                onClick={() => handleDeleteService(service.id)}
+                                className="bg-white text-brand-rose border border-brand-rose p-2 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </button>
+                            </div>
                           )}
                           <div className="relative w-full md:w-48 aspect-square flex-shrink-0 overflow-hidden">
                             <EditableImage 
@@ -153,13 +170,6 @@ export default function ServicesPage() {
                                 multiline
                                 className="text-sm text-muted-foreground leading-relaxed mb-6"
                               />
-                              <ul className="space-y-2 mb-8">
-                                {(service.benefits || []).map((benefit: string, i: number) => (
-                                  <li key={i} className="flex items-center text-[10px] uppercase tracking-widest font-bold text-brand-rose/80">
-                                    <Check className="w-3 h-3 mr-2 text-brand-gold" /> {benefit}
-                                  </li>
-                                ))}
-                              </ul>
                             </div>
                             <BookingButton size="sm" label="Book This Treatment" className="w-full md:w-auto self-start" />
                           </div>
@@ -178,9 +188,6 @@ export default function ServicesPage() {
         )}
 
         <div className="mt-32 p-16 bg-brand-navy text-white text-center rounded-none relative overflow-hidden">
-          <div className="absolute top-0 right-0 p-12 opacity-10">
-            <h2 className="text-9xl font-headline rotate-12">LB</h2>
-          </div>
           <div className="relative z-10 max-w-2xl mx-auto">
             <h2 className="text-4xl font-headline mb-6">Not sure which treatment is right for you?</h2>
             <p className="text-lg opacity-80 mb-10 font-light leading-relaxed">

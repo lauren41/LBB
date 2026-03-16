@@ -43,13 +43,17 @@
           "type": "string",
           "description": "Unique identifier for the Service entity."
         },
-        "name": {
+        "title": {
           "type": "string",
           "description": "The name of the service."
         },
         "description": {
           "type": "string",
           "description": "A detailed description of the service."
+        },
+        "price": {
+          "type": "string",
+          "description": "The starting price for the service."
         },
         "benefits": {
           "type": "array",
@@ -60,22 +64,23 @@
         },
         "imageURL": {
           "type": "string",
-          "description": "The URL for an image representing the service, used in service cards or detail pages. (Relationship: Service 1:1 ImageAsset)",
+          "description": "The URL for an image representing the service.",
           "format": "uri"
         },
-        "categoryIds": {
-          "type": "array",
-          "description": "References to Categories this service belongs to. (Relationship: Service N:N Category)",
-          "items": {
-            "type": "string"
-          }
+        "category": {
+          "type": "string",
+          "description": "The name of the category this service belongs to."
+        },
+        "displayOrder": {
+          "type": "number",
+          "description": "Numerical value to control the display order of services within their category."
         }
       },
       "required": [
         "id",
-        "name",
+        "title",
         "description",
-        "benefits"
+        "category"
       ]
     },
     "Provider": {
@@ -94,30 +99,20 @@
         },
         "title": {
           "type": "string",
-          "description": "The professional title of the provider (e.g., 'Aesthetician', 'Nurse Practitioner')."
+          "description": "The professional title of the provider."
         },
         "bio": {
           "type": "string",
           "description": "A short biographical description of the provider."
         },
-        "specialties": {
-          "array": "array",
-          "description": "A list of specialties or areas of expertise for the provider.",
-          "items": {
-            "type": "string"
-          }
-        },
-        "credentials": {
-          "type": "array",
-          "description": "A list of academic or professional credentials and certifications.",
-          "items": {
-            "type": "string"
-          }
-        },
         "headshotURL": {
           "type": "string",
-          "description": "The URL for the provider's headshot image. (Relationship: Provider 1:1 ImageAsset)",
+          "description": "The URL for the provider's headshot image.",
           "format": "uri"
+        },
+        "displayOrder": {
+          "type": "number",
+          "description": "Numerical value to control the display order of providers on the team page."
         }
       },
       "required": [
@@ -125,7 +120,6 @@
         "name",
         "title",
         "bio",
-        "specialties",
         "headshotURL"
       ]
     },
@@ -133,7 +127,7 @@
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "Product",
       "type": "object",
-      "description": "Represents a product showcased on the Lauren Bays Beauty website (display only, not e-commerce).",
+      "description": "Represents a medical-grade skincare product line.",
       "properties": {
         "id": {
           "type": "string",
@@ -141,30 +135,25 @@
         },
         "name": {
           "type": "string",
-          "description": "The name of the product."
-        },
-        "brand": {
-          "type": "string",
-          "description": "The brand of the product."
+          "description": "The name of the brand or product line."
         },
         "description": {
           "type": "string",
-          "description": "A short description of the product."
+          "description": "A short description of the line."
         },
         "imageURL": {
           "type": "string",
-          "description": "The URL for the product's image. (Relationship: Product 1:1 ImageAsset)",
+          "description": "The URL for the brand image.",
           "format": "uri"
         },
         "displayOrder": {
           "type": "number",
-          "description": "An optional numerical value to control the display order of products on the website."
+          "description": "Numerical value to control the display order of product lines."
         }
       },
       "required": [
         "id",
         "name",
-        "brand",
         "description",
         "imageURL"
       ]
@@ -181,72 +170,62 @@
         },
         "title": {
           "type": "string",
-          "description": "An optional title for the gallery item, used for internal reference or alt text."
+          "description": "Title for the gallery item."
         },
-        "caption": {
+        "category": {
           "type": "string",
-          "description": "A short caption describing the before and after transformation."
+          "description": "Category for filtering."
         },
-        "beforeImageURL": {
+        "description": {
           "type": "string",
-          "description": "The URL for the 'before' image. (Relationship: GalleryItem 1:1 ImageAsset)",
-          "format": "uri"
+          "description": "A short caption describing the transformation."
         },
         "afterImageURL": {
           "type": "string",
-          "description": "The URL for the 'after' image. (Relationship: GalleryItem 1:1 ImageAsset)",
+          "description": "The URL for the main result image.",
           "format": "uri"
         },
-        "treatmentCategoryIds": {
-          "type": "array",
-          "description": "References to Categories used for filtering gallery items by treatment. (Relationship: GalleryItem N:N Category)",
-          "items": {
-            "type": "string"
-          }
+        "displayOrder": {
+          "type": "number",
+          "description": "Numerical value to control the display order in the gallery."
         }
       },
       "required": [
         "id",
-        "caption",
-        "beforeImageURL",
-        "afterImageURL",
-        "treatmentCategoryIds"
+        "title",
+        "category",
+        "description",
+        "afterImageURL"
       ]
     },
     "StayConnectedLead": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "StayConnectedLead",
       "type": "object",
-      "description": "Represents a lead captured through the 'Stay Connected' signup form.",
+      "description": "Represents a lead captured through the signup form.",
       "properties": {
         "id": {
           "type": "string",
           "description": "Unique identifier for the StayConnectedLead entity."
         },
         "firstName": {
-          "type": "string",
-          "description": "The first name of the lead."
+          "type": "string"
         },
         "lastName": {
-          "type": "string",
-          "description": "The last name of the lead."
+          "type": "string"
         },
         "email": {
           "type": "string",
-          "description": "The email address of the lead.",
           "format": "email"
         },
         "phone": {
-          "type": "string",
-          "description": "The optional phone number of the lead."
+          "type": "string"
         },
         "marketingConsent": {
-          "type": "boolean",
-          "description": "Indicates whether the lead has given consent for marketing communications."
+          "type": "boolean"
         },
         "submissionDateTime": {
           "type": "string",
-          "description": "The date and time when the lead form was submitted.",
           "format": "date-time"
         }
       },
@@ -262,106 +241,38 @@
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "SiteConfiguration",
       "type": "object",
-      "description": "Stores global website configuration and contact information, typically as a singleton entity.",
+      "description": "Global website configuration.",
       "properties": {
         "id": {
-          "type": "string",
-          "description": "Unique identifier for the SiteConfiguration entity (e.g., 'singleton')."
+          "type": "string"
         },
         "companyName": {
-          "type": "string",
-          "description": "The official name of the company."
+          "type": "string"
         },
-        "mainPhoneNumber": {
-          "type": "string",
-          "description": "The primary contact phone number for the business."
+        "logoURL": {
+          "type": "string"
         },
-        "mainEmail": {
-          "type": "string",
-          "description": "The primary contact email address for the business.",
-          "format": "email"
+        "primaryColorHsl": {
+          "type": "string"
         },
-        "physicalAddress": {
-          "type": "string",
-          "description": "The physical street address of the business."
+        "accentColorHsl": {
+          "type": "string"
         },
-        "instagramURL": {
-          "type": "string",
-          "description": "The URL to the business's Instagram profile.",
-          "format": "uri"
-        },
-        "facebookURL": {
-          "type": "string",
-          "description": "The URL to the business's Facebook page (optional).",
-          "format": "uri"
-        },
-        "tiktokURL": {
-          "type": "string",
-          "description": "The URL to the business's TikTok profile (optional).",
-          "format": "uri"
-        },
-        "youtubeURL": {
-          "type": "string",
-          "description": "The URL to the business's YouTube channel (optional).",
-          "format": "uri"
-        },
-        "businessHoursDescription": {
-          "type": "string",
-          "description": "A textual description of the business operating hours."
-        },
-        "heroImageURL": {
-          "type": "string",
-          "description": "The URL for the main hero image displayed on the homepage. (Relationship: SiteConfiguration 1:1 ImageAsset)",
-          "format": "uri"
-        },
-        "aboutPageHeroImageURL": {
-          "type": "string",
-          "description": "The URL for the hero image displayed on the About page. (Relationship: SiteConfiguration 1:1 ImageAsset)",
-          "format": "uri"
-        },
-        "galleryDisclaimer": {
-          "type": "string",
-          "description": "The legal disclaimer text to be displayed on the Before & After Gallery page."
-        },
-        "seoTitlePrefix": {
-          "type": "string",
-          "description": "A prefix applied to page titles for SEO purposes (e.g., 'Lauren Bays Beauty |')."
-        },
-        "seoDescriptionSuffix": {
-          "type": "string",
-          "description": "A suffix applied to meta descriptions for SEO purposes."
+        "backgroundColorHsl": {
+          "type": "string"
         },
         "mangomintCompanyId": {
-          "type": "string",
-          "description": "The unique company ID used for Mangomint booking integration."
-        },
-        "mangomintBookingURL": {
-          "type": "string",
-          "description": "The direct booking URL for Mangomint, used as a fallback.",
-          "format": "uri"
+          "type": "string"
         }
       },
       "required": [
         "id",
-        "companyName",
-        "mainPhoneNumber",
-        "mainEmail",
-        "physicalAddress",
-        "instagramURL",
-        "businessHoursDescription",
-        "heroImageURL",
-        "galleryDisclaimer",
-        "seoTitlePrefix",
-        "seoDescriptionSuffix",
-        "mangomintCompanyId",
-        "mangomintBookingURL"
+        "companyName"
       ]
     }
   },
   "auth": {
     "providers": [
-      "password",
-      "anonymous",
       "google.com"
     ]
   },
@@ -374,13 +285,7 @@
           "schema": {
             "$ref": "#/backend/entities/Category"
           },
-          "description": "Stores classifications used for grouping services and gallery items.",
-          "params": [
-            {
-              "name": "categoryId",
-              "description": "The unique identifier for the category."
-            }
-          ]
+          "description": "Service and gallery categories."
         }
       },
       {
@@ -390,13 +295,7 @@
           "schema": {
             "$ref": "#/backend/entities/Service"
           },
-          "description": "Stores details about beauty and wellness services offered.",
-          "params": [
-            {
-              "name": "serviceId",
-              "description": "The unique identifier for the service."
-            }
-          ]
+          "description": "Medical med spa services."
         }
       },
       {
@@ -406,13 +305,7 @@
           "schema": {
             "$ref": "#/backend/entities/Provider"
           },
-          "description": "Stores information about beauty and wellness providers.",
-          "params": [
-            {
-              "name": "providerId",
-              "description": "The unique identifier for the provider."
-            }
-          ]
+          "description": "Team members."
         }
       },
       {
@@ -422,13 +315,7 @@
           "schema": {
             "$ref": "#/backend/entities/Product"
           },
-          "description": "Stores details about products showcased on the website.",
-          "params": [
-            {
-              "name": "productId",
-              "description": "The unique identifier for the product."
-            }
-          ]
+          "description": "Skincare product lines."
         }
       },
       {
@@ -438,13 +325,7 @@
           "schema": {
             "$ref": "#/backend/entities/GalleryItem"
           },
-          "description": "Stores before-and-after image sets for the gallery.",
-          "params": [
-            {
-              "name": "galleryItemId",
-              "description": "The unique identifier for the gallery item."
-            }
-          ]
+          "description": "Before/after gallery."
         }
       },
       {
@@ -454,8 +335,7 @@
           "schema": {
             "$ref": "#/backend/entities/SiteConfiguration"
           },
-          "description": "Stores global website configuration.",
-          "params": []
+          "description": "Global settings."
         }
       },
       {
@@ -465,13 +345,7 @@
           "schema": {
             "$ref": "#/backend/entities/StayConnectedLead"
           },
-          "description": "Stores leads captured through the signup form.",
-          "params": [
-            {
-              "name": "leadId",
-              "description": "The unique identifier for the submitted lead."
-            }
-          ]
+          "description": "Lead captures."
         }
       },
       {
@@ -479,15 +353,12 @@
         "definition": {
           "entityName": "AdminRole",
           "schema": {
-            "$ref": "#/backend/entities/User"
-          },
-          "description": "Collection for administrative role assignment.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The Firebase UID of the administrator."
+            "type": "object",
+            "properties": {
+              "isAdmin": { "type": "boolean" }
             }
-          ]
+          },
+          "description": "Admin access control."
         }
       }
     ]

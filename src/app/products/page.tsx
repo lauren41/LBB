@@ -2,15 +2,16 @@
 'use client';
 
 import { productLines as staticProducts } from "@/lib/data";
-import { Info, Plus, Trash2, Loader2 } from "lucide-react";
+import { Info, Plus, Trash2, Loader2, ArrowUp01 } from "lucide-react";
 import Link from "next/link";
 import { EditableImage } from "@/components/editable-image";
 import { EditableText } from "@/components/editable-text";
 import { useFirestore, useCollection, useMemoFirebase } from "@/firebase";
 import { collection, doc } from "firebase/firestore";
 import { useIsAdmin } from "@/hooks/use-is-admin";
-import { addDocumentNonBlocking, deleteDocumentNonBlocking } from "@/firebase/non-blocking-updates";
+import { addDocumentNonBlocking, deleteDocumentNonBlocking, updateDocumentNonBlocking } from "@/firebase/non-blocking-updates";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 export default function ProductsPage() {
   const { isAdmin } = useIsAdmin();
@@ -22,20 +23,29 @@ export default function ProductsPage() {
   }, [db]);
 
   const { data: firestoreProducts, isLoading } = useCollection(productsRef);
-  const displayProducts = firestoreProducts && firestoreProducts.length > 0 ? firestoreProducts : staticProducts;
+  const displayProducts = (firestoreProducts && firestoreProducts.length > 0 ? firestoreProducts : staticProducts)
+    .sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
 
   const handleAddProduct = () => {
     if (!productsRef) return;
     addDocumentNonBlocking(productsRef, {
       name: 'New Product Line',
       description: 'Share details about this new medical-grade partner line...',
-      imageURL: 'https://picsum.photos/seed/new-product/800/800'
+      imageURL: 'https://picsum.photos/seed/new-product/800/800',
+      displayOrder: 0
     });
   };
 
   const handleDeleteProduct = (id: string) => {
     if (!db || !window.confirm("Delete this product line?")) return;
     deleteDocumentNonBlocking(doc(db, 'products', id));
+  };
+
+  const handleUpdateOrder = (id: string, order: string) => {
+    if (!db) return;
+    const val = parseInt(order);
+    if (isNaN(val)) return;
+    updateDocumentNonBlocking(doc(db, 'products', id), { displayOrder: val });
   };
 
   return (
@@ -68,12 +78,23 @@ export default function ProductsPage() {
           {displayProducts.map((line) => (
             <div key={line.id} className="relative bg-white group overflow-hidden border border-brand-rose hover:shadow-2xl transition-all duration-500">
               {isAdmin && (
-                <button 
-                  onClick={() => handleDeleteProduct(line.id)}
-                  className="absolute top-4 right-4 bg-white text-brand-rose border border-brand-rose p-2 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity z-10"
-                >
-                  <Trash2 className="w-4 h-4" />
-                </button>
+                <div className="absolute top-4 right-4 flex gap-2 z-10">
+                  <div className="bg-white border border-brand-gold p-1 flex items-center shadow-lg">
+                    <ArrowUp01 className="w-3 h-3 text-brand-gold mr-1" />
+                    <Input 
+                      type="number"
+                      className="w-12 h-6 text-[10px] p-1 border-none focus-visible:ring-0"
+                      value={line.displayOrder || 0}
+                      onChange={(e) => handleUpdateOrder(line.id, e.target.value)}
+                    />
+                  </div>
+                  <button 
+                    onClick={() => handleDeleteProduct(line.id)}
+                    className="bg-white text-brand-rose border border-brand-rose p-2 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
               )}
               <div className="relative aspect-square overflow-hidden bg-brand-cream p-12">
                 <EditableImage 
@@ -114,19 +135,6 @@ export default function ProductsPage() {
               </div>
             </div>
           ))}
-        </div>
-
-        <div className="mt-32 p-16 border-2 border-dashed border-brand-gold/20 text-center bg-white/50">
-          <h2 className="text-3xl font-headline mb-4 italic">Curated Skincare Routines</h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto leading-relaxed font-light mb-8">
-            Every skin journey begins with a professional analysis. Our providers will help you build a personalized routine using these clinical lines to deliver the results you desire.
-          </p>
-          <Link 
-            href="/contact" 
-            className="inline-block px-10 py-5 bg-brand-navy text-white uppercase text-xs tracking-widest font-medium hover:bg-brand-gold transition-all"
-          >
-            Schedule a Consultation
-          </Link>
         </div>
       </div>
     </div>
