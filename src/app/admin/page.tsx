@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -14,7 +15,8 @@ import {
   Lock, LogOut, Loader2, ShieldCheck, AlertCircle, Chrome, 
   Settings, Tag, Trash2, Database,
   Stethoscope, Users, ShoppingBag, Image as ImageIcon,
-  Upload, GripVertical, CheckCircle2, LayoutGrid, Layers
+  Upload, GripVertical, CheckCircle2, LayoutGrid, Layers,
+  Type
 } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { 
@@ -80,7 +82,7 @@ function SortableItem({ id, item, colName, onDelete }: SortableItemProps) {
 
   const displayTitle = item.title || item.name || 'Untitled Item';
   const displaySubtitle = item.category || item.price || item.title || 'Live Record';
-  const displayImage = item.imageURL || item.headshotURL || item.afterImageURL || item.image || '/placeholder.png';
+  const displayImage = item.imageURL || item.headshotURL || item.afterImageURL || item.image || null;
 
   return (
     <div 
@@ -96,10 +98,16 @@ function SortableItem({ id, item, colName, onDelete }: SortableItemProps) {
           <GripVertical className="w-5 h-5" />
         </div>
         <div className="relative w-14 h-14 bg-brand-cream border border-brand-rose/20 shrink-0 overflow-hidden">
-           <Image 
-             src={displayImage} 
-             alt="" fill className="object-cover" 
-           />
+           {displayImage ? (
+             <Image 
+               src={displayImage} 
+               alt="" fill className="object-cover" 
+             />
+           ) : (
+             <div className="w-full h-full flex items-center justify-center bg-brand-navy/5">
+               <ImageIcon className="w-4 h-4 text-brand-navy/20" />
+             </div>
+           )}
         </div>
         <div className="min-w-0 ml-2">
           <p className="font-headline text-base leading-tight truncate text-brand-navy">{displayTitle}</p>
@@ -159,6 +167,7 @@ export default function AdminPage() {
     logoURL: '',
     heroTitle: '',
     heroImageURL: '',
+    heroFontSize: '',
     primaryColorHsl: '',
     accentColorHsl: '',
     backgroundColorHsl: '',
@@ -174,6 +183,7 @@ export default function AdminPage() {
         logoURL: config.logoURL || '',
         heroTitle: config.heroTitle || '',
         heroImageURL: config.heroImageURL || '',
+        heroFontSize: config.heroFontSize || '',
         primaryColorHsl: config.primaryColorHsl || '45 70% 60%',
         accentColorHsl: config.accentColorHsl || '15 40% 65%',
         backgroundColorHsl: config.backgroundColorHsl || '45 10% 97%',
@@ -254,6 +264,7 @@ export default function AdminPage() {
         companyName: 'Lauren Bays Beauty',
         heroTitle: 'An elevated approach to clinical beauty, where every treatment plan is individually curated to achieve natural results.',
         heroImageURL: 'https://picsum.photos/seed/spring-spa-serenity/1920/1080',
+        heroFontSize: '4rem',
         primaryColorHsl: '45 70% 60%',
         accentColorHsl: '15 40% 65%',
         backgroundColorHsl: '45 10% 97%',
@@ -461,6 +472,16 @@ export default function AdminPage() {
                           <p className="text-[9px] uppercase tracking-widest font-bold text-brand-gold">Click above to upload clinical logo</p>
                         </div>
                       </div>
+                      <div className="space-y-3">
+                        <Label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/60">Hero Background</Label>
+                        <div className="border border-brand-gold/20 p-8 bg-brand-cream/30 flex flex-col items-center">
+                          <EditableImage 
+                            collectionName="siteConfiguration" docId="singleton" fieldName="heroImageURL"
+                            fallbackUrl={formConfig.heroImageURL || ''} alt="Hero" width={220} height={120} className="object-cover mb-6"
+                          />
+                          <p className="text-[9px] uppercase tracking-widest font-bold text-brand-gold">Set to 'None' for background color only</p>
+                        </div>
+                      </div>
                    </div>
                    <div className="space-y-8">
                       <div className="space-y-3">
@@ -468,6 +489,18 @@ export default function AdminPage() {
                         <Textarea 
                           value={formConfig.heroTitle} onChange={(e) => setFormConfig({...formConfig, heroTitle: e.target.value})} 
                           className="rounded-none border-brand-gold/30 min-h-[120px] leading-relaxed"
+                        />
+                      </div>
+                      <div className="space-y-3">
+                        <div className="flex items-center gap-2">
+                          <Type className="w-3 h-3 text-brand-gold" />
+                          <Label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/60">Hero Font Size</Label>
+                        </div>
+                        <Input 
+                          placeholder="e.g. 4rem or 64px" 
+                          value={formConfig.heroFontSize} 
+                          onChange={(e) => setFormConfig({...formConfig, heroFontSize: e.target.value})} 
+                          className="rounded-none border-brand-gold/30 h-12" 
                         />
                       </div>
                       <div className="grid grid-cols-2 gap-6">

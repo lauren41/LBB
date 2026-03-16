@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from "next/link";
@@ -7,8 +8,10 @@ import { EditableImage } from "@/components/editable-image";
 import { EditableText } from "@/components/editable-text";
 import { useFirestore, useCollection, useMemoFirebase, useDoc } from "@/firebase";
 import { collection, doc } from "firebase/firestore";
+import { useIsAdmin } from "@/hooks/use-is-admin";
 
 export default function Home() {
+  const { isAdmin } = useIsAdmin();
   const db = useFirestore();
 
   const providersRef = useMemoFirebase(() => db ? collection(db, 'providers') : null, [db]);
@@ -30,23 +33,28 @@ export default function Home() {
 
   const heroTitleFallback = "An elevated approach to clinical beauty, where every treatment plan is individually curated to achieve natural results.";
   const heroImageFallback = "https://picsum.photos/seed/spring-spa-serenity/1920/1080";
+  
+  // Custom font size for hero
+  const heroStyle = config?.heroFontSize ? { fontSize: config.heroFontSize } : {};
 
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
       <section className="relative min-h-[900px] pt-40 pb-24 flex flex-col items-center justify-center bg-brand-cream border-b border-brand-gold/10 overflow-hidden">
-        {/* Hero Background Image */}
-        <div className="absolute inset-0 z-0">
-          <EditableImage 
-            collectionName="siteConfiguration"
-            docId="singleton"
-            fieldName="heroImageURL"
-            fallbackUrl={heroImageFallback}
-            alt="Hero Background"
-            fill
-            className="object-cover opacity-40 brightness-[1.1]"
-          />
-        </div>
+        {/* Hero Background Image - Only show if not explicitly null or if admin is editing */}
+        {(config?.heroImageURL !== null || isAdmin) && (
+          <div className="absolute inset-0 z-0">
+            <EditableImage 
+              collectionName="siteConfiguration"
+              docId="singleton"
+              fieldName="heroImageURL"
+              fallbackUrl={heroImageFallback}
+              alt="Hero Background"
+              fill
+              className="object-cover opacity-40 brightness-[1.1]"
+            />
+          </div>
+        )}
 
         <div className="container mx-auto px-6 relative z-10 text-center mt-32">
           <div className="max-w-4xl mx-auto animate-fade-in space-y-12">
@@ -57,7 +65,8 @@ export default function Home() {
               fallbackValue={heroTitleFallback}
               tag="h1"
               multiline
-              className="text-4xl md:text-5xl lg:text-6xl font-headline leading-[1.2] text-brand-navy italic tracking-tight text-center max-w-4xl mx-auto drop-shadow-sm"
+              className="font-headline leading-[1.2] text-brand-navy italic tracking-tight text-center max-w-4xl mx-auto drop-shadow-sm"
+              style={heroStyle}
             />
           </div>
         </div>

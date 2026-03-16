@@ -205,8 +205,7 @@
       "description": "Represents a lead captured through the signup form.",
       "properties": {
         "id": {
-          "type": "string",
-          "description": "Unique identifier for the StayConnectedLead entity."
+          "type": "string"
         },
         "firstName": {
           "type": "string"
@@ -257,6 +256,10 @@
         },
         "heroImageURL": {
           "type": "string"
+        },
+        "heroFontSize": {
+          "type": "string",
+          "description": "Font size for the hero title (e.g., '64px' or '4rem')."
         },
         "primaryColorHsl": {
           "type": "string"
@@ -361,7 +364,9 @@
           "schema": {
             "type": "object",
             "properties": {
-              "isAdmin": { "type": "boolean" }
+              "isAdmin": {
+                "type": "boolean"
+              }
             }
           },
           "description": "Admin access control."
