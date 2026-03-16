@@ -14,12 +14,12 @@ import {
   Lock, LogOut, Loader2, ShieldCheck, AlertCircle, Chrome, 
   Settings, Tag, Trash2, Database,
   Stethoscope, Users, ShoppingBag, Image as ImageIcon,
-  Upload, GripVertical
+  Upload, GripVertical, CheckCircle2
 } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { toast } from '@/hooks/use-toast';
-import { doc, setDoc, collection, writeBatch } from 'firebase/firestore';
-import { addDocumentNonBlocking, deleteDocumentNonBlocking, updateDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import { doc, setDoc, collection, writeBatch, deleteDoc } from 'firebase/firestore';
+import { addDocumentNonBlocking, deleteDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import Image from 'next/image';
 import { services as staticServices, providers as staticProviders, productLines as staticProducts, galleryItems as staticGallery } from '@/lib/data';
 import { EditableImage } from '@/components/editable-image';
@@ -64,38 +64,43 @@ function SortableItem({ id, item, colName, onDelete }: SortableItemProps) {
     transform: CSS.Transform.toString(transform),
     transition,
     zIndex: isDragging ? 10 : 1,
-    opacity: isDragging ? 0.5 : 1,
+    opacity: isDragging ? 0.6 : 1,
   };
 
   return (
     <div 
       ref={setNodeRef} 
       style={style} 
-      className="flex items-center justify-between p-3 bg-white border border-brand-rose/10 hover:border-brand-gold/50 transition-colors mb-2"
+      className={cn(
+        "flex items-center justify-between p-4 bg-white border mb-2 transition-all duration-200",
+        isDragging ? "border-brand-gold shadow-2xl scale-[1.02]" : "border-brand-rose/10 hover:border-brand-gold/50 shadow-sm"
+      )}
     >
-      <div className="flex items-center gap-4 flex-1">
-        <button {...attributes} {...listeners} className="cursor-grab active:cursor-grabbing p-2 text-muted-foreground hover:text-brand-gold">
+      <div className="flex items-center gap-4 flex-1 min-w-0">
+        <button {...attributes} {...listeners} className="cursor-grab active:cursor-grabbing p-2 text-muted-foreground hover:text-brand-gold transition-colors">
           <GripVertical className="w-5 h-5" />
         </button>
-        <div className="relative w-12 h-12 bg-brand-cream border border-brand-rose/20 shrink-0">
+        <div className="relative w-14 h-14 bg-brand-cream border border-brand-rose/20 shrink-0 overflow-hidden">
            <Image 
              src={item.imageURL || item.headshotURL || item.afterImageURL || item.image || '/placeholder.png'} 
              alt="" fill className="object-cover" 
            />
         </div>
         <div className="min-w-0">
-          <p className="font-headline text-sm leading-tight truncate">{item.title || item.name}</p>
-          <p className="text-[10px] uppercase tracking-widest text-brand-rose font-bold truncate">
-            {item.category || item.price || item.title || 'Live Content'}
+          <p className="font-headline text-base leading-tight truncate text-brand-navy">{item.title || item.name}</p>
+          <p className="text-[9px] uppercase tracking-[0.2em] text-brand-rose font-bold truncate mt-1">
+            {item.category || item.price || item.title || 'Live Item'}
           </p>
         </div>
       </div>
-      <Button variant="ghost" onClick={() => onDelete(colName, id, item.title || item.name)} className="text-brand-rose hover:bg-brand-rose/10">
+      <Button variant="ghost" size="icon" onClick={() => onDelete(colName, id, item.title || item.name)} className="text-brand-rose hover:bg-brand-rose/10 shrink-0">
         <Trash2 className="w-4 h-4" />
       </Button>
     </div>
   );
 }
+
+import { cn } from '@/lib/utils';
 
 export default function AdminPage() {
   const auth = useAuth();
@@ -105,7 +110,6 @@ export default function AdminPage() {
   const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [isSeeding, setIsSeeding] = useState(false);
-  const [error, setError] = useState<string | null>(null);
 
   // Data Fetching
   const configRef = useMemoFirebase(() => db ? doc(db, 'siteConfiguration', 'singleton') : null, [db]);
@@ -138,6 +142,7 @@ export default function AdminPage() {
     heroImageURL: '',
     primaryColorHsl: '',
     accentColorHsl: '',
+    backgroundColorHsl: '',
     mangomintCompanyId: '',
   });
 
@@ -152,6 +157,7 @@ export default function AdminPage() {
         heroImageURL: config.heroImageURL || '',
         primaryColorHsl: config.primaryColorHsl || '45 70% 60%',
         accentColorHsl: config.accentColorHsl || '15 40% 65%',
+        backgroundColorHsl: config.backgroundColorHsl || '45 10% 97%',
         mangomintCompanyId: config.mangomintCompanyId || '470523',
       });
     }
@@ -178,6 +184,7 @@ export default function AdminPage() {
       displayOrder: (categories?.length || 0),
     });
     setNewCategoryName('');
+    toast({ title: "Category added", description: `"${newCategoryName}" is now live.` });
   };
 
   const handleDragEnd = async (event: DragEndEvent, items: any[], collectionName: string) => {
@@ -211,65 +218,78 @@ export default function AdminPage() {
   };
 
   const handleSeedData = async () => {
-    if (!db || !window.confirm("This will add all default services, providers, products, and gallery items to your database. Continue?")) return;
+    if (!db || !window.confirm("This will overwrite existing live content with the default clinical data. Continue?")) return;
     setIsSeeding(true);
     try {
-      // Seed Categories
+      const batch = writeBatch(db);
+
+      // Seed Site Config
+      batch.set(doc(db, 'siteConfiguration', 'singleton'), {
+        companyName: 'Lauren Bays Beauty',
+        heroTitle: 'An elevated approach to clinical beauty, where every treatment plan is individually curated to achieve natural results.',
+        heroImageURL: 'https://picsum.photos/seed/spring-spa-serenity/1920/1080',
+        primaryColorHsl: '45 70% 60%',
+        accentColorHsl: '15 40% 65%',
+        backgroundColorHsl: '45 10% 97%',
+        mangomintCompanyId: '470523'
+      }, { merge: true });
+
+      // Seed Categories (Idempotent by name)
       const catNames = Array.from(new Set(staticServices.map(s => s.category)));
       for (const [idx, name] of catNames.entries()) {
-        if (!categories?.find(c => c.name === name)) {
-          await setDoc(doc(collection(db, 'categories')), { name, displayOrder: idx, type: 'service' });
-        }
+        const catId = name.toLowerCase().replace(/\s+/g, '-');
+        batch.set(doc(db, 'categories', catId), { name, displayOrder: idx, type: 'service' }, { merge: true });
       }
 
       // Seed Services
       for (const [idx, s] of staticServices.entries()) {
-        await setDoc(doc(collection(db, 'services')), {
+        batch.set(doc(db, 'services', s.id), {
           title: s.title,
           category: s.category,
           price: s.price,
           description: s.description,
-          benefits: s.benefits,
-          imageURL: s.image,
+          benefits: s.benefits || [],
+          imageURL: s.image || '',
           displayOrder: idx
-        });
+        }, { merge: true });
       }
 
       // Seed Providers
       for (const [idx, p] of staticProviders.entries()) {
-        await setDoc(doc(collection(db, 'providers')), {
+        batch.set(doc(db, 'providers', p.id), {
           name: p.name,
           title: p.title,
           bio: p.bio,
-          headshotURL: p.image,
+          headshotURL: p.image || '',
           displayOrder: idx
-        });
+        }, { merge: true });
       }
 
       // Seed Products
       for (const [idx, pr] of staticProducts.entries()) {
-        await setDoc(doc(collection(db, 'products')), {
+        batch.set(doc(db, 'products', pr.id), {
           name: pr.name,
           description: pr.description,
-          imageURL: pr.image,
+          imageURL: pr.image || '',
           displayOrder: idx
-        });
+        }, { merge: true });
       }
 
       // Seed Gallery
       for (const [idx, g] of staticGallery.entries()) {
-        await setDoc(doc(collection(db, 'galleryItems')), {
+        batch.set(doc(db, 'galleryItems', g.id), {
           title: g.title,
           category: g.category,
           description: g.description,
-          afterImageURL: g.image,
+          afterImageURL: g.image || '',
           displayOrder: idx
-        });
+        }, { merge: true });
       }
 
-      toast({ title: "Data seeded", description: "Default content has been added to your database." });
+      await batch.commit();
+      toast({ title: "Database Synced", description: "All clinical content has been populated successfully." });
     } catch (err: any) {
-      toast({ variant: "destructive", title: "Error seeding", description: err.message });
+      toast({ variant: "destructive", title: "Sync failed", description: err.message });
     } finally {
       setIsSeeding(false);
     }
@@ -278,12 +298,11 @@ export default function AdminPage() {
   const handleGoogleLogin = async () => {
     if (!auth) return;
     setIsLoggingIn(true);
-    setError(null);
     const provider = new GoogleAuthProvider();
     try {
       await signInWithPopup(auth, provider);
     } catch (err: any) {
-      setError(err.message || 'Failed to sign in.');
+      toast({ variant: "destructive", title: "Login failed", description: "Please ensure popups are enabled for this site." });
     } finally {
       setIsLoggingIn(false);
     }
@@ -314,18 +333,18 @@ export default function AdminPage() {
     return (
       <div className="min-h-screen pt-40 pb-20 bg-brand-cream/20">
         <div className="container mx-auto px-6 max-w-6xl">
-          <div className="flex items-center justify-between mb-12">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12">
             <div>
-              <h1 className="text-4xl font-headline italic text-brand-navy">Admin Dashboard</h1>
-              <p className="text-sm text-muted-foreground">Manage your luxury clinical content.</p>
+              <h1 className="text-4xl font-headline italic text-brand-navy">Management Suite</h1>
+              <p className="text-sm text-muted-foreground mt-2">Curate your clinical aesthetic and medical-grade content.</p>
             </div>
-            <Button onClick={handleLogout} variant="outline" className="border-brand-rose text-brand-rose rounded-none uppercase tracking-widest text-[10px]">
-              <LogOut className="w-4 h-4 mr-2" /> Sign Out
+            <Button onClick={handleLogout} variant="outline" className="border-brand-rose text-brand-rose rounded-none uppercase tracking-[0.2em] text-[10px] font-bold h-12">
+              <LogOut className="w-4 h-4 mr-2" /> End Session
             </Button>
           </div>
 
           <Tabs defaultValue="overview" className="space-y-8">
-            <TabsList className="bg-brand-navy/5 p-1 rounded-none border border-brand-gold/10 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 h-auto">
+            <TabsList className="bg-brand-navy/5 p-1 rounded-none border border-brand-gold/10 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 h-auto gap-1">
               <TabsTrigger value="overview" className="rounded-none py-3 data-[state=active]:bg-brand-gold data-[state=active]:text-white uppercase tracking-widest text-[9px] font-bold">
                 Overview
               </TabsTrigger>
@@ -333,19 +352,19 @@ export default function AdminPage() {
                 Branding
               </TabsTrigger>
               <TabsTrigger value="categories" className="rounded-none py-3 data-[state=active]:bg-brand-gold data-[state=active]:text-white uppercase tracking-widest text-[9px] font-bold">
-                Categories
+                Structure
               </TabsTrigger>
               <TabsTrigger value="services" className="rounded-none py-3 data-[state=active]:bg-brand-gold data-[state=active]:text-white uppercase tracking-widest text-[9px] font-bold">
                 Treatments
               </TabsTrigger>
               <TabsTrigger value="providers" className="rounded-none py-3 data-[state=active]:bg-brand-gold data-[state=active]:text-white uppercase tracking-widest text-[9px] font-bold">
-                Team
+                The Team
               </TabsTrigger>
               <TabsTrigger value="products" className="rounded-none py-3 data-[state=active]:bg-brand-gold data-[state=active]:text-white uppercase tracking-widest text-[9px] font-bold">
                 Products
               </TabsTrigger>
               <TabsTrigger value="gallery" className="rounded-none py-3 data-[state=active]:bg-brand-gold data-[state=active]:text-white uppercase tracking-widest text-[9px] font-bold">
-                Gallery
+                Artistry
               </TabsTrigger>
             </TabsList>
 
@@ -353,46 +372,43 @@ export default function AdminPage() {
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <Card className="lg:col-span-2 border-brand-rose shadow-xl rounded-none">
                   <CardHeader>
-                    <CardTitle className="text-2xl font-headline italic">Management Status</CardTitle>
-                    <CardDescription>Live counts for your clinical content.</CardDescription>
+                    <CardTitle className="text-2xl font-headline italic">Inventory Status</CardTitle>
+                    <CardDescription>Real-time clinical content synchronization.</CardDescription>
                   </CardHeader>
                   <CardContent className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                    <div className="p-4 bg-white border border-brand-rose/20 text-center">
-                      <p className="text-2xl font-headline text-brand-gold">{services?.length || 0}</p>
-                      <p className="text-[9px] uppercase tracking-widest font-bold mt-2">Services</p>
-                    </div>
-                    <div className="p-4 bg-white border border-brand-rose/20 text-center">
-                      <p className="text-2xl font-headline text-brand-gold">{providers?.length || 0}</p>
-                      <p className="text-[9px] uppercase tracking-widest font-bold mt-2">Team</p>
-                    </div>
-                    <div className="p-4 bg-white border border-brand-rose/20 text-center">
-                      <p className="text-2xl font-headline text-brand-gold">{products?.length || 0}</p>
-                      <p className="text-[9px] uppercase tracking-widest font-bold mt-2">Products</p>
-                    </div>
-                    <div className="p-4 bg-white border border-brand-rose/20 text-center">
-                      <p className="text-2xl font-headline text-brand-gold">{gallery?.length || 0}</p>
-                      <p className="text-[9px] uppercase tracking-widest font-bold mt-2">Gallery</p>
-                    </div>
+                    {[
+                      { label: 'Treatments', count: services?.length, icon: Stethoscope },
+                      { label: 'Specialists', count: providers?.length, icon: Users },
+                      { label: 'Medical Lines', count: products?.length, icon: ShoppingBag },
+                      { label: 'Transformations', count: gallery?.length, icon: ImageIcon }
+                    ].map((stat, i) => (
+                      <div key={i} className="p-6 bg-white border border-brand-rose/20 text-center flex flex-col items-center">
+                        <stat.icon className="w-5 h-5 text-brand-gold mb-3 opacity-50" />
+                        <p className="text-3xl font-headline text-brand-navy">{stat.count || 0}</p>
+                        <p className="text-[9px] uppercase tracking-widest font-bold mt-2 text-brand-rose">{stat.label}</p>
+                      </div>
+                    ))}
                   </CardContent>
                 </Card>
 
-                <Card className="border-brand-rose shadow-xl rounded-none">
+                <Card className="border-brand-gold shadow-xl rounded-none bg-brand-navy text-white">
                   <CardHeader>
-                    <CardTitle className="text-xl font-headline italic">Sync Data</CardTitle>
-                    <CardDescription>Populate database from static files.</CardDescription>
+                    <CardTitle className="text-xl font-headline italic">Maintenance</CardTitle>
+                    <CardDescription className="text-white/60">Initialize database from clinical files.</CardDescription>
                   </CardHeader>
-                  <CardContent>
+                  <CardContent className="space-y-6">
                     <Button 
                       onClick={handleSeedData} 
                       disabled={isSeeding}
-                      className="w-full bg-brand-navy rounded-none uppercase tracking-widest text-[10px] py-6"
+                      className="w-full bg-brand-gold hover:bg-white hover:text-brand-navy rounded-none uppercase tracking-[0.2em] text-[10px] font-bold py-8 transition-all"
                     >
                       {isSeeding ? <Loader2 className="animate-spin mr-2" /> : <Database className="w-4 h-4 mr-2" />}
-                      Sync Static Data to Live
+                      Sync Database Tables
                     </Button>
-                    <p className="text-[9px] text-muted-foreground mt-4 italic text-center leading-relaxed">
-                      Use this to recover original product lines and services into your editable database.
-                    </p>
+                    <div className="flex items-start gap-3 p-4 bg-white/5 border border-white/10 italic text-[10px] leading-relaxed">
+                      <CheckCircle2 className="w-4 h-4 shrink-0 text-brand-gold" />
+                      <p>Running sync will restore all default medical products and curated treatments if they were accidentally removed.</p>
+                    </div>
                   </CardContent>
                 </Card>
               </div>
@@ -401,45 +417,45 @@ export default function AdminPage() {
             <TabsContent value="settings">
               <Card className="border-brand-rose shadow-xl rounded-none">
                 <CardHeader>
-                  <CardTitle className="text-2xl font-headline italic">Global Configuration</CardTitle>
+                  <CardTitle className="text-2xl font-headline italic">Branding & Global Identity</CardTitle>
                 </CardHeader>
-                <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-12">
-                   <div className="space-y-6">
-                      <div className="space-y-2">
-                        <Label className="text-[10px] uppercase tracking-widest">Company Name</Label>
-                        <Input value={formConfig.companyName} onChange={(e) => setFormConfig({...formConfig, companyName: e.target.value})} className="rounded-none border-brand-gold/20" />
+                <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-16">
+                   <div className="space-y-8">
+                      <div className="space-y-3">
+                        <Label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/60">Company Name</Label>
+                        <Input value={formConfig.companyName} onChange={(e) => setFormConfig({...formConfig, companyName: e.target.value})} className="rounded-none border-brand-gold/30 h-12" />
                       </div>
-                      <div className="space-y-4">
-                        <Label className="text-[10px] uppercase tracking-widest">Site Logo</Label>
-                        <div className="border border-brand-gold/20 p-4 bg-white flex flex-col items-center">
+                      <div className="space-y-3">
+                        <Label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/60">Practice Logo</Label>
+                        <div className="border border-brand-gold/20 p-8 bg-brand-cream/30 flex flex-col items-center">
                           <EditableImage 
                             collectionName="siteConfiguration" docId="singleton" fieldName="logoURL"
-                            fallbackUrl={formConfig.logoURL || ''} alt="Logo" width={200} height={80} className="object-contain mb-4"
+                            fallbackUrl={formConfig.logoURL || ''} alt="Logo" width={220} height={100} className="object-contain mb-6"
                           />
-                          <p className="text-[9px] uppercase tracking-widest font-bold text-brand-gold">Click above to upload logo</p>
+                          <p className="text-[9px] uppercase tracking-widest font-bold text-brand-gold">Click above to upload clinical logo</p>
                         </div>
                       </div>
                    </div>
-                   <div className="space-y-6">
-                      <div className="space-y-2">
-                        <Label className="text-[10px] uppercase tracking-widest">Hero Title</Label>
+                   <div className="space-y-8">
+                      <div className="space-y-3">
+                        <Label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/60">Hero Tagline</Label>
                         <Textarea 
                           value={formConfig.heroTitle} onChange={(e) => setFormConfig({...formConfig, heroTitle: e.target.value})} 
-                          className="rounded-none border-brand-gold/20 min-h-[100px]"
+                          className="rounded-none border-brand-gold/30 min-h-[120px] leading-relaxed"
                         />
                       </div>
-                      <div className="grid grid-cols-2 gap-4">
-                        <div className="space-y-2">
-                          <Label className="text-[10px] uppercase tracking-widest">Primary (Gold)</Label>
-                          <Input value={formConfig.primaryColorHsl} onChange={(e) => setFormConfig({...formConfig, primaryColorHsl: e.target.value})} className="rounded-none" />
+                      <div className="grid grid-cols-2 gap-6">
+                        <div className="space-y-3">
+                          <Label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/60">Primary (Gold)</Label>
+                          <Input value={formConfig.primaryColorHsl} onChange={(e) => setFormConfig({...formConfig, primaryColorHsl: e.target.value})} className="rounded-none h-12" />
                         </div>
-                        <div className="space-y-2">
-                          <Label className="text-[10px] uppercase tracking-widest">Accent (Rose)</Label>
-                          <Input value={formConfig.accentColorHsl} onChange={(e) => setFormConfig({...formConfig, accentColorHsl: e.target.value})} className="rounded-none" />
+                        <div className="space-y-3">
+                          <Label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/60">Accent (Rose)</Label>
+                          <Input value={formConfig.accentColorHsl} onChange={(e) => setFormConfig({...formConfig, accentColorHsl: e.target.value})} className="rounded-none h-12" />
                         </div>
                       </div>
-                      <Button onClick={handleSaveConfig} disabled={isSaving} className="w-full bg-brand-navy rounded-none uppercase tracking-widest py-6 mt-4">
-                        {isSaving ? <Loader2 className="animate-spin mr-2" /> : null} Save Changes
+                      <Button onClick={handleSaveConfig} disabled={isSaving} className="w-full bg-brand-navy hover:bg-brand-gold text-white rounded-none uppercase tracking-[0.2em] font-bold py-8 mt-6 transition-all">
+                        {isSaving ? <Loader2 className="animate-spin mr-2" /> : null} Save Practice Settings
                       </Button>
                    </div>
                 </CardContent>
@@ -449,13 +465,13 @@ export default function AdminPage() {
             <TabsContent value="categories">
               <Card className="border-brand-rose shadow-xl rounded-none">
                 <CardHeader>
-                  <CardTitle className="text-2xl font-headline italic">Treatment Categories</CardTitle>
-                  <CardDescription>Drag to reorder sections on the services page.</CardDescription>
+                  <CardTitle className="text-2xl font-headline italic">Page Structure</CardTitle>
+                  <CardDescription>Define and reorder the classification sections for your treatments.</CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-6">
-                  <div className="flex gap-4">
-                    <Input value={newCategoryName} onChange={(e) => setNewCategoryName(e.target.value)} placeholder="New Category Name" className="rounded-none" />
-                    <Button onClick={handleAddCategory} className="bg-brand-navy rounded-none uppercase tracking-widest">Add</Button>
+                <CardContent className="space-y-8">
+                  <div className="flex gap-4 p-6 bg-brand-cream/30 border border-brand-gold/10">
+                    <Input value={newCategoryName} onChange={(e) => setNewCategoryName(e.target.value)} placeholder="e.g. Laser Treatments" className="rounded-none h-12" />
+                    <Button onClick={handleAddCategory} className="bg-brand-navy text-white rounded-none uppercase tracking-widest px-8">Create</Button>
                   </div>
                   
                   <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={(e) => handleDragEnd(e, sortedCategories, 'categories')}>
@@ -471,17 +487,21 @@ export default function AdminPage() {
               </Card>
             </TabsContent>
 
-            {/* Dynamic Content Tabs with DND */}
             {['services', 'providers', 'products', 'galleryItems'].map((col) => {
               const items = col === 'services' ? sortedServices : col === 'providers' ? sortedProviders : col === 'products' ? sortedProducts : sortedGallery;
-              const tabValue = col === 'galleryItems' ? 'gallery' : col;
+              const tabLabels: Record<string, string> = {
+                services: 'Treatments',
+                providers: 'The Team',
+                products: 'Medical Inventory',
+                galleryItems: 'Clinical Artistry'
+              };
               
               return (
-                <TabsContent key={col} value={tabValue}>
+                <TabsContent key={col} value={col === 'galleryItems' ? 'gallery' : col}>
                   <Card className="border-brand-rose shadow-xl rounded-none">
                     <CardHeader>
-                      <CardTitle className="text-2xl font-headline italic capitalize">{tabValue}</CardTitle>
-                      <CardDescription>Drag items to change their display order on the live site.</CardDescription>
+                      <CardTitle className="text-2xl font-headline italic">{tabLabels[col]}</CardTitle>
+                      <CardDescription>Drag handles to rearrange how these items appear to your patients.</CardDescription>
                     </CardHeader>
                     <CardContent>
                       <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={(e) => handleDragEnd(e, items, col)}>
@@ -494,8 +514,8 @@ export default function AdminPage() {
                         </SortableContext>
                       </DndContext>
                       {items.length === 0 && (
-                        <div className="py-20 text-center border-2 border-dashed border-brand-gold/10 text-muted-foreground italic text-sm">
-                          No items found. Go to the Overview tab to sync data.
+                        <div className="py-24 text-center border-2 border-dashed border-brand-gold/10 text-muted-foreground italic text-sm">
+                          No items in this collection. Use the "Sync" tool in the Overview tab to populate.
                         </div>
                       )}
                     </CardContent>
@@ -511,16 +531,22 @@ export default function AdminPage() {
 
   return (
     <div className="min-h-screen pt-40 pb-20 bg-brand-cream/20 flex items-center justify-center">
-      <Card className="border-brand-rose shadow-2xl rounded-none p-4 max-w-md w-full">
+      <Card className="border-brand-rose shadow-2xl rounded-none p-6 max-w-md w-full">
         <CardHeader className="text-center">
-          <Lock className="w-10 h-10 text-brand-navy mx-auto mb-4" />
-          <CardTitle className="text-2xl font-headline">Secure Access</CardTitle>
+          <div className="w-16 h-16 bg-brand-navy rounded-full flex items-center justify-center mx-auto mb-6">
+            <Lock className="w-8 h-8 text-white" />
+          </div>
+          <CardTitle className="text-3xl font-headline italic">Authorized Access</CardTitle>
+          <CardDescription className="mt-2">Sign in to manage the clinical experience.</CardDescription>
         </CardHeader>
         <CardContent>
-          <Button onClick={handleGoogleLogin} disabled={isLoggingIn} className="w-full py-8 bg-brand-navy rounded-none flex gap-4 uppercase tracking-widest text-[10px]">
+          <Button onClick={handleGoogleLogin} disabled={isLoggingIn} className="w-full py-8 bg-brand-navy hover:bg-brand-gold text-white rounded-none flex gap-4 uppercase tracking-[0.2em] text-[10px] font-bold transition-all">
              {isLoggingIn ? <Loader2 className="animate-spin" /> : <Chrome className="w-5 h-5" />}
-             Sign in with Google
+             Authenticate via Google
           </Button>
+          <p className="text-[9px] text-center text-muted-foreground mt-8 uppercase tracking-widest font-bold">
+            Administrative privileges required
+          </p>
         </CardContent>
       </Card>
     </div>
