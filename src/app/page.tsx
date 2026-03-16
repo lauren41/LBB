@@ -45,15 +45,15 @@ export default function Home() {
   // Vertical alignment
   const heroVerticalClass = config?.heroVerticalAlignment === 'top' ? 'justify-start pt-60' : config?.heroVerticalAlignment === 'bottom' ? 'justify-end pb-40' : 'justify-center';
 
-  // Explicit check for "None" state
+  // Explicit check for "None" state (null in database)
   const isHeroImageNone = config && 'heroImageURL' in config && config.heroImageURL === null;
 
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
       <section className={cn("relative min-h-[900px] flex flex-col bg-brand-cream border-b border-brand-gold/10 overflow-hidden", heroVerticalClass)}>
-        {/* Hero Background Image - Only show if not explicitly null or if admin is editing */}
-        {(!isHeroImageNone || isAdmin) && (
+        {/* Hero Background Image - Only show if not explicitly null */}
+        {!isHeroImageNone && (
           <div className="absolute inset-0 z-0">
             <EditableImage 
               collectionName="siteConfiguration"
@@ -64,6 +64,23 @@ export default function Home() {
               fill
               className="object-cover opacity-40 brightness-[1.1]"
             />
+          </div>
+        )}
+        
+        {/* If admin is viewing and it IS none, we still show the editable container so they can re-add it */}
+        {isAdmin && isHeroImageNone && (
+          <div className="absolute inset-0 z-0 opacity-20 pointer-events-none">
+             <div className="w-full h-full flex items-center justify-center border-4 border-dashed border-brand-gold/20">
+                <EditableImage 
+                  collectionName="siteConfiguration"
+                  docId="singleton"
+                  fieldName="heroImageURL"
+                  fallbackUrl=""
+                  alt="Admin Placeholder"
+                  fill
+                  className="object-cover opacity-0"
+                />
+             </div>
           </div>
         )}
 
@@ -82,34 +99,32 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Feature Grid - Hidden if text is positioned at the bottom to avoid clutter */}
-        {config?.heroVerticalAlignment !== 'bottom' && (
-          <div className="container mx-auto px-6 mt-32 max-w-5xl relative z-10 pb-20">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
-              <div className="flex flex-col items-center group">
-                <div className="w-16 h-16 rounded-full bg-brand-rose/10 flex items-center justify-center mb-6 transition-transform group-hover:scale-110 duration-500">
-                  <Sparkles className="w-6 h-6 text-brand-rose" />
-                </div>
-                <h3 className="font-headline text-xl mb-4 text-brand-navy">Luxury Experience</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed max-w-[250px] font-light">Every detail of your visit is curated to provide a serene, high-end environment.</p>
+        {/* Feature Grid */}
+        <div className="container mx-auto px-6 mt-32 max-w-5xl relative z-10 pb-20">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+            <div className="flex flex-col items-center group">
+              <div className="w-16 h-16 rounded-full bg-brand-rose/10 flex items-center justify-center mb-6 transition-transform group-hover:scale-110 duration-500">
+                <Sparkles className="w-6 h-6 text-brand-rose" />
               </div>
-              <div className="flex flex-col items-center group">
-                <div className="w-16 h-16 rounded-full bg-brand-gold/10 flex items-center justify-center mb-6 transition-transform group-hover:scale-110 duration-500">
-                  <ShieldCheck className="w-6 h-6 text-brand-gold" />
-                </div>
-                <h3 className="font-headline text-xl mb-4 text-brand-navy">Clinical Excellence</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed max-w-[250px] font-light">Advanced medical-grade treatments administered by expert specialists.</p>
+              <h3 className="font-headline text-xl mb-4 text-brand-navy">Luxury Experience</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed max-w-[250px] font-light">Every detail of your visit is curated to provide a serene, high-end environment.</p>
+            </div>
+            <div className="flex flex-col items-center group">
+              <div className="w-16 h-16 rounded-full bg-brand-gold/10 flex items-center justify-center mb-6 transition-transform group-hover:scale-110 duration-500">
+                <ShieldCheck className="w-6 h-6 text-brand-gold" />
               </div>
-              <div className="flex flex-col items-center group">
-                <div className="w-16 h-16 rounded-full bg-brand-taupe/10 flex items-center justify-center mb-6 transition-transform group-hover:scale-110 duration-500">
-                  <Heart className="w-6 h-6 text-brand-taupe" />
-                </div>
-                <h3 className="font-headline text-xl mb-4 text-brand-navy">Curated Results</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed max-w-[250px] font-light">No two faces are alike. We customize every plan to honor your unique beauty.</p>
+              <h3 className="font-headline text-xl mb-4 text-brand-navy">Clinical Excellence</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed max-w-[250px] font-light">Advanced medical-grade treatments administered by expert specialists.</p>
+            </div>
+            <div className="flex flex-col items-center group">
+              <div className="w-16 h-16 rounded-full bg-brand-taupe/10 flex items-center justify-center mb-6 transition-transform group-hover:scale-110 duration-500">
+                <Heart className="w-6 h-6 text-brand-taupe" />
               </div>
+              <h3 className="font-headline text-xl mb-4 text-brand-navy">Curated Results</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed max-w-[250px] font-light">No two faces are alike. We customize every plan to honor your unique beauty.</p>
             </div>
           </div>
-        )}
+        </div>
       </section>
 
       {/* Meet Providers Section */}

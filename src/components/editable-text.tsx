@@ -75,7 +75,12 @@ export function EditableText({
 
   return (
     <div className={cn("relative group inline-block max-w-full", className)}>
-      <Tag className={className} style={style}>{currentValue}</Tag>
+      <Tag 
+        className={cn(className, multiline && "whitespace-pre-wrap")} 
+        style={style}
+      >
+        {currentValue}
+      </Tag>
       
       {isAdmin && (
         <div className="absolute -top-1 -right-6 opacity-0 group-hover:opacity-100 transition-opacity z-20">
