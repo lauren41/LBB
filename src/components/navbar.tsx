@@ -1,10 +1,12 @@
-
 "use client";
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useFirestore, useDoc, useMemoFirebase } from "@/firebase";
+import { doc } from "firebase/firestore";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -18,6 +20,13 @@ const navLinks = [
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const db = useFirestore();
+
+  const configRef = useMemoFirebase(() => {
+    if (!db) return null;
+    return doc(db, 'siteConfiguration', 'singleton');
+  }, [db]);
+  const { data: config } = useDoc(configRef);
   
   useEffect(() => {
     const handleScroll = () => {
@@ -28,12 +37,15 @@ export default function Navbar() {
   }, []);
 
   const handleBooking = () => {
+    const companyId = config?.mangomintCompanyId || '470523';
     if (typeof window !== 'undefined' && (window as any).Mangomint?.open) {
       (window as any).Mangomint.open();
     } else {
-      window.open("https://booking.mangomint.com/470523", "_blank");
+      window.open(`https://booking.mangomint.com/${companyId}`, "_blank");
     }
   };
+
+  const companyName = config?.companyName || 'Lauren Bays';
 
   return (
     <nav className={cn(
@@ -42,37 +54,38 @@ export default function Navbar() {
     )}>
       <div className="container mx-auto px-6">
         <div className="flex items-center justify-between">
-          {/* Logo Section */}
           <Link href="/" className="transition-transform duration-500 hover:scale-[1.02] flex items-center">
-            <div className="flex flex-col items-center">
-              {/* Monogram Section */}
-              <div className={cn(
-                "flex items-baseline mb-1 transition-all duration-500",
-                scrolled ? "opacity-0 h-0 overflow-hidden" : "opacity-100"
-              )}>
-                <span className="font-headline text-5xl md:text-6xl text-brand-gold leading-none">L</span>
-                <span className="font-headline text-5xl md:text-6xl text-brand-rose leading-none -ml-1.5 md:-ml-2">B</span>
+            {config?.logoURL ? (
+              <div className="relative h-12 w-48">
+                <Image src={config.logoURL} alt={companyName} fill className="object-contain" />
               </div>
-              
-              {/* Text Logo Section - Centered Layout */}
+            ) : (
               <div className="flex flex-col items-center">
-                <span className={cn(
-                  "font-headline tracking-[0.05em] uppercase leading-none text-brand-rose transition-all duration-500",
-                  scrolled ? "text-lg md:text-xl" : "text-xl md:text-2xl"
+                <div className={cn(
+                  "flex items-baseline mb-1 transition-all duration-500",
+                  scrolled ? "opacity-0 h-0 overflow-hidden" : "opacity-100"
                 )}>
-                  Lauren Bays
-                </span>
-                <span className={cn(
-                  "tracking-[0.4em] uppercase font-bold leading-none mt-1 text-brand-rose/60 transition-all duration-500",
-                  scrolled ? "text-[6px]" : "text-[8px] md:text-[10px]"
-                )}>
-                  Beauty
-                </span>
+                  <span className="font-headline text-5xl md:text-6xl text-brand-gold leading-none">L</span>
+                  <span className="font-headline text-5xl md:text-6xl text-brand-rose leading-none -ml-1.5 md:-ml-2">B</span>
+                </div>
+                <div className="flex flex-col items-center">
+                  <span className={cn(
+                    "font-headline tracking-[0.05em] uppercase leading-none text-brand-rose transition-all duration-500",
+                    scrolled ? "text-lg md:text-xl" : "text-xl md:text-2xl"
+                  )}>
+                    {companyName}
+                  </span>
+                  <span className={cn(
+                    "tracking-[0.4em] uppercase font-bold leading-none mt-1 text-brand-rose/60 transition-all duration-500",
+                    scrolled ? "text-[6px]" : "text-[8px] md:text-[10px]"
+                  )}>
+                    Beauty
+                  </span>
+                </div>
               </div>
-            </div>
+            )}
           </Link>
 
-          {/* Desktop Nav */}
           <div className="hidden lg:flex items-center space-x-8">
             {navLinks.map((link) => (
               <Link
@@ -92,7 +105,6 @@ export default function Navbar() {
             </button>
           </div>
 
-          {/* Mobile Toggle */}
           <button 
             className="lg:hidden p-2 text-brand-rose"
             onClick={() => setIsOpen(!isOpen)}
@@ -103,7 +115,6 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Nav */}
       <div className={cn(
         "lg:hidden fixed inset-0 z-40 bg-brand-cream transition-transform duration-300 ease-in-out pt-32",
         isOpen ? "translate-x-0" : "translate-x-full"

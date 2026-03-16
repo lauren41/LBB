@@ -1,4 +1,3 @@
-
 import type {Metadata} from 'next';
 import './globals.css';
 import Script from 'next/script';
@@ -6,6 +5,7 @@ import Navbar from '@/components/navbar';
 import Footer from '@/components/footer';
 import { Toaster } from '@/components/ui/toaster';
 import { FirebaseClientProvider } from '@/firebase/client-provider';
+import { ThemeOverrides } from '@/components/theme-overrides';
 
 export const metadata: Metadata = {
   title: 'Lauren Bays Beauty | Luxury Med Spa Atlanta',
@@ -26,6 +26,7 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased selection:bg-brand-rose/30">
         <FirebaseClientProvider>
+          <ThemeOverrides />
           <Script id="mangomint-config" strategy="beforeInteractive">
             {`
               window.Mangomint = window.Mangomint || {};
