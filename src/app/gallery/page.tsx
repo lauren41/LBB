@@ -1,10 +1,10 @@
-
 "use client";
 
 import Image from "next/image";
 import { galleryItems } from "@/lib/data";
 import { Badge } from "@/components/ui/badge";
 import { EditableImage } from "@/components/editable-image";
+import { EditableText } from "@/components/editable-text";
 
 export default function GalleryPage() {
   return (
@@ -35,9 +35,31 @@ export default function GalleryPage() {
                 </div>
               </div>
               <div className="p-8 text-center bg-white border-t border-brand-rose/20">
-                <span className="text-[10px] uppercase tracking-widest text-brand-rose font-bold block mb-2">{item.category}</span>
-                <h3 className="text-2xl font-headline mb-4 text-brand-navy">{item.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed italic font-light">{item.description}</p>
+                <EditableText 
+                  collectionName="galleryItems"
+                  docId={item.id}
+                  fieldName="category"
+                  fallbackValue={item.category}
+                  tag="span"
+                  className="text-[10px] uppercase tracking-widest text-brand-rose font-bold block mb-2"
+                />
+                <EditableText 
+                  collectionName="galleryItems"
+                  docId={item.id}
+                  fieldName="title"
+                  fallbackValue={item.title}
+                  tag="h3"
+                  className="text-2xl font-headline mb-4 text-brand-navy"
+                />
+                <EditableText 
+                  collectionName="galleryItems"
+                  docId={item.id}
+                  fieldName="description"
+                  fallbackValue={item.description}
+                  tag="p"
+                  multiline
+                  className="text-sm text-muted-foreground leading-relaxed italic font-light"
+                />
               </div>
             </div>
           ))}

@@ -1,9 +1,9 @@
-
 import { services } from "@/lib/data";
 import BookingButton from "@/components/booking-button";
 import Image from "next/image";
 import { Check } from "lucide-react";
 import { EditableImage } from "@/components/editable-image";
+import { EditableText } from "@/components/editable-text";
 
 export default function ServicesPage() {
   const categoryOrder = ['Facials', 'Lips & Brows', 'Chemical Peels', 'Microneedling', 'Lasers', 'Radio-Frequency'];
@@ -46,12 +46,32 @@ export default function ServicesPage() {
                     <div className="flex-1 flex flex-col justify-between">
                       <div>
                         <div className="flex flex-col mb-4">
-                          <h3 className="text-2xl font-headline text-brand-navy">{service.title}</h3>
-                          <span className="text-[10px] uppercase tracking-widest font-bold text-brand-gold mt-1">{service.price}</span>
+                          <EditableText 
+                            collectionName="services"
+                            docId={service.id}
+                            fieldName="title"
+                            fallbackValue={service.title}
+                            tag="h3"
+                            className="text-2xl font-headline text-brand-navy"
+                          />
+                          <EditableText 
+                            collectionName="services"
+                            docId={service.id}
+                            fieldName="price"
+                            fallbackValue={service.price}
+                            tag="span"
+                            className="text-[10px] uppercase tracking-widest font-bold text-brand-gold mt-1"
+                          />
                         </div>
-                        <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-                          {service.description}
-                        </p>
+                        <EditableText 
+                          collectionName="services"
+                          docId={service.id}
+                          fieldName="description"
+                          fallbackValue={service.description}
+                          tag="p"
+                          multiline
+                          className="text-sm text-muted-foreground leading-relaxed mb-6"
+                        />
                         <ul className="space-y-2 mb-8">
                           {service.benefits.map((benefit, i) => (
                             <li key={i} className="flex items-center text-[10px] uppercase tracking-widest font-bold text-brand-rose/80">

@@ -3,6 +3,7 @@ import { ArrowRight, Sparkles, ShieldCheck, Heart } from "lucide-react";
 import BookingButton from "@/components/booking-button";
 import { services, providers, productLines } from "@/lib/data";
 import { EditableImage } from "@/components/editable-image";
+import { EditableText } from "@/components/editable-text";
 
 export default function Home() {
   return (
@@ -66,9 +67,31 @@ export default function Home() {
                   />
                 </div>
                 <div className="flex flex-col">
-                  <h3 className="text-2xl font-headline mb-1">{provider.name}</h3>
-                  <p className="text-xs uppercase tracking-widest text-brand-rose font-medium mb-4">{provider.title}</p>
-                  <p className="text-sm text-muted-foreground mb-6 leading-relaxed line-clamp-3 font-light">{provider.bio}</p>
+                  <EditableText 
+                    collectionName="providers"
+                    docId={provider.id}
+                    fieldName="name"
+                    fallbackValue={provider.name}
+                    tag="h3"
+                    className="text-2xl font-headline mb-1"
+                  />
+                  <EditableText 
+                    collectionName="providers"
+                    docId={provider.id}
+                    fieldName="title"
+                    fallbackValue={provider.title}
+                    tag="p"
+                    className="text-xs uppercase tracking-widest text-brand-rose font-medium mb-4"
+                  />
+                  <EditableText 
+                    collectionName="providers"
+                    docId={provider.id}
+                    fieldName="bio"
+                    fallbackValue={provider.bio}
+                    tag="p"
+                    multiline
+                    className="text-sm text-muted-foreground mb-6 leading-relaxed line-clamp-3 font-light"
+                  />
                   <Link href="/providers" className="text-[10px] uppercase tracking-widest font-bold flex items-center gap-2 hover:text-brand-gold mt-auto">
                     View Full Bio <ArrowRight className="w-3 h-3" />
                   </Link>
@@ -100,9 +123,31 @@ export default function Home() {
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </div>
-                <h3 className="text-xl font-headline mb-2 text-brand-navy">{service.title}</h3>
-                <span className="text-[10px] uppercase tracking-widest text-brand-gold font-bold mb-4">{service.price}</span>
-                <p className="text-sm text-muted-foreground mb-8 leading-relaxed line-clamp-2 font-light">{service.description}</p>
+                <EditableText 
+                  collectionName="services"
+                  docId={service.id}
+                  fieldName="title"
+                  fallbackValue={service.title}
+                  tag="h3"
+                  className="text-xl font-headline mb-2 text-brand-navy"
+                />
+                <EditableText 
+                  collectionName="services"
+                  docId={service.id}
+                  fieldName="price"
+                  fallbackValue={service.price}
+                  tag="span"
+                  className="text-[10px] uppercase tracking-widest text-brand-gold font-bold mb-4"
+                />
+                <EditableText 
+                  collectionName="services"
+                  docId={service.id}
+                  fieldName="description"
+                  fallbackValue={service.description}
+                  tag="p"
+                  multiline
+                  className="text-sm text-muted-foreground mb-8 leading-relaxed line-clamp-2 font-light"
+                />
                 <Link href="/services" className="text-[10px] uppercase tracking-widest font-bold text-brand-rose hover:text-brand-navy flex items-center gap-2 transition-colors">
                   Explore Treatment <ArrowRight className="w-3 h-3" />
                 </Link>
@@ -139,10 +184,23 @@ export default function Home() {
                   />
                 </div>
                 <div className="p-8 text-center">
-                  <h3 className="text-xl font-headline mb-4">{line.name}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-6 line-clamp-2 font-light">
-                    {line.description}
-                  </p>
+                  <EditableText 
+                    collectionName="products"
+                    docId={line.id}
+                    fieldName="name"
+                    fallbackValue={line.name}
+                    tag="h3"
+                    className="text-xl font-headline mb-4"
+                  />
+                  <EditableText 
+                    collectionName="products"
+                    docId={line.id}
+                    fieldName="description"
+                    fallbackValue={line.description}
+                    tag="p"
+                    multiline
+                    className="text-sm text-muted-foreground leading-relaxed mb-6 line-clamp-2 font-light"
+                  />
                   <Link 
                     href="/products" 
                     className="text-[10px] uppercase tracking-widest font-bold text-brand-gold hover:text-brand-navy transition-all flex items-center justify-center gap-2"

@@ -1,8 +1,8 @@
-
 import { productLines } from "@/lib/data";
 import { Info } from "lucide-react";
 import Link from "next/link";
 import { EditableImage } from "@/components/editable-image";
+import { EditableText } from "@/components/editable-text";
 
 export default function ProductsPage() {
   return (
@@ -31,10 +31,23 @@ export default function ProductsPage() {
               </div>
               <div className="p-10 text-center">
                 <span className="text-[10px] uppercase tracking-[0.3em] text-brand-rose font-medium block mb-3">Partner Brand</span>
-                <h3 className="text-2xl font-headline mb-4">{line.name}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed mb-8 h-24 line-clamp-4 font-light">
-                  {line.description}
-                </p>
+                <EditableText 
+                  collectionName="products"
+                  docId={line.id}
+                  fieldName="name"
+                  fallbackValue={line.name}
+                  tag="h3"
+                  className="text-2xl font-headline mb-4"
+                />
+                <EditableText 
+                  collectionName="products"
+                  docId={line.id}
+                  fieldName="description"
+                  fallbackValue={line.description}
+                  tag="p"
+                  multiline
+                  className="text-sm text-muted-foreground leading-relaxed mb-8 h-24 line-clamp-4 font-light"
+                />
                 <Link 
                   href="/contact" 
                   className="inline-flex items-center gap-2 text-[10px] uppercase tracking-widest font-bold text-brand-gold hover:text-brand-navy transition-all"
