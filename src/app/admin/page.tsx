@@ -16,7 +16,7 @@ import {
   Settings, Tag, Trash2, Database,
   Stethoscope, Users, ShoppingBag, Image as ImageIcon,
   Upload, GripVertical, CheckCircle2, LayoutGrid, Layers,
-  Type
+  Type, AlignLeft, AlignCenter, AlignRight
 } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { 
@@ -36,6 +36,7 @@ import Image from 'next/image';
 import { services as staticServices, providers as staticProviders, productLines as staticProducts, galleryItems as staticGallery } from '@/lib/data';
 import { EditableImage } from '@/components/editable-image';
 import { cn } from '@/lib/utils';
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 // DND Kit Imports
 import {
@@ -116,9 +117,11 @@ function SortableItem({ id, item, colName, onDelete }: SortableItemProps) {
           </p>
         </div>
       </div>
-      <Button variant="ghost" size="icon" onClick={() => onDelete(colName, id, displayTitle)} className="text-brand-rose hover:bg-brand-rose/10 shrink-0">
-        <Trash2 className="w-4 h-4" />
-      </Button>
+      <div className="flex items-center gap-2">
+        <Button variant="ghost" size="icon" onClick={() => onDelete(colName, id, displayTitle)} className="text-brand-rose hover:bg-brand-rose/10 shrink-0">
+          <Trash2 className="w-4 h-4" />
+        </Button>
+      </div>
     </div>
   );
 }
@@ -168,6 +171,7 @@ export default function AdminPage() {
     heroTitle: '',
     heroImageURL: '',
     heroFontSize: '',
+    heroTextAlignment: 'center',
     primaryColorHsl: '',
     accentColorHsl: '',
     backgroundColorHsl: '',
@@ -184,6 +188,7 @@ export default function AdminPage() {
         heroTitle: config.heroTitle || '',
         heroImageURL: config.heroImageURL || '',
         heroFontSize: config.heroFontSize || '',
+        heroTextAlignment: config.heroTextAlignment || 'center',
         primaryColorHsl: config.primaryColorHsl || '45 70% 60%',
         accentColorHsl: config.accentColorHsl || '15 40% 65%',
         backgroundColorHsl: config.backgroundColorHsl || '45 10% 97%',
@@ -265,6 +270,7 @@ export default function AdminPage() {
         heroTitle: 'An elevated approach to clinical beauty, where every treatment plan is individually curated to achieve natural results.',
         heroImageURL: 'https://picsum.photos/seed/spring-spa-serenity/1920/1080',
         heroFontSize: '4rem',
+        heroTextAlignment: 'center',
         primaryColorHsl: '45 70% 60%',
         accentColorHsl: '15 40% 65%',
         backgroundColorHsl: '45 10% 97%',
@@ -491,17 +497,40 @@ export default function AdminPage() {
                           className="rounded-none border-brand-gold/30 min-h-[120px] leading-relaxed"
                         />
                       </div>
-                      <div className="space-y-3">
-                        <div className="flex items-center gap-2">
-                          <Type className="w-3 h-3 text-brand-gold" />
-                          <Label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/60">Hero Font Size</Label>
+                      <div className="grid grid-cols-2 gap-6">
+                        <div className="space-y-3">
+                          <div className="flex items-center gap-2">
+                            <Type className="w-3 h-3 text-brand-gold" />
+                            <Label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/60">Hero Font Size</Label>
+                          </div>
+                          <Input 
+                            placeholder="e.g. 4rem or 64px" 
+                            value={formConfig.heroFontSize} 
+                            onChange={(e) => setFormConfig({...formConfig, heroFontSize: e.target.value})} 
+                            className="rounded-none border-brand-gold/30 h-12" 
+                          />
                         </div>
-                        <Input 
-                          placeholder="e.g. 4rem or 64px" 
-                          value={formConfig.heroFontSize} 
-                          onChange={(e) => setFormConfig({...formConfig, heroFontSize: e.target.value})} 
-                          className="rounded-none border-brand-gold/30 h-12" 
-                        />
+                        <div className="space-y-3">
+                          <Label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/60">Hero Alignment</Label>
+                          <RadioGroup 
+                            value={formConfig.heroTextAlignment} 
+                            onValueChange={(val) => setFormConfig({...formConfig, heroTextAlignment: val})}
+                            className="flex gap-4 h-12 items-center"
+                          >
+                            <div className="flex items-center space-x-2">
+                              <RadioGroupItem value="left" id="align-left" className="border-brand-gold text-brand-gold" />
+                              <Label htmlFor="align-left"><AlignLeft className="w-4 h-4 text-brand-navy/60" /></Label>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <RadioGroupItem value="center" id="align-center" className="border-brand-gold text-brand-gold" />
+                              <Label htmlFor="align-center"><AlignCenter className="w-4 h-4 text-brand-navy/60" /></Label>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <RadioGroupItem value="right" id="align-right" className="border-brand-gold text-brand-gold" />
+                              <Label htmlFor="align-right"><AlignRight className="w-4 h-4 text-brand-navy/60" /></Label>
+                            </div>
+                          </RadioGroup>
+                        </div>
                       </div>
                       <div className="grid grid-cols-2 gap-6">
                         <div className="space-y-3">

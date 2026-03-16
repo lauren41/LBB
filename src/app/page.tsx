@@ -9,6 +9,7 @@ import { EditableText } from "@/components/editable-text";
 import { useFirestore, useCollection, useMemoFirebase, useDoc } from "@/firebase";
 import { collection, doc } from "firebase/firestore";
 import { useIsAdmin } from "@/hooks/use-is-admin";
+import { cn } from "@/lib/utils";
 
 export default function Home() {
   const { isAdmin } = useIsAdmin();
@@ -34,8 +35,10 @@ export default function Home() {
   const heroTitleFallback = "An elevated approach to clinical beauty, where every treatment plan is individually curated to achieve natural results.";
   const heroImageFallback = "https://picsum.photos/seed/spring-spa-serenity/1920/1080";
   
-  // Custom font size for hero
+  // Custom styling for hero
   const heroStyle = config?.heroFontSize ? { fontSize: config.heroFontSize } : {};
+  const heroAlignClass = config?.heroTextAlignment === 'left' ? 'text-left' : config?.heroTextAlignment === 'right' ? 'text-right' : 'text-center';
+  const heroContainerClass = config?.heroTextAlignment === 'left' ? 'mr-auto ml-0' : config?.heroTextAlignment === 'right' ? 'ml-auto mr-0' : 'mx-auto';
 
   return (
     <div className="flex flex-col">
@@ -56,8 +59,8 @@ export default function Home() {
           </div>
         )}
 
-        <div className="container mx-auto px-6 relative z-10 text-center mt-32">
-          <div className="max-w-4xl mx-auto animate-fade-in space-y-12">
+        <div className={cn("container mx-auto px-6 relative z-10 mt-32", heroAlignClass)}>
+          <div className={cn("max-w-4xl animate-fade-in space-y-12", heroContainerClass)}>
             <EditableText 
               collectionName="siteConfiguration"
               docId="singleton"
@@ -65,7 +68,7 @@ export default function Home() {
               fallbackValue={heroTitleFallback}
               tag="h1"
               multiline
-              className="font-headline leading-[1.2] text-brand-navy italic tracking-tight text-center max-w-4xl mx-auto drop-shadow-sm"
+              className={cn("font-headline leading-[1.2] text-brand-navy italic tracking-tight drop-shadow-sm", heroAlignClass)}
               style={heroStyle}
             />
           </div>
