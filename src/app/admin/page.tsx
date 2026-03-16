@@ -13,7 +13,8 @@ import { Label } from '@/components/ui/label';
 import { 
   Lock, LogOut, Loader2, ShieldCheck, AlertCircle, Chrome, 
   Settings, Tag, Trash2, ArrowUp01, Database,
-  Stethoscope, Users, ShoppingBag, Image as ImageIcon
+  Stethoscope, Users, ShoppingBag, Image as ImageIcon,
+  Upload
 } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { toast } from '@/hooks/use-toast';
@@ -21,6 +22,7 @@ import { doc, setDoc, collection } from 'firebase/firestore';
 import { addDocumentNonBlocking, deleteDocumentNonBlocking, updateDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import Image from 'next/image';
 import { services as staticServices, providers as staticProviders, productLines as staticProducts, galleryItems as staticGallery } from '@/lib/data';
+import { EditableImage } from '@/components/editable-image';
 
 export default function AdminPage() {
   const auth = useAuth();
@@ -295,19 +297,63 @@ export default function AdminPage() {
                   <CardTitle className="text-2xl font-headline italic">Global Configuration</CardTitle>
                   <CardDescription>Update your site-wide branding and integration settings.</CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-8">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div className="space-y-2">
-                      <Label className="text-[10px] uppercase tracking-widest">Company Name</Label>
-                      <Input value={formConfig.companyName} onChange={(e) => setFormConfig({...formConfig, companyName: e.target.value})} className="rounded-none" />
+                <CardContent className="space-y-12">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <div className="space-y-6">
+                      <div className="space-y-2">
+                        <Label className="text-[10px] uppercase tracking-widest">Company Name</Label>
+                        <Input value={formConfig.companyName} onChange={(e) => setFormConfig({...formConfig, companyName: e.target.value})} className="rounded-none border-brand-gold/20" />
+                      </div>
+                      <div className="space-y-4">
+                        <Label className="text-[10px] uppercase tracking-widest">Site Logo</Label>
+                        <div className="border-2 border-dashed border-brand-gold/20 p-8 flex flex-col items-center justify-center bg-white relative group">
+                          <div className="relative w-48 h-24 mb-4">
+                            <EditableImage 
+                              collectionName="siteConfiguration"
+                              docId="singleton"
+                              fieldName="logoURL"
+                              fallbackUrl={formConfig.logoURL || ''}
+                              alt="Logo Preview"
+                              fill
+                              className="object-contain"
+                            />
+                          </div>
+                          <div className="flex flex-col items-center gap-2">
+                            <div className="flex items-center gap-2 text-brand-gold">
+                              <Upload className="w-4 h-4" />
+                              <p className="text-[10px] uppercase tracking-widest font-bold">Click Logo to Upload</p>
+                            </div>
+                            <p className="text-[9px] text-muted-foreground italic">Preferred format: Transparent PNG or SVG</p>
+                          </div>
+                        </div>
+                        <div className="space-y-2">
+                          <Label className="text-[10px] uppercase tracking-widest text-muted-foreground">Or Paste Direct Logo URL</Label>
+                          <Input value={formConfig.logoURL} onChange={(e) => setFormConfig({...formConfig, logoURL: e.target.value})} className="rounded-none border-brand-gold/20 h-8 text-xs" placeholder="https://..." />
+                        </div>
+                      </div>
                     </div>
-                    <div className="space-y-2">
-                      <Label className="text-[10px] uppercase tracking-widest">Logo URL</Label>
-                      <Input value={formConfig.logoURL} onChange={(e) => setFormConfig({...formConfig, logoURL: e.target.value})} className="rounded-none" />
+                    
+                    <div className="space-y-6">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div className="space-y-2">
+                          <Label className="text-[10px] uppercase tracking-widest">Primary Color (HSL)</Label>
+                          <Input value={formConfig.primaryColorHsl} onChange={(e) => setFormConfig({...formConfig, primaryColorHsl: e.target.value})} className="rounded-none border-brand-gold/20" placeholder="45 70% 60%" />
+                          <div className="h-4 w-full" style={{ backgroundColor: `hsl(${formConfig.primaryColorHsl})` }} />
+                        </div>
+                        <div className="space-y-2">
+                          <Label className="text-[10px] uppercase tracking-widest">Accent Color (HSL)</Label>
+                          <Input value={formConfig.accentColorHsl} onChange={(e) => setFormConfig({...formConfig, accentColorHsl: e.target.value})} className="rounded-none border-brand-gold/20" placeholder="15 40% 65%" />
+                          <div className="h-4 w-full" style={{ backgroundColor: `hsl(${formConfig.accentColorHsl})` }} />
+                        </div>
+                      </div>
+                      <div className="space-y-2">
+                        <Label className="text-[10px] uppercase tracking-widest">Mangomint Company ID</Label>
+                        <Input value={formConfig.mangomintCompanyId} onChange={(e) => setFormConfig({...formConfig, mangomintCompanyId: e.target.value})} className="rounded-none border-brand-gold/20" />
+                      </div>
                     </div>
                   </div>
-                  <Button onClick={handleSaveConfig} disabled={isSaving} className="w-full bg-brand-navy rounded-none uppercase tracking-widest py-6">
-                    {isSaving ? <Loader2 className="animate-spin mr-2" /> : null} Save Global Settings
+                  <Button onClick={handleSaveConfig} disabled={isSaving} className="w-full bg-brand-navy rounded-none uppercase tracking-widest py-8">
+                    {isSaving ? <Loader2 className="animate-spin mr-2" /> : null} Save Global Settings & Theme
                   </Button>
                 </CardContent>
               </Card>
