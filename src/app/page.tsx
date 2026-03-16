@@ -7,7 +7,7 @@ import { EditableImage } from "@/components/editable-image";
 export default function Home() {
   return (
     <div className="flex flex-col">
-      {/* Hero Section - Increased top padding to move philosophy text down */}
+      {/* Hero Section */}
       <section className="relative min-h-[900px] pt-[700px] pb-24 flex flex-col items-center justify-center bg-brand-cream border-b border-brand-gold/10 overflow-hidden">
         <div className="container mx-auto px-6 relative z-10 text-center">
           <div className="max-w-4xl mx-auto animate-fade-in space-y-12">
