@@ -1,4 +1,3 @@
-
 'use client';
 
 import { galleryItems as staticGallery } from "@/lib/data";
@@ -38,7 +37,7 @@ export default function GalleryPage() {
   };
 
   const handleDeleteResult = (id: string) => {
-    if (!db || !window.confirm("Remove this gallery item?")) return;
+    if (!db) return;
     deleteDocumentNonBlocking(doc(db, 'galleryItems', id));
   };
 

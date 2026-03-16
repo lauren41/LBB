@@ -1,4 +1,3 @@
-
 'use client';
 
 import { services as staticServices } from "@/lib/data";
@@ -52,7 +51,7 @@ export default function ServicesPage() {
   };
 
   const handleDeleteService = (id: string) => {
-    if (!db || !window.confirm("Are you sure you want to delete this service?")) return;
+    if (!db) return;
     deleteDocumentNonBlocking(doc(db, 'services', id));
   };
 

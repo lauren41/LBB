@@ -1,4 +1,3 @@
-
 'use client';
 
 import { providers as staticProviders } from "@/lib/data";
@@ -39,7 +38,7 @@ export default function ProvidersPage() {
   };
 
   const handleDeleteProvider = (id: string) => {
-    if (!db || !window.confirm("Remove this provider from the team?")) return;
+    if (!db) return;
     deleteDocumentNonBlocking(doc(db, 'providers', id));
   };
 

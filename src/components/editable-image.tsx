@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -53,7 +52,6 @@ export function EditableImage({
 
   const { data: remoteData } = useDoc(docRef);
   
-  // If the field is explicitly set to null in Firestore, it means the user chose "None"
   const isExplicitlyNone = remoteData && fieldName in remoteData && remoteData[fieldName] === null;
   
   const currentUrl = isExplicitlyNone 
@@ -94,10 +92,8 @@ export function EditableImage({
 
   const handleClearImage = async () => {
     if (!db || !docRef) return;
-    if (!window.confirm("Are you sure you want to remove this image?")) return;
     setIsSaving(true);
     try {
-      // Set to null to indicate "No Image" (overriding fallback)
       await setDoc(docRef, { [fieldName]: null }, { merge: true });
       setIsOpen(false);
     } catch (error) {

@@ -1,4 +1,3 @@
-
 'use client';
 
 import { productLines as staticProducts } from "@/lib/data";
@@ -37,7 +36,7 @@ export default function ProductsPage() {
   };
 
   const handleDeleteProduct = (id: string) => {
-    if (!db || !window.confirm("Delete this product line?")) return;
+    if (!db) return;
     deleteDocumentNonBlocking(doc(db, 'products', id));
   };
 
