@@ -252,6 +252,12 @@
         "logoURL": {
           "type": "string"
         },
+        "heroTitle": {
+          "type": "string"
+        },
+        "heroImageURL": {
+          "type": "string"
+        },
         "primaryColorHsl": {
           "type": "string"
         },

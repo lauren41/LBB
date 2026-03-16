@@ -6,8 +6,8 @@ import { ArrowRight, Sparkles, ShieldCheck, Heart } from "lucide-react";
 import { services as staticServices, providers as staticProviders, productLines as staticProducts } from "@/lib/data";
 import { EditableImage } from "@/components/editable-image";
 import { EditableText } from "@/components/editable-text";
-import { useFirestore, useCollection, useMemoFirebase } from "@/firebase";
-import { collection } from "firebase/firestore";
+import { useFirestore, useCollection, useMemoFirebase, useDoc } from "@/firebase";
+import { collection, doc } from "firebase/firestore";
 
 export default function Home() {
   const db = useFirestore();
@@ -15,10 +15,12 @@ export default function Home() {
   const providersRef = useMemoFirebase(() => db ? collection(db, 'providers') : null, [db]);
   const servicesRef = useMemoFirebase(() => db ? collection(db, 'services') : null, [db]);
   const productsRef = useMemoFirebase(() => db ? collection(db, 'products') : null, [db]);
+  const configRef = useMemoFirebase(() => db ? doc(db, 'siteConfiguration', 'singleton') : null, [db]);
 
   const { data: firestoreProviders } = useCollection(providersRef);
   const { data: firestoreServices } = useCollection(servicesRef);
   const { data: firestoreProducts } = useCollection(productsRef);
+  const { data: config } = useDoc(configRef);
 
   const displayProviders = (firestoreProviders && firestoreProviders.length > 0 ? firestoreProviders : staticProviders)
     .sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
@@ -27,15 +29,37 @@ export default function Home() {
   const displayProducts = (firestoreProducts && firestoreProducts.length > 0 ? firestoreProducts : staticProducts)
     .sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
 
+  const heroTitleFallback = "An elevated approach to clinical beauty, where every treatment plan is individually curated to achieve natural results.";
+  const heroImageFallback = "https://picsum.photos/seed/spring-spa-serenity/1920/1080";
+
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="relative min-h-[900px] pt-[700px] pb-24 flex flex-col items-center justify-center bg-brand-cream border-b border-brand-gold/10 overflow-hidden">
-        <div className="container mx-auto px-6 relative z-10 text-center">
+      <section className="relative min-h-[900px] pt-40 pb-24 flex flex-col items-center justify-center bg-brand-cream border-b border-brand-gold/10 overflow-hidden">
+        {/* Hero Background Image */}
+        <div className="absolute inset-0 z-0">
+          <EditableImage 
+            collectionName="siteConfiguration"
+            docId="singleton"
+            fieldName="heroImageURL"
+            fallbackUrl={heroImageFallback}
+            alt="Hero Background"
+            fill
+            className="object-cover opacity-40 brightness-[1.1]"
+          />
+        </div>
+
+        <div className="container mx-auto px-6 relative z-10 text-center mt-[400px]">
           <div className="max-w-4xl mx-auto animate-fade-in space-y-12">
-            <h1 className="text-xl md:text-2xl lg:text-3xl font-headline leading-[1.4] text-brand-navy italic tracking-tight text-center max-w-3xl mx-auto">
-              An elevated approach to clinical beauty, where every treatment plan is individually curated to achieve natural results.
-            </h1>
+            <EditableText 
+              collectionName="siteConfiguration"
+              docId="singleton"
+              fieldName="heroTitle"
+              fallbackValue={heroTitleFallback}
+              tag="h1"
+              multiline
+              className="text-xl md:text-2xl lg:text-3xl font-headline leading-[1.4] text-brand-navy italic tracking-tight text-center max-w-3xl mx-auto"
+            />
           </div>
         </div>
 
@@ -45,22 +69,22 @@ export default function Home() {
               <div className="w-16 h-16 rounded-full bg-brand-rose/10 flex items-center justify-center mb-6">
                 <Sparkles className="w-6 h-6 text-brand-rose" />
               </div>
-              <h3 className="font-headline text-xl mb-4">Luxury Experience</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed max-w-[250px]">Every detail of your visit is curated to provide a serene, high-end environment.</p>
+              <h3 className="font-headline text-xl mb-4 text-brand-navy">Luxury Experience</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed max-w-[250px] font-light">Every detail of your visit is curated to provide a serene, high-end environment.</p>
             </div>
             <div className="flex flex-col items-center">
               <div className="w-16 h-16 rounded-full bg-brand-gold/10 flex items-center justify-center mb-6">
                 <ShieldCheck className="w-6 h-6 text-brand-gold" />
               </div>
-              <h3 className="font-headline text-xl mb-4">Clinical Excellence</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed max-w-[250px]">Advanced medical-grade treatments administered by expert specialists.</p>
+              <h3 className="font-headline text-xl mb-4 text-brand-navy">Clinical Excellence</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed max-w-[250px] font-light">Advanced medical-grade treatments administered by expert specialists.</p>
             </div>
             <div className="flex flex-col items-center">
               <div className="w-16 h-16 rounded-full bg-brand-taupe/10 flex items-center justify-center mb-6">
                 <Heart className="w-6 h-6 text-brand-taupe" />
               </div>
-              <h3 className="font-headline text-xl mb-4">Curated Results</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed max-w-[250px]">No two faces are alike. We customize every plan to honor your unique beauty.</p>
+              <h3 className="font-headline text-xl mb-4 text-brand-navy">Curated Results</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed max-w-[250px] font-light">No two faces are alike. We customize every plan to honor your unique beauty.</p>
             </div>
           </div>
         </div>

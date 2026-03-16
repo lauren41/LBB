@@ -10,9 +10,10 @@ import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
 import { 
   Lock, LogOut, Loader2, ShieldCheck, AlertCircle, Chrome, 
-  Settings, Tag, Trash2, ArrowUp01, Database,
+  Settings, Tag, Trash2, Database,
   Stethoscope, Users, ShoppingBag, Image as ImageIcon,
   Upload
 } from 'lucide-react';
@@ -53,6 +54,8 @@ export default function AdminPage() {
   const [formConfig, setFormConfig] = useState<any>({
     companyName: '',
     logoURL: '',
+    heroTitle: '',
+    heroImageURL: '',
     primaryColorHsl: '',
     accentColorHsl: '',
     mangomintCompanyId: '',
@@ -66,6 +69,8 @@ export default function AdminPage() {
       setFormConfig({
         companyName: config.companyName || 'Lauren Bays Beauty',
         logoURL: config.logoURL || '',
+        heroTitle: config.heroTitle || '',
+        heroImageURL: config.heroImageURL || '',
         primaryColorHsl: config.primaryColorHsl || '45 70% 60%',
         accentColorHsl: config.accentColorHsl || '15 40% 65%',
         mangomintCompanyId: config.mangomintCompanyId || '470523',
@@ -78,7 +83,7 @@ export default function AdminPage() {
     setIsSaving(true);
     try {
       await setDoc(configRef, formConfig, { merge: true });
-      toast({ title: "Settings saved", description: "Global layout and configuration updated successfully." });
+      toast({ title: "Settings saved", description: "Global configuration and homepage hero updated successfully." });
     } catch (err: any) {
       toast({ variant: "destructive", title: "Error saving", description: err.message });
     } finally {
@@ -170,13 +175,10 @@ export default function AdminPage() {
     setError(null);
     const provider = new GoogleAuthProvider();
     try {
-      // Use signInWithPopup for more immediate result and to prevent loops
       await signInWithPopup(auth, provider);
     } catch (err: any) {
       if (err.code === 'auth/popup-closed-by-user') {
         setError('The login window was closed before finishing.');
-      } else if (err.code === 'auth/blocked-at-interaction') {
-        setError('The login popup was blocked by your browser.');
       } else {
         setError(err.message || 'Failed to sign in with Google.');
       }
@@ -301,8 +303,8 @@ export default function AdminPage() {
             <TabsContent value="settings">
               <Card className="border-brand-rose shadow-xl rounded-none">
                 <CardHeader>
-                  <CardTitle className="text-2xl font-headline italic">Global Configuration</CardTitle>
-                  <CardDescription>Update your site-wide branding and integration settings.</CardDescription>
+                  <CardTitle className="text-2xl font-headline italic">Global Configuration & Hero</CardTitle>
+                  <CardDescription>Update your site-wide branding, homepage hero, and integration settings.</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-12">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
@@ -311,6 +313,7 @@ export default function AdminPage() {
                         <Label className="text-[10px] uppercase tracking-widest">Company Name</Label>
                         <Input value={formConfig.companyName} onChange={(e) => setFormConfig({...formConfig, companyName: e.target.value})} className="rounded-none border-brand-gold/20" />
                       </div>
+                      
                       <div className="space-y-4">
                         <Label className="text-[10px] uppercase tracking-widest">Site Logo</Label>
                         <div className="border-2 border-dashed border-brand-gold/20 p-8 flex flex-col items-center justify-center bg-white relative group">
@@ -334,9 +337,42 @@ export default function AdminPage() {
                           </div>
                         </div>
                       </div>
+
+                      <div className="space-y-4">
+                        <Label className="text-[10px] uppercase tracking-widest">Homepage Hero Image</Label>
+                        <div className="border-2 border-dashed border-brand-gold/20 p-8 flex flex-col items-center justify-center bg-white relative group">
+                          <div className="relative w-full aspect-video mb-4">
+                            <EditableImage 
+                              collectionName="siteConfiguration"
+                              docId="singleton"
+                              fieldName="heroImageURL"
+                              fallbackUrl={formConfig.heroImageURL || ''}
+                              alt="Hero Preview"
+                              fill
+                              className="object-cover"
+                            />
+                          </div>
+                          <div className="flex flex-col items-center gap-2">
+                            <div className="flex items-center gap-2 text-brand-gold">
+                              <Upload className="w-4 h-4" />
+                              <p className="text-[10px] uppercase tracking-widest font-bold">Click to Change Hero Image</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
                     </div>
                     
                     <div className="space-y-6">
+                      <div className="space-y-2">
+                        <Label className="text-[10px] uppercase tracking-widest">Homepage Hero Title</Label>
+                        <Textarea 
+                          value={formConfig.heroTitle} 
+                          onChange={(e) => setFormConfig({...formConfig, heroTitle: e.target.value})} 
+                          className="rounded-none border-brand-gold/20 min-h-[120px]" 
+                          placeholder="Your elevated clinical beauty message..."
+                        />
+                      </div>
+
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div className="space-y-2">
                           <Label className="text-[10px] uppercase tracking-widest">Primary Color (HSL)</Label>
@@ -349,6 +385,7 @@ export default function AdminPage() {
                           <div className="h-4 w-full" style={{ backgroundColor: `hsl(${formConfig.accentColorHsl})` }} />
                         </div>
                       </div>
+                      
                       <div className="space-y-2">
                         <Label className="text-[10px] uppercase tracking-widest">Mangomint Company ID</Label>
                         <Input value={formConfig.mangomintCompanyId} onChange={(e) => setFormConfig({...formConfig, mangomintCompanyId: e.target.value})} className="rounded-none border-brand-gold/20" />
@@ -356,7 +393,7 @@ export default function AdminPage() {
                     </div>
                   </div>
                   <Button onClick={handleSaveConfig} disabled={isSaving} className="w-full bg-brand-navy rounded-none uppercase tracking-widest py-8">
-                    {isSaving ? <Loader2 className="animate-spin mr-2" /> : null} Save Global Settings & Theme
+                    {isSaving ? <Loader2 className="animate-spin mr-2" /> : null} Save Global Settings & Hero
                   </Button>
                 </CardContent>
               </Card>
