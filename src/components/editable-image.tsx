@@ -17,7 +17,8 @@ import {
   DialogFooter,
 } from '@/components/ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Pencil, Loader2, Upload, Link as LinkIcon } from 'lucide-react';
+import { Pencil, Loader2, Upload, Link as LinkIcon, Image as ImageIcon } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 interface EditableImageProps extends Omit<ImageProps, 'src'> {
   collectionName: string;
@@ -92,18 +93,28 @@ export function EditableImage({
 
   return (
     <div className="relative group w-full h-full">
-      <Image
-        {...props}
-        src={currentUrl}
-        alt={alt}
-        className={className}
-      />
+      {currentUrl ? (
+        <Image
+          {...props}
+          src={currentUrl}
+          alt={alt || "Med Spa Image"}
+          className={cn(className, "transition-opacity duration-300")}
+        />
+      ) : (
+        <div className={cn(
+          "flex flex-col items-center justify-center w-full h-full bg-brand-cream/50 border-2 border-dashed border-brand-gold/10 text-muted-foreground",
+          className
+        )}>
+          <ImageIcon className="w-6 h-6 mb-2 opacity-20" />
+          <span className="text-[10px] uppercase tracking-widest font-bold opacity-30">Image Not Set</span>
+        </div>
+      )}
       
       {isAdmin && (
         <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity z-20">
           <Dialog open={isOpen} onOpenChange={setIsOpen}>
             <DialogTrigger asChild>
-              <Button size="icon" variant="secondary" className="rounded-full shadow-lg border-brand-gold h-8 w-8">
+              <Button size="icon" variant="secondary" className="rounded-full shadow-lg border border-brand-gold h-8 w-8 bg-white hover:bg-brand-cream">
                 <Pencil className="w-3.5 h-3.5 text-brand-navy" />
               </Button>
             </DialogTrigger>
