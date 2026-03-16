@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { useAuth, useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
+import { useAuth, useUser, useFirestore, useDoc, useCollection, useMemoFirebase } from '@/firebase';
 import { signOut, GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 import { useIsAdmin } from '@/hooks/use-is-admin';
 import { Button } from '@/components/ui/button';
@@ -9,10 +9,11 @@ import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Lock, LogOut, Loader2, ShieldCheck, AlertCircle, Copy, Chrome, Settings, Layout, Palette } from 'lucide-react';
+import { Lock, LogOut, Loader2, ShieldCheck, AlertCircle, Copy, Chrome, Settings, Layout, Palette, Tag, Plus, Trash2 } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { toast } from '@/hooks/use-toast';
-import { doc, setDoc } from 'firebase/firestore';
+import { doc, setDoc, collection, deleteDoc } from 'firebase/firestore';
+import { addDocumentNonBlocking, deleteDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 
 export default function AdminPage() {
   const auth = useAuth();
@@ -36,6 +37,11 @@ export default function AdminPage() {
     accentColorHsl: '',
     mangomintCompanyId: '',
   });
+
+  // Categories State
+  const categoriesRef = useMemoFirebase(() => db ? collection(db, 'categories') : null, [db]);
+  const { data: categories } = useCollection(categoriesRef);
+  const [newCategoryName, setNewCategoryName] = useState('');
 
   useEffect(() => {
     if (config) {
@@ -67,6 +73,24 @@ export default function AdminPage() {
     } finally {
       setIsSaving(false);
     }
+  };
+
+  const handleAddCategory = () => {
+    if (!categoriesRef || !newCategoryName.trim()) return;
+    addDocumentNonBlocking(categoriesRef, {
+      name: newCategoryName.trim(),
+      type: 'service', // Default type
+    });
+    setNewCategoryName('');
+    toast({
+      title: "Category added",
+      description: `${newCategoryName} has been created.`,
+    });
+  };
+
+  const handleDeleteCategory = (id: string) => {
+    if (!db || !window.confirm("Delete this category? Services using this category name may no longer group correctly.")) return;
+    deleteDocumentNonBlocking(doc(db, 'categories', id));
   };
 
   const handleGoogleLogin = async () => {
@@ -130,6 +154,9 @@ export default function AdminPage() {
               <TabsTrigger value="settings" className="rounded-none px-8 py-3 data-[state=active]:bg-brand-gold data-[state=active]:text-white uppercase tracking-widest text-[10px] font-bold">
                 <Settings className="w-4 h-4 mr-2" /> Site Settings
               </TabsTrigger>
+              <TabsTrigger value="categories" className="rounded-none px-8 py-3 data-[state=active]:bg-brand-gold data-[state=active]:text-white uppercase tracking-widest text-[10px] font-bold">
+                <Tag className="w-4 h-4 mr-2" /> Categories
+              </TabsTrigger>
             </TabsList>
 
             <TabsContent value="overview">
@@ -160,7 +187,6 @@ export default function AdminPage() {
                   <CardDescription>Update your site-wide branding and integration settings.</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-12">
-                  {/* Branding Section */}
                   <div className="space-y-6">
                     <div className="flex items-center gap-2 border-b border-brand-gold/10 pb-2">
                       <Layout className="w-4 h-4 text-brand-gold" />
@@ -187,7 +213,6 @@ export default function AdminPage() {
                     </div>
                   </div>
 
-                  {/* Colors Section */}
                   <div className="space-y-6">
                     <div className="flex items-center gap-2 border-b border-brand-gold/10 pb-2">
                       <Palette className="w-4 h-4 text-brand-gold" />
@@ -202,7 +227,6 @@ export default function AdminPage() {
                           className="rounded-none border-brand-gold/30 focus-visible:ring-brand-gold font-mono text-xs" 
                           placeholder="45 70% 60%"
                         />
-                        <p className="text-[9px] text-muted-foreground italic">Current: Gold theme</p>
                       </div>
                       <div className="space-y-2">
                         <Label className="text-[10px] uppercase tracking-widest">Accent Color (HSL)</Label>
@@ -212,12 +236,10 @@ export default function AdminPage() {
                           className="rounded-none border-brand-gold/30 focus-visible:ring-brand-gold font-mono text-xs"
                           placeholder="15 40% 65%"
                         />
-                        <p className="text-[9px] text-muted-foreground italic">Current: Rose borders & highlights</p>
                       </div>
                     </div>
                   </div>
 
-                  {/* Integrations Section */}
                   <div className="space-y-6">
                     <div className="flex items-center gap-2 border-b border-brand-gold/10 pb-2">
                       <Chrome className="w-4 h-4 text-brand-gold" />
@@ -244,13 +266,64 @@ export default function AdminPage() {
                 </CardContent>
               </Card>
             </TabsContent>
+
+            <TabsContent value="categories">
+              <Card className="border-brand-gold/20 shadow-xl rounded-none">
+                <CardHeader>
+                  <CardTitle className="text-2xl font-headline italic">Treatment Categories</CardTitle>
+                  <CardDescription>Manage the sections that appear on your services and gallery pages.</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-8">
+                  <div className="flex gap-4">
+                    <div className="flex-1 space-y-2">
+                      <Label className="text-[10px] uppercase tracking-widest">New Category Name</Label>
+                      <Input 
+                        value={newCategoryName}
+                        onChange={(e) => setNewCategoryName(e.target.value)}
+                        placeholder="e.g. Skin Rejuvenation"
+                        className="rounded-none border-brand-gold/30 focus-visible:ring-brand-gold"
+                      />
+                    </div>
+                    <Button 
+                      onClick={handleAddCategory}
+                      className="mt-6 bg-brand-navy text-white rounded-none uppercase tracking-widest text-[10px] px-8"
+                    >
+                      <Plus className="w-4 h-4 mr-2" /> Add Category
+                    </Button>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-4">
+                    {categories?.map((cat) => (
+                      <div key={cat.id} className="flex items-center justify-between p-4 bg-white border border-brand-gold/10 shadow-sm">
+                        <div className="flex items-center gap-3">
+                          <Tag className="w-4 h-4 text-brand-gold" />
+                          <span className="font-headline text-lg">{cat.name}</span>
+                        </div>
+                        <Button 
+                          onClick={() => handleDeleteCategory(cat.id)}
+                          variant="ghost" 
+                          className="text-brand-rose hover:bg-brand-rose/10 h-8 w-8 p-0"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </Button>
+                      </div>
+                    ))}
+                    {categories?.length === 0 && (
+                      <div className="text-center py-12 border-2 border-dashed border-brand-gold/10 text-muted-foreground italic text-sm">
+                        No categories defined.
+                      </div>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
           </Tabs>
         </div>
       </div>
     );
   }
 
-  // Not logged in or Setup required (Omitted for brevity, keeping existing logic)
+  // Auth/Not Admin UI (preserving existing)
   if (user && !isAdmin) {
     return (
       <div className="min-h-screen pt-40 pb-20 bg-brand-cream/20 flex items-center justify-center">

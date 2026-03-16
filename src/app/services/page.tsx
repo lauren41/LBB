@@ -1,4 +1,3 @@
-
 'use client';
 
 import { services as staticServices } from "@/lib/data";
@@ -7,31 +6,41 @@ import { Check, Plus, Trash2, Loader2 } from "lucide-react";
 import { EditableImage } from "@/components/editable-image";
 import { EditableText } from "@/components/editable-text";
 import { useFirestore, useCollection, useMemoFirebase } from "@/firebase";
-import { collection } from "firebase/firestore";
+import { collection, doc } from "firebase/firestore";
 import { useIsAdmin } from "@/hooks/use-is-admin";
 import { addDocumentNonBlocking, deleteDocumentNonBlocking } from "@/firebase/non-blocking-updates";
 import { Button } from "@/components/ui/button";
-import { doc } from "firebase/firestore";
 
 export default function ServicesPage() {
   const { isAdmin } = useIsAdmin();
   const db = useFirestore();
 
-  const servicesRef = useMemoFirebase(() => {
-    if (!db) return null;
-    return collection(db, 'services');
-  }, [db]);
+  // Firestore Collections
+  const servicesRef = useMemoFirebase(() => db ? collection(db, 'services') : null, [db]);
+  const categoriesRef = useMemoFirebase(() => db ? collection(db, 'categories') : null, [db]);
 
-  const { data: firestoreServices, isLoading } = useCollection(servicesRef);
+  const { data: firestoreServices, isLoading: isServicesLoading } = useCollection(servicesRef);
+  const { data: firestoreCategories, isLoading: isCategoriesLoading } = useCollection(categoriesRef);
   
   // Use firestore data if available, otherwise fallback to static for initial view
   const displayServices = firestoreServices && firestoreServices.length > 0 ? firestoreServices : staticServices;
 
-  const categoryOrder = ['Facials', 'Lips & Brows', 'Chemical Peels', 'Microneedling', 'Lasers', 'Radio-Frequency', 'Consultations'];
+  // Derive categories from both static data (initial) and dynamic firestore categories
+  const staticCategoryNames = Array.from(new Set(staticServices.map(s => s.category)));
+  const dynamicCategoryNames = firestoreCategories?.map(c => c.name) || [];
   
-  const categories = categoryOrder.filter(cat => 
-    displayServices.some(s => s.category === cat)
-  );
+  // Combine and deduplicate
+  const allCategoryNames = Array.from(new Set([...dynamicCategoryNames, ...staticCategoryNames]));
+
+  // Sort categories - prioritize those present in Firestore
+  const sortedCategories = allCategoryNames.sort((a, b) => {
+    const aIndex = dynamicCategoryNames.indexOf(a);
+    const bIndex = dynamicCategoryNames.indexOf(b);
+    if (aIndex !== -1 && bIndex !== -1) return aIndex - bIndex;
+    if (aIndex !== -1) return -1;
+    if (bIndex !== -1) return 1;
+    return a.localeCompare(b);
+  });
 
   const handleAddService = (category: string) => {
     if (!servicesRef) return;
@@ -50,6 +59,8 @@ export default function ServicesPage() {
     deleteDocumentNonBlocking(doc(db, 'services', id));
   };
 
+  const isLoading = isServicesLoading || isCategoriesLoading;
+
   return (
     <div className="pt-40 pb-32 bg-brand-cream/20">
       <div className="container mx-auto px-6">
@@ -65,92 +76,105 @@ export default function ServicesPage() {
           </div>
         )}
 
-        <div className="space-y-32">
-          {categories.map((category) => (
-            <div key={category} className="space-y-12">
-              <div className="flex items-center justify-between gap-6">
-                <div className="flex items-center gap-6 flex-1">
-                  <h2 className="text-3xl md:text-4xl font-headline italic text-brand-navy">{category}</h2>
-                  <div className="h-px flex-1 bg-brand-gold/30" />
-                </div>
-                {isAdmin && (
-                  <Button 
-                    onClick={() => handleAddService(category)}
-                    variant="outline" 
-                    className="rounded-full border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-white"
-                  >
-                    <Plus className="w-4 h-4 mr-2" /> Add {category}
-                  </Button>
-                )}
-              </div>
+        {!isLoading && (
+          <div className="space-y-32">
+            {sortedCategories.map((category) => {
+              const servicesInCategory = displayServices.filter(s => s.category === category);
+              if (servicesInCategory.length === 0 && !isAdmin) return null;
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-                {displayServices.filter(s => s.category === category).map((service) => (
-                  <div key={service.id} className="relative flex flex-col md:flex-row gap-8 bg-white p-8 shadow-sm border border-brand-rose group hover:shadow-xl transition-all duration-500">
+              return (
+                <div key={category} className="space-y-12">
+                  <div className="flex items-center justify-between gap-6">
+                    <div className="flex items-center gap-6 flex-1">
+                      <h2 className="text-3xl md:text-4xl font-headline italic text-brand-navy">{category}</h2>
+                      <div className="h-px flex-1 bg-brand-gold/30" />
+                    </div>
                     {isAdmin && (
-                      <button 
-                        onClick={() => handleDeleteService(service.id)}
-                        className="absolute -top-3 -right-3 bg-white text-brand-rose border border-brand-rose p-2 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity z-10"
+                      <Button 
+                        onClick={() => handleAddService(category)}
+                        variant="outline" 
+                        className="rounded-full border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-white"
                       >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
+                        <Plus className="w-4 h-4 mr-2" /> Add {category}
+                      </Button>
                     )}
-                    <div className="relative w-full md:w-48 aspect-square flex-shrink-0 overflow-hidden">
-                      <EditableImage 
-                        collectionName="services"
-                        docId={service.id}
-                        fieldName="imageURL"
-                        fallbackUrl={service.image || service.imageURL || ""}
-                        alt={service.title} 
-                        fill 
-                        className="object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
-                    </div>
-                    <div className="flex-1 flex flex-col justify-between">
-                      <div>
-                        <div className="flex flex-col mb-4">
-                          <EditableText 
-                            collectionName="services"
-                            docId={service.id}
-                            fieldName="title"
-                            fallbackValue={service.title}
-                            tag="h3"
-                            className="text-2xl font-headline text-brand-navy"
-                          />
-                          <EditableText 
-                            collectionName="services"
-                            docId={service.id}
-                            fieldName="price"
-                            fallbackValue={service.price}
-                            tag="span"
-                            className="text-[10px] uppercase tracking-widest font-bold text-brand-gold mt-1"
-                          />
-                        </div>
-                        <EditableText 
-                          collectionName="services"
-                          docId={service.id}
-                          fieldName="description"
-                          fallbackValue={service.description}
-                          tag="p"
-                          multiline
-                          className="text-sm text-muted-foreground leading-relaxed mb-6"
-                        />
-                        <ul className="space-y-2 mb-8">
-                          {(service.benefits || []).map((benefit: string, i: number) => (
-                            <li key={i} className="flex items-center text-[10px] uppercase tracking-widest font-bold text-brand-rose/80">
-                              <Check className="w-3 h-3 mr-2 text-brand-gold" /> {benefit}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                      <BookingButton size="sm" label="Book This Treatment" className="w-full md:w-auto self-start" />
-                    </div>
                   </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
+
+                  {servicesInCategory.length > 0 ? (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+                      {servicesInCategory.map((service) => (
+                        <div key={service.id} className="relative flex flex-col md:flex-row gap-8 bg-white p-8 shadow-sm border border-brand-rose group hover:shadow-xl transition-all duration-500">
+                          {isAdmin && (
+                            <button 
+                              onClick={() => handleDeleteService(service.id)}
+                              className="absolute -top-3 -right-3 bg-white text-brand-rose border border-brand-rose p-2 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity z-10"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          )}
+                          <div className="relative w-full md:w-48 aspect-square flex-shrink-0 overflow-hidden">
+                            <EditableImage 
+                              collectionName="services"
+                              docId={service.id}
+                              fieldName="imageURL"
+                              fallbackUrl={service.image || service.imageURL || ""}
+                              alt={service.title} 
+                              fill 
+                              className="object-cover transition-transform duration-700 group-hover:scale-105"
+                            />
+                          </div>
+                          <div className="flex-1 flex flex-col justify-between">
+                            <div>
+                              <div className="flex flex-col mb-4">
+                                <EditableText 
+                                  collectionName="services"
+                                  docId={service.id}
+                                  fieldName="title"
+                                  fallbackValue={service.title}
+                                  tag="h3"
+                                  className="text-2xl font-headline text-brand-navy"
+                                />
+                                <EditableText 
+                                  collectionName="services"
+                                  docId={service.id}
+                                  fieldName="price"
+                                  fallbackValue={service.price}
+                                  tag="span"
+                                  className="text-[10px] uppercase tracking-widest font-bold text-brand-gold mt-1"
+                                />
+                              </div>
+                              <EditableText 
+                                collectionName="services"
+                                docId={service.id}
+                                fieldName="description"
+                                fallbackValue={service.description}
+                                tag="p"
+                                multiline
+                                className="text-sm text-muted-foreground leading-relaxed mb-6"
+                              />
+                              <ul className="space-y-2 mb-8">
+                                {(service.benefits || []).map((benefit: string, i: number) => (
+                                  <li key={i} className="flex items-center text-[10px] uppercase tracking-widest font-bold text-brand-rose/80">
+                                    <Check className="w-3 h-3 mr-2 text-brand-gold" /> {benefit}
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                            <BookingButton size="sm" label="Book This Treatment" className="w-full md:w-auto self-start" />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="text-center py-12 border-2 border-dashed border-brand-gold/10 text-muted-foreground italic text-sm">
+                      No treatments currently listed in this category.
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
 
         <div className="mt-32 p-16 bg-brand-navy text-white text-center rounded-none relative overflow-hidden">
           <div className="absolute top-0 right-0 p-12 opacity-10">
