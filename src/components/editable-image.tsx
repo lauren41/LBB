@@ -18,7 +18,7 @@ import {
   DialogFooter,
 } from '@/components/ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Pencil, Loader2, Upload, Link as LinkIcon, Image as ImageIcon } from 'lucide-react';
+import { Pencil, Loader2, Upload, Link as LinkIcon, Image as ImageIcon, Trash2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface EditableImageProps extends Omit<ImageProps, 'src'> {
@@ -53,9 +53,12 @@ export function EditableImage({
 
   const { data: remoteData } = useDoc(docRef);
   
-  // Robust check for currentUrl to prevent empty string error
-  const rawUrl = remoteData?.[fieldName] || fallbackUrl;
-  const currentUrl = (typeof rawUrl === 'string' && rawUrl.trim() !== '') ? rawUrl : null;
+  // If the field is explicitly set to null in Firestore, it means the user chose "None"
+  const isExplicitlyNone = remoteData && fieldName in remoteData && remoteData[fieldName] === null;
+  
+  const currentUrl = isExplicitlyNone 
+    ? null 
+    : (remoteData?.[fieldName] || fallbackUrl || null);
 
   const handleSaveUrl = async () => {
     if (!db || !docRef || !newUrl) return;
@@ -89,6 +92,21 @@ export function EditableImage({
     }
   };
 
+  const handleClearImage = async () => {
+    if (!db || !docRef) return;
+    if (!window.confirm("Are you sure you want to remove this image?")) return;
+    setIsSaving(true);
+    try {
+      // Set to null to indicate "No Image" (overriding fallback)
+      await setDoc(docRef, { [fieldName]: null }, { merge: true });
+      setIsOpen(false);
+    } catch (error) {
+      console.error('Error clearing image:', error);
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       setUploadFile(e.target.files[0]);
@@ -110,7 +128,7 @@ export function EditableImage({
           className
         )}>
           <ImageIcon className="w-6 h-6 mb-2 opacity-20" />
-          <span className="text-[10px] uppercase tracking-widest font-bold opacity-30">Image Not Set</span>
+          <span className="text-[10px] uppercase tracking-widest font-bold opacity-30">No Image</span>
         </div>
       )}
       
@@ -186,9 +204,20 @@ export function EditableImage({
                 </TabsContent>
               </Tabs>
               
-              <DialogFooter className="mt-4 pt-4 border-t border-brand-gold/10">
+              <div className="mt-8 pt-4 border-t border-brand-gold/10">
+                <Button 
+                  onClick={handleClearImage} 
+                  variant="outline"
+                  disabled={isSaving}
+                  className="w-full border-brand-rose text-brand-rose hover:bg-brand-rose/10 rounded-none uppercase tracking-widest text-[10px]"
+                >
+                  <Trash2 className="w-3.5 h-3.5 mr-2" /> Remove Image (Set to None)
+                </Button>
+              </div>
+
+              <DialogFooter className="mt-4 pt-2">
                 <p className="text-[9px] text-center text-muted-foreground italic w-full">
-                  Changes will be applied instantly to this specific document field.
+                  Setting to 'None' will hide the image even if a default is available.
                 </p>
               </DialogFooter>
             </DialogContent>

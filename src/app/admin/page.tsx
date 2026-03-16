@@ -357,6 +357,7 @@ export default function AdminPage() {
                               <Upload className="w-4 h-4" />
                               <p className="text-[10px] uppercase tracking-widest font-bold">Click to Change Hero Image</p>
                             </div>
+                            <p className="text-[9px] text-muted-foreground italic">Tip: Use "Remove Image" in the dialog to set to None.</p>
                           </div>
                         </div>
                       </div>
