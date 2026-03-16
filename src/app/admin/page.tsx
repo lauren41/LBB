@@ -17,6 +17,16 @@ import {
   Upload, GripVertical, CheckCircle2, LayoutGrid, Layers
 } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { 
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { toast } from '@/hooks/use-toast';
 import { doc, setDoc, collection, writeBatch, deleteDoc } from 'firebase/firestore';
 import { addDocumentNonBlocking, deleteDocumentNonBlocking } from '@/firebase/non-blocking-updates';
@@ -82,16 +92,16 @@ function SortableItem({ id, item, colName, onDelete }: SortableItemProps) {
       )}
     >
       <div className="flex items-center gap-4 flex-1 min-w-0">
-        <button {...attributes} {...listeners} className="cursor-grab active:cursor-grabbing p-2 text-muted-foreground hover:text-brand-gold transition-colors">
+        <div {...attributes} {...listeners} className="cursor-grab active:cursor-grabbing p-2 text-muted-foreground hover:text-brand-gold transition-colors">
           <GripVertical className="w-5 h-5" />
-        </button>
+        </div>
         <div className="relative w-14 h-14 bg-brand-cream border border-brand-rose/20 shrink-0 overflow-hidden">
            <Image 
              src={displayImage} 
              alt="" fill className="object-cover" 
            />
         </div>
-        <div className="min-w-0">
+        <div className="min-w-0 ml-2">
           <p className="font-headline text-base leading-tight truncate text-brand-navy">{displayTitle}</p>
           <p className="text-[9px] uppercase tracking-[0.2em] text-brand-rose font-bold truncate mt-1">
             {displaySubtitle}
@@ -110,9 +120,15 @@ export default function AdminPage() {
   const db = useFirestore();
   const { user, isUserLoading: isAuthLoading } = useUser();
   const { isAdmin, isLoading: isAdminLoading } = useIsAdmin();
+  
   const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [isSeeding, setIsSeeding] = useState(false);
+  
+  // AlertDialog States
+  const [seedDialogOpen, setSeedDialogOpen] = useState(false);
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [itemToDelete, setItemToDelete] = useState<{col: string, id: string, title: string} | null>(null);
 
   // Data Fetching
   const configRef = useMemoFirebase(() => db ? doc(db, 'siteConfiguration', 'singleton') : null, [db]);
@@ -213,18 +229,27 @@ export default function AdminPage() {
     }
   };
 
-  const handleDelete = (colName: string, id: string, title: string) => {
-    if (!db || !window.confirm(`Are you sure you want to delete "${title}"?`)) return;
-    deleteDocumentNonBlocking(doc(db, colName, id));
-    toast({ title: "Item deleted", description: `"${title}" has been removed.` });
+  const confirmDelete = (colName: string, id: string, title: string) => {
+    setItemToDelete({ col: colName, id, title });
+    setDeleteDialogOpen(true);
+  };
+
+  const handleDelete = () => {
+    if (!db || !itemToDelete) return;
+    deleteDocumentNonBlocking(doc(db, itemToDelete.col, itemToDelete.id));
+    toast({ title: "Item deleted", description: `"${itemToDelete.title}" has been removed.` });
+    setDeleteDialogOpen(false);
+    setItemToDelete(null);
   };
 
   const handleSeedData = async () => {
-    if (!db || !window.confirm("This will overwrite existing live content with the default clinical data. Continue?")) return;
+    if (!db) return;
     setIsSeeding(true);
+    setSeedDialogOpen(false);
     try {
       const batch = writeBatch(db);
 
+      // Seed Site Configuration
       batch.set(doc(db, 'siteConfiguration', 'singleton'), {
         companyName: 'Lauren Bays Beauty',
         heroTitle: 'An elevated approach to clinical beauty, where every treatment plan is individually curated to achieve natural results.',
@@ -235,12 +260,14 @@ export default function AdminPage() {
         mangomintCompanyId: '470523'
       }, { merge: true });
 
+      // Seed Categories
       const catNames = Array.from(new Set(staticServices.map(s => s.category)));
       for (const [idx, name] of catNames.entries()) {
         const catId = name.toLowerCase().replace(/\s+/g, '-');
         batch.set(doc(db, 'categories', catId), { name, displayOrder: idx, type: 'service' }, { merge: true });
       }
 
+      // Seed Services
       for (const [idx, s] of staticServices.entries()) {
         batch.set(doc(db, 'services', s.id), {
           title: s.title,
@@ -253,6 +280,7 @@ export default function AdminPage() {
         }, { merge: true });
       }
 
+      // Seed Providers
       for (const [idx, p] of staticProviders.entries()) {
         batch.set(doc(db, 'providers', p.id), {
           name: p.name,
@@ -263,6 +291,7 @@ export default function AdminPage() {
         }, { merge: true });
       }
 
+      // Seed Products
       for (const [idx, pr] of staticProducts.entries()) {
         batch.set(doc(db, 'products', pr.id), {
           name: pr.name,
@@ -272,6 +301,7 @@ export default function AdminPage() {
         }, { merge: true });
       }
 
+      // Seed Gallery
       for (const [idx, g] of staticGallery.entries()) {
         batch.set(doc(db, 'galleryItems', g.id), {
           title: g.title,
@@ -359,7 +389,7 @@ export default function AdminPage() {
               <TabsTrigger value="products" className="rounded-none py-3 data-[state=active]:bg-brand-gold data-[state=active]:text-white uppercase tracking-widest text-[9px] font-bold">
                 Products
               </TabsTrigger>
-              <TabsTrigger value="gallery" className="rounded-none py-3 data-[state=active]:bg-brand-gold data-[state=active]:text-white uppercase tracking-widest text-[9px] font-bold">
+              <TabsTrigger value="galleryItems" className="rounded-none py-3 data-[state=active]:bg-brand-gold data-[state=active]:text-white uppercase tracking-widest text-[9px] font-bold">
                 Gallery
               </TabsTrigger>
             </TabsList>
@@ -394,7 +424,7 @@ export default function AdminPage() {
                   </CardHeader>
                   <CardContent className="space-y-6">
                     <Button 
-                      onClick={handleSeedData} 
+                      onClick={() => setSeedDialogOpen(true)} 
                       disabled={isSeeding}
                       className="w-full bg-brand-gold hover:bg-white hover:text-brand-navy rounded-none uppercase tracking-[0.2em] text-[10px] font-bold py-8 transition-all"
                     >
@@ -474,7 +504,7 @@ export default function AdminPage() {
                     <SortableContext items={sortedCategories.map(c => c.id)} strategy={verticalListSortingStrategy}>
                       <div className="space-y-2">
                         {sortedCategories.map(cat => (
-                          <SortableItem key={cat.id} id={cat.id} item={{ ...cat, title: cat.name }} colName="categories" onDelete={handleDelete} />
+                          <SortableItem key={cat.id} id={cat.id} item={{ ...cat, title: cat.name }} colName="categories" onDelete={confirmDelete} />
                         ))}
                       </div>
                     </SortableContext>
@@ -489,14 +519,13 @@ export default function AdminPage() {
               </Card>
             </TabsContent>
 
-            {/* Content Tabs (Services, Team, Products, Gallery) */}
             {[
               { id: 'services', label: 'Services', icon: Stethoscope, data: sortedServices },
               { id: 'providers', label: 'The Team', icon: Users, data: sortedProviders },
               { id: 'products', label: 'Products', icon: ShoppingBag, data: sortedProducts },
               { id: 'galleryItems', label: 'Gallery', icon: ImageIcon, data: sortedGallery }
             ].map((tab) => (
-              <TabsContent key={tab.id} value={tab.id === 'galleryItems' ? 'gallery' : tab.id}>
+              <TabsContent key={tab.id} value={tab.id}>
                 <Card className="border-brand-rose shadow-xl rounded-none">
                   <CardHeader>
                     <CardTitle className="text-2xl font-headline italic">{tab.label}</CardTitle>
@@ -507,7 +536,7 @@ export default function AdminPage() {
                       <SortableContext items={tab.data.map(i => i.id)} strategy={verticalListSortingStrategy}>
                         <div className="space-y-2">
                           {tab.data.map((item: any) => (
-                            <SortableItem key={item.id} id={item.id} item={item} colName={tab.id} onDelete={handleDelete} />
+                            <SortableItem key={item.id} id={item.id} item={item} colName={tab.id} onDelete={confirmDelete} />
                           ))}
                         </div>
                       </SortableContext>
@@ -523,6 +552,41 @@ export default function AdminPage() {
             ))}
           </Tabs>
         </div>
+
+        {/* Global Alert Dialogs */}
+        <AlertDialog open={seedDialogOpen} onOpenChange={setSeedDialogOpen}>
+          <AlertDialogContent className="bg-brand-cream border-brand-gold rounded-none">
+            <AlertDialogHeader>
+              <AlertDialogTitle className="font-headline italic text-2xl">Confirm Database Sync</AlertDialogTitle>
+              <AlertDialogDescription className="text-muted-foreground">
+                This will overwrite existing live content with the default clinical data. This action cannot be undone.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel className="rounded-none border-brand-navy">Cancel</AlertDialogCancel>
+              <AlertDialogAction onClick={handleSeedData} className="rounded-none bg-brand-gold text-white hover:bg-brand-navy">
+                Proceed with Sync
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+
+        <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+          <AlertDialogContent className="bg-brand-cream border-brand-gold rounded-none">
+            <AlertDialogHeader>
+              <AlertDialogTitle className="font-headline italic text-2xl">Remove Item?</AlertDialogTitle>
+              <AlertDialogDescription className="text-muted-foreground">
+                Are you sure you want to delete "{itemToDelete?.title}"? This will remove it from all clinical views.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel className="rounded-none border-brand-navy">Cancel</AlertDialogCancel>
+              <AlertDialogAction onClick={handleDelete} className="rounded-none bg-brand-rose text-white hover:bg-red-700">
+                Delete Permanently
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
       </div>
     );
   }
