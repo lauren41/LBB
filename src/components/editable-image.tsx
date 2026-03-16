@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -52,6 +53,7 @@ export function EditableImage({
 
   const { data: remoteData } = useDoc(docRef);
   
+  // Explicitly check for null (set to None) vs undefined (not yet in database)
   const isExplicitlyNone = remoteData && fieldName in remoteData && remoteData[fieldName] === null;
   
   const currentUrl = isExplicitlyNone 
@@ -94,6 +96,7 @@ export function EditableImage({
     if (!db || !docRef) return;
     setIsSaving(true);
     try {
+      // Set field to null to represent 'None'
       await setDoc(docRef, { [fieldName]: null }, { merge: true });
       setIsOpen(false);
     } catch (error) {
@@ -123,8 +126,12 @@ export function EditableImage({
           "flex flex-col items-center justify-center w-full h-full bg-brand-cream/50 border-2 border-dashed border-brand-gold/10 text-muted-foreground",
           className
         )}>
-          <ImageIcon className="w-6 h-6 mb-2 opacity-20" />
-          <span className="text-[10px] uppercase tracking-widest font-bold opacity-30">No Image</span>
+          {isAdmin ? (
+            <>
+              <ImageIcon className="w-6 h-6 mb-2 opacity-20" />
+              <span className="text-[10px] uppercase tracking-widest font-bold opacity-30">No Image (Set to None)</span>
+            </>
+          ) : null}
         </div>
       )}
       

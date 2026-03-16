@@ -37,13 +37,18 @@ export default function Home() {
   
   // Custom styling for hero
   const heroStyle = config?.heroFontSize ? { fontSize: config.heroFontSize } : {};
+  
+  // Horizontal alignment
   const heroAlignClass = config?.heroTextAlignment === 'left' ? 'text-left' : config?.heroTextAlignment === 'right' ? 'text-right' : 'text-center';
   const heroContainerClass = config?.heroTextAlignment === 'left' ? 'mr-auto ml-0' : config?.heroTextAlignment === 'right' ? 'ml-auto mr-0' : 'mx-auto';
+  
+  // Vertical alignment
+  const heroVerticalClass = config?.heroVerticalAlignment === 'top' ? 'justify-start pt-60' : config?.heroVerticalAlignment === 'bottom' ? 'justify-end pb-40' : 'justify-center';
 
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="relative min-h-[900px] pt-40 pb-24 flex flex-col items-center justify-center bg-brand-cream border-b border-brand-gold/10 overflow-hidden">
+      <section className={cn("relative min-h-[900px] flex flex-col bg-brand-cream border-b border-brand-gold/10 overflow-hidden", heroVerticalClass)}>
         {/* Hero Background Image - Only show if not explicitly null or if admin is editing */}
         {(config?.heroImageURL !== null || isAdmin) && (
           <div className="absolute inset-0 z-0">
@@ -59,7 +64,7 @@ export default function Home() {
           </div>
         )}
 
-        <div className={cn("container mx-auto px-6 relative z-10 mt-32", heroAlignClass)}>
+        <div className={cn("container mx-auto px-6 relative z-10", heroAlignClass)}>
           <div className={cn("max-w-4xl animate-fade-in space-y-12", heroContainerClass)}>
             <EditableText 
               collectionName="siteConfiguration"
@@ -74,31 +79,34 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="container mx-auto px-6 mt-32 max-w-5xl relative z-10">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
-            <div className="flex flex-col items-center group">
-              <div className="w-16 h-16 rounded-full bg-brand-rose/10 flex items-center justify-center mb-6 transition-transform group-hover:scale-110 duration-500">
-                <Sparkles className="w-6 h-6 text-brand-rose" />
+        {/* Feature Grid - Hidden if text is positioned at the bottom to avoid clutter */}
+        {config?.heroVerticalAlignment !== 'bottom' && (
+          <div className="container mx-auto px-6 mt-32 max-w-5xl relative z-10 pb-20">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+              <div className="flex flex-col items-center group">
+                <div className="w-16 h-16 rounded-full bg-brand-rose/10 flex items-center justify-center mb-6 transition-transform group-hover:scale-110 duration-500">
+                  <Sparkles className="w-6 h-6 text-brand-rose" />
+                </div>
+                <h3 className="font-headline text-xl mb-4 text-brand-navy">Luxury Experience</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed max-w-[250px] font-light">Every detail of your visit is curated to provide a serene, high-end environment.</p>
               </div>
-              <h3 className="font-headline text-xl mb-4 text-brand-navy">Luxury Experience</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed max-w-[250px] font-light">Every detail of your visit is curated to provide a serene, high-end environment.</p>
-            </div>
-            <div className="flex flex-col items-center group">
-              <div className="w-16 h-16 rounded-full bg-brand-gold/10 flex items-center justify-center mb-6 transition-transform group-hover:scale-110 duration-500">
-                <ShieldCheck className="w-6 h-6 text-brand-gold" />
+              <div className="flex flex-col items-center group">
+                <div className="w-16 h-16 rounded-full bg-brand-gold/10 flex items-center justify-center mb-6 transition-transform group-hover:scale-110 duration-500">
+                  <ShieldCheck className="w-6 h-6 text-brand-gold" />
+                </div>
+                <h3 className="font-headline text-xl mb-4 text-brand-navy">Clinical Excellence</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed max-w-[250px] font-light">Advanced medical-grade treatments administered by expert specialists.</p>
               </div>
-              <h3 className="font-headline text-xl mb-4 text-brand-navy">Clinical Excellence</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed max-w-[250px] font-light">Advanced medical-grade treatments administered by expert specialists.</p>
-            </div>
-            <div className="flex flex-col items-center group">
-              <div className="w-16 h-16 rounded-full bg-brand-taupe/10 flex items-center justify-center mb-6 transition-transform group-hover:scale-110 duration-500">
-                <Heart className="w-6 h-6 text-brand-taupe" />
+              <div className="flex flex-col items-center group">
+                <div className="w-16 h-16 rounded-full bg-brand-taupe/10 flex items-center justify-center mb-6 transition-transform group-hover:scale-110 duration-500">
+                  <Heart className="w-6 h-6 text-brand-taupe" />
+                </div>
+                <h3 className="font-headline text-xl mb-4 text-brand-navy">Curated Results</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed max-w-[250px] font-light">No two faces are alike. We customize every plan to honor your unique beauty.</p>
               </div>
-              <h3 className="font-headline text-xl mb-4 text-brand-navy">Curated Results</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed max-w-[250px] font-light">No two faces are alike. We customize every plan to honor your unique beauty.</p>
             </div>
           </div>
-        </div>
+        )}
       </section>
 
       {/* Meet Providers Section */}

@@ -264,7 +264,12 @@
         "heroTextAlignment": {
           "type": "string",
           "enum": ["left", "center", "right"],
-          "description": "Text alignment for the hero title."
+          "description": "Horizontal text alignment for the hero title."
+        },
+        "heroVerticalAlignment": {
+          "type": "string",
+          "enum": ["top", "center", "bottom"],
+          "description": "Vertical text alignment for the hero title."
         },
         "primaryColorHsl": {
           "type": "string"

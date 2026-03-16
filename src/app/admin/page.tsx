@@ -16,7 +16,7 @@ import {
   Settings, Tag, Trash2, Database,
   Stethoscope, Users, ShoppingBag, Image as ImageIcon,
   Upload, GripVertical, CheckCircle2, LayoutGrid, Layers,
-  Type, AlignLeft, AlignCenter, AlignRight
+  Type, AlignLeft, AlignCenter, AlignRight, MoveVertical
 } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { 
@@ -172,6 +172,7 @@ export default function AdminPage() {
     heroImageURL: '',
     heroFontSize: '',
     heroTextAlignment: 'center',
+    heroVerticalAlignment: 'center',
     primaryColorHsl: '',
     accentColorHsl: '',
     backgroundColorHsl: '',
@@ -189,6 +190,7 @@ export default function AdminPage() {
         heroImageURL: config.heroImageURL || '',
         heroFontSize: config.heroFontSize || '',
         heroTextAlignment: config.heroTextAlignment || 'center',
+        heroVerticalAlignment: config.heroVerticalAlignment || 'center',
         primaryColorHsl: config.primaryColorHsl || '45 70% 60%',
         accentColorHsl: config.accentColorHsl || '15 40% 65%',
         backgroundColorHsl: config.backgroundColorHsl || '45 10% 97%',
@@ -271,6 +273,7 @@ export default function AdminPage() {
         heroImageURL: 'https://picsum.photos/seed/spring-spa-serenity/1920/1080',
         heroFontSize: '4rem',
         heroTextAlignment: 'center',
+        heroVerticalAlignment: 'center',
         primaryColorHsl: '45 70% 60%',
         accentColorHsl: '15 40% 65%',
         backgroundColorHsl: '45 10% 97%',
@@ -511,7 +514,7 @@ export default function AdminPage() {
                           />
                         </div>
                         <div className="space-y-3">
-                          <Label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/60">Hero Alignment</Label>
+                          <Label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/60">Hero Horizontal</Label>
                           <RadioGroup 
                             value={formConfig.heroTextAlignment} 
                             onValueChange={(val) => setFormConfig({...formConfig, heroTextAlignment: val})}
@@ -528,6 +531,29 @@ export default function AdminPage() {
                             <div className="flex items-center space-x-2">
                               <RadioGroupItem value="right" id="align-right" className="border-brand-gold text-brand-gold" />
                               <Label htmlFor="align-right"><AlignRight className="w-4 h-4 text-brand-navy/60" /></Label>
+                            </div>
+                          </RadioGroup>
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-1 gap-6">
+                        <div className="space-y-3">
+                          <Label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/60">Hero Vertical</Label>
+                          <RadioGroup 
+                            value={formConfig.heroVerticalAlignment} 
+                            onValueChange={(val) => setFormConfig({...formConfig, heroVerticalAlignment: val})}
+                            className="flex gap-8 h-12 items-center"
+                          >
+                            <div className="flex items-center space-x-2">
+                              <RadioGroupItem value="top" id="v-top" className="border-brand-gold text-brand-gold" />
+                              <Label htmlFor="v-top" className="text-[10px] uppercase font-bold text-brand-navy/60">Top</Label>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <RadioGroupItem value="center" id="v-center" className="border-brand-gold text-brand-gold" />
+                              <Label htmlFor="v-center" className="text-[10px] uppercase font-bold text-brand-navy/60">Center</Label>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <RadioGroupItem value="bottom" id="v-bottom" className="border-brand-gold text-brand-gold" />
+                              <Label htmlFor="v-bottom" className="text-[10px] uppercase font-bold text-brand-navy/60">Bottom</Label>
                             </div>
                           </RadioGroup>
                         </div>
