@@ -3,7 +3,7 @@
 
 import { useState, useEffect } from 'react';
 import { useAuth, useUser, useFirestore, useDoc, useCollection, useMemoFirebase } from '@/firebase';
-import { signOut, GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
+import { signOut, GoogleAuthProvider, signInWithRedirect } from 'firebase/auth';
 import { useIsAdmin } from '@/hooks/use-is-admin';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
@@ -170,10 +170,10 @@ export default function AdminPage() {
     setError(null);
     const provider = new GoogleAuthProvider();
     try {
-      await signInWithPopup(auth, provider);
+      // Use signInWithRedirect for better compatibility in preview/iframe environments
+      await signInWithRedirect(auth, provider);
     } catch (err: any) {
       setError(err.message || 'Failed to sign in with Google.');
-    } finally {
       setIsLoggingIn(false);
     }
   };
@@ -240,7 +240,7 @@ export default function AdminPage() {
 
             <TabsContent value="overview">
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                <Card className="lg:col-span-2 border-brand-gold/20 shadow-xl rounded-none">
+                <Card className="lg:col-span-2 border-brand-rose shadow-xl rounded-none">
                   <CardHeader>
                     <CardTitle className="text-2xl font-headline italic">Management Overview</CardTitle>
                     <CardDescription>Quick links and status for your med spa content.</CardDescription>
@@ -265,7 +265,7 @@ export default function AdminPage() {
                   </CardContent>
                 </Card>
 
-                <Card className="border-brand-gold/20 shadow-xl rounded-none">
+                <Card className="border-brand-rose shadow-xl rounded-none">
                   <CardHeader>
                     <CardTitle className="text-xl font-headline italic">Data Utilities</CardTitle>
                     <CardDescription>Setup your initial environment.</CardDescription>
@@ -292,7 +292,7 @@ export default function AdminPage() {
             </TabsContent>
 
             <TabsContent value="settings">
-              <Card className="border-brand-gold/20 shadow-xl rounded-none">
+              <Card className="border-brand-rose shadow-xl rounded-none">
                 <CardHeader>
                   <CardTitle className="text-2xl font-headline italic">Global Configuration</CardTitle>
                   <CardDescription>Update your site-wide branding and integration settings.</CardDescription>
@@ -360,7 +360,7 @@ export default function AdminPage() {
             </TabsContent>
 
             <TabsContent value="categories">
-              <Card className="border-brand-gold/20 shadow-xl rounded-none">
+              <Card className="border-brand-rose shadow-xl rounded-none">
                 <CardHeader>
                   <CardTitle className="text-2xl font-headline italic">Treatment Categories</CardTitle>
                 </CardHeader>
@@ -390,7 +390,7 @@ export default function AdminPage() {
               const items = col === 'services' ? sortedServices : col === 'providers' ? sortedProviders : col === 'products' ? sortedProducts : sortedGallery;
               return (
                 <TabsContent key={col} value={col === 'galleryItems' ? 'gallery' : col}>
-                  <Card className="border-brand-gold/20 shadow-xl rounded-none">
+                  <Card className="border-brand-rose shadow-xl rounded-none">
                     <CardHeader className="flex flex-row items-center justify-between">
                       <div>
                         <CardTitle className="text-2xl font-headline italic capitalize">{col === 'galleryItems' ? 'Gallery Items' : col}</CardTitle>
@@ -449,7 +449,7 @@ export default function AdminPage() {
   return (
     <div className="min-h-screen pt-40 pb-20 bg-brand-cream/20 flex items-center justify-center">
       <div className="container mx-auto px-6 max-w-md">
-        <Card className="border-brand-gold/20 shadow-2xl rounded-none p-4">
+        <Card className="border-brand-rose shadow-2xl rounded-none p-4">
           <CardHeader className="text-center">
             <Lock className="w-10 h-10 text-brand-navy mx-auto mb-4" />
             <CardTitle className="text-2xl font-headline">Secure Access</CardTitle>
