@@ -59,7 +59,7 @@ export default function ProvidersPage() {
           {isAdmin && (
             <Button 
               onClick={handleAddProvider}
-              className="mt-8 bg-brand-navy text-white rounded-none uppercase tracking-widest text-xs py-6 px-10"
+              className="mt-8 bg-brand-navy text-white rounded-none uppercase tracking-widest text-xs py-6 px-10 h-auto"
             >
               <Plus className="w-4 h-4 mr-2" /> Add Team Member
             </Button>
@@ -72,35 +72,35 @@ export default function ProvidersPage() {
           </div>
         )}
 
-        <div className="space-y-32">
+        <div className="space-y-32 max-w-7xl mx-auto">
           {displayProviders.map((provider, index) => (
             <div 
               key={provider.id} 
               className={cn(
-                "flex flex-col lg:flex-row gap-16 items-center group relative",
+                "flex flex-col lg:flex-row gap-12 lg:gap-20 items-center group relative p-8 bg-white border border-brand-rose/10 shadow-sm",
                 index % 2 === 1 ? "lg:flex-row-reverse" : ""
               )}
             >
               {isAdmin && (
-                <div className="absolute top-0 right-0 flex gap-4 z-20">
-                  <div className="bg-white border border-brand-gold p-2 flex items-center shadow-lg">
-                    <ArrowUp01 className="w-4 h-4 text-brand-gold mr-2" />
+                <div className="absolute top-0 left-0 right-0 bg-brand-gold/5 border-b border-brand-gold/10 p-3 flex items-center justify-between z-10">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] uppercase tracking-widest font-bold text-brand-gold">Display Order</span>
                     <Input 
                       type="number"
-                      className="w-16 h-8 text-xs p-1"
+                      className="w-16 h-8 text-xs rounded-none border-brand-gold/30"
                       value={provider.displayOrder || 0}
                       onChange={(e) => handleUpdateOrder(provider.id, e.target.value)}
                     />
                   </div>
                   <button 
                     onClick={() => handleDeleteProvider(provider.id)}
-                    className="bg-white text-brand-rose border border-brand-rose p-2 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity"
+                    className="text-brand-rose hover:bg-brand-rose/10 p-2 transition-colors"
                   >
-                    <Trash2 className="w-4 h-4" />
+                    <Trash2 className="w-5 h-5" />
                   </button>
                 </div>
               )}
-              <div className="relative w-full lg:w-2/5 aspect-[4/5] shadow-2xl overflow-hidden border border-brand-rose">
+              <div className="relative w-full lg:w-2/5 aspect-[4/5] shadow-2xl overflow-hidden border border-brand-rose mt-12 lg:mt-0">
                 <EditableImage 
                   collectionName="providers"
                   docId={provider.id}
@@ -112,7 +112,7 @@ export default function ProvidersPage() {
                 />
               </div>
               
-              <div className="flex-1 space-y-8">
+              <div className="flex-1 space-y-8 py-8">
                 <div>
                   <EditableText 
                     collectionName="providers"
@@ -120,7 +120,7 @@ export default function ProvidersPage() {
                     fieldName="name"
                     fallbackValue={provider.name}
                     tag="h2"
-                    className="text-5xl font-headline mb-2"
+                    className="text-4xl md:text-5xl font-headline mb-2 text-brand-navy"
                   />
                   <EditableText 
                     collectionName="providers"
@@ -143,7 +143,7 @@ export default function ProvidersPage() {
                 />
 
                 <div className="pt-8">
-                  <BookingButton label={`Book with ${provider.name.split(' ')[0]}`} />
+                  <BookingButton label={`Book with ${provider.name.split(' ')[0]}`} className="w-full sm:w-auto" />
                 </div>
               </div>
             </div>

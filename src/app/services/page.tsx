@@ -3,7 +3,7 @@
 
 import { services as staticServices } from "@/lib/data";
 import BookingButton from "@/components/booking-button";
-import { Check, Plus, Trash2, Loader2, ArrowUp01 } from "lucide-react";
+import { Plus, Trash2, Loader2, ArrowUp01 } from "lucide-react";
 import { EditableImage } from "@/components/editable-image";
 import { EditableText } from "@/components/editable-text";
 import { useFirestore, useCollection, useMemoFirebase } from "@/firebase";
@@ -100,7 +100,7 @@ export default function ServicesPage() {
                       <Button 
                         onClick={() => handleAddService(category)}
                         variant="outline" 
-                        className="rounded-full border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-white shrink-0"
+                        className="rounded-none border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-white shrink-0 uppercase tracking-widest text-[10px] font-bold h-12 px-6"
                       >
                         <Plus className="w-4 h-4 mr-2" /> Add {category}
                       </Button>
@@ -110,29 +110,30 @@ export default function ServicesPage() {
                   {servicesInCategory.length > 0 ? (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
                       {servicesInCategory.map((service) => (
-                        <div key={service.id} className="relative flex flex-col gap-8 bg-white p-8 shadow-sm border border-brand-rose group hover:shadow-xl transition-all duration-500 overflow-hidden">
+                        <div key={service.id} className="relative flex flex-col bg-white shadow-sm border border-brand-rose group hover:shadow-xl transition-all duration-500 overflow-hidden">
                           {isAdmin && (
-                            <div className="absolute top-4 right-4 flex gap-2 z-10">
-                              <div className="bg-white border border-brand-gold p-1 flex items-center shadow-lg">
-                                <ArrowUp01 className="w-3 h-3 text-brand-gold mr-1" />
+                            <div className="bg-brand-gold/5 border-b border-brand-gold/10 p-2 flex items-center justify-between z-10">
+                              <div className="flex items-center gap-2">
+                                <span className="text-[9px] uppercase tracking-widest font-bold text-brand-gold">Display Order</span>
                                 <Input 
                                   type="number"
-                                  className="w-12 h-6 text-[10px] p-1 border-none focus-visible:ring-0"
+                                  className="w-16 h-7 text-[10px] rounded-none border-brand-gold/30"
                                   value={service.displayOrder || 0}
                                   onChange={(e) => handleUpdateOrder(service.id, e.target.value)}
                                 />
                               </div>
                               <button 
                                 onClick={() => handleDeleteService(service.id)}
-                                className="bg-white text-brand-rose border border-brand-rose p-2 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity"
+                                className="text-brand-rose hover:bg-brand-rose/10 p-1.5 transition-colors"
+                                title="Delete Service"
                               >
                                 <Trash2 className="w-4 h-4" />
                               </button>
                             </div>
                           )}
                           
-                          <div className="flex flex-col lg:flex-row gap-8">
-                            <div className="relative w-full lg:w-48 aspect-square flex-shrink-0 overflow-hidden shadow-sm">
+                          <div className="p-8 flex flex-col lg:flex-row gap-8">
+                            <div className="relative w-full lg:w-48 aspect-square flex-shrink-0 overflow-hidden shadow-sm border border-brand-rose/10">
                               <EditableImage 
                                 collectionName="services"
                                 docId={service.id}
@@ -170,10 +171,10 @@ export default function ServicesPage() {
                                   fallbackValue={service.description}
                                   tag="p"
                                   multiline
-                                  className="text-sm text-muted-foreground leading-relaxed"
+                                  className="text-sm text-muted-foreground leading-relaxed font-light"
                                 />
                               </div>
-                              <div className="pt-4">
+                              <div className="pt-4 mt-auto">
                                 <BookingButton size="sm" label="Book This Treatment" className="w-full lg:w-auto" />
                               </div>
                             </div>
@@ -192,9 +193,9 @@ export default function ServicesPage() {
           </div>
         )}
 
-        <div className="mt-32 p-8 md:p-16 bg-brand-navy text-white text-center rounded-none relative overflow-hidden">
+        <div className="mt-32 p-8 md:p-16 bg-brand-navy text-white text-center rounded-none relative overflow-hidden border border-brand-gold/20">
           <div className="relative z-10 max-w-2xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-headline mb-6">Not sure which treatment is right for you?</h2>
+            <h2 className="text-3xl md:text-4xl font-headline mb-6 italic">Not sure which treatment is right for you?</h2>
             <p className="text-base md:text-lg opacity-80 mb-10 font-light leading-relaxed">
               Schedule an Initial Consultation to discuss your goals with our aesthetic specialists.
             </p>

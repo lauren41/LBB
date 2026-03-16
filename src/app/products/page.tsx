@@ -60,7 +60,7 @@ export default function ProductsPage() {
             <div className="mt-8">
               <Button 
                 onClick={handleAddProduct}
-                className="bg-brand-gold text-white rounded-none uppercase tracking-widest text-xs py-6 px-10"
+                className="bg-brand-gold text-white rounded-none uppercase tracking-widest text-xs py-6 px-10 h-auto"
               >
                 <Plus className="w-4 h-4 mr-2" /> Add Partner Brand
               </Button>
@@ -74,29 +74,29 @@ export default function ProductsPage() {
           </div>
         )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
           {displayProducts.map((line) => (
-            <div key={line.id} className="relative bg-white group overflow-hidden border border-brand-rose hover:shadow-2xl transition-all duration-500 flex flex-col h-full">
+            <div key={line.id} className="relative bg-white group overflow-hidden border border-brand-rose hover:shadow-2xl transition-all duration-500 flex flex-col h-full shadow-sm">
               {isAdmin && (
-                <div className="absolute top-4 right-4 flex gap-2 z-10">
-                  <div className="bg-white border border-brand-gold p-1 flex items-center shadow-lg">
-                    <ArrowUp01 className="w-3 h-3 text-brand-gold mr-1" />
+                <div className="bg-brand-gold/5 border-b border-brand-gold/10 p-2 flex items-center justify-between z-10">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[9px] uppercase tracking-widest font-bold text-brand-gold">Order</span>
                     <Input 
                       type="number"
-                      className="w-12 h-6 text-[10px] p-1 border-none focus-visible:ring-0"
+                      className="w-16 h-7 text-[10px] rounded-none border-brand-gold/30"
                       value={line.displayOrder || 0}
                       onChange={(e) => handleUpdateOrder(line.id, e.target.value)}
                     />
                   </div>
                   <button 
                     onClick={() => handleDeleteProduct(line.id)}
-                    className="bg-white text-brand-rose border border-brand-rose p-2 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity"
+                    className="text-brand-rose hover:bg-brand-rose/10 p-1.5 transition-colors"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
                 </div>
               )}
-              <div className="relative aspect-square overflow-hidden bg-brand-cream p-12 shrink-0">
+              <div className="relative aspect-square overflow-hidden bg-brand-cream/30 p-12 shrink-0 border-b border-brand-rose/10">
                 <EditableImage 
                   collectionName="products"
                   docId={line.id}
@@ -104,10 +104,10 @@ export default function ProductsPage() {
                   fallbackUrl={line.image || line.imageURL || ""}
                   alt={line.name} 
                   fill 
-                  className="object-contain p-4 md:p-12 group-hover:scale-105 transition-transform duration-700"
+                  className="object-contain p-4 md:p-12 transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
-              <div className="p-6 md:p-10 text-center flex flex-col flex-grow">
+              <div className="p-8 text-center flex flex-col flex-grow">
                 <span className="text-[10px] uppercase tracking-[0.3em] text-brand-rose font-medium block mb-3">Partner Brand</span>
                 <EditableText 
                   collectionName="products"
@@ -115,7 +115,7 @@ export default function ProductsPage() {
                   fieldName="name"
                   fallbackValue={line.name}
                   tag="h3"
-                  className="text-2xl font-headline mb-4"
+                  className="text-2xl font-headline mb-4 text-brand-navy"
                 />
                 <div className="flex-grow mb-8">
                   <EditableText 

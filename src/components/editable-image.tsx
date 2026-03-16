@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -51,7 +52,10 @@ export function EditableImage({
   }, [db, collectionName, docId]);
 
   const { data: remoteData } = useDoc(docRef);
-  const currentUrl = remoteData?.[fieldName] || fallbackUrl;
+  
+  // Robust check for currentUrl to prevent empty string error
+  const rawUrl = remoteData?.[fieldName] || fallbackUrl;
+  const currentUrl = (typeof rawUrl === 'string' && rawUrl.trim() !== '') ? rawUrl : null;
 
   const handleSaveUrl = async () => {
     if (!db || !docRef || !newUrl) return;
@@ -92,7 +96,7 @@ export function EditableImage({
   };
 
   return (
-    <div className="relative group w-full h-full">
+    <div className="relative group w-full h-full min-h-[50px]">
       {currentUrl ? (
         <Image
           {...props}
@@ -118,17 +122,17 @@ export function EditableImage({
                 <Pencil className="w-3.5 h-3.5 text-brand-navy" />
               </Button>
             </DialogTrigger>
-            <DialogContent className="bg-brand-cream border-brand-gold sm:max-w-[425px]">
+            <DialogContent className="bg-brand-cream border-brand-gold sm:max-w-[425px] rounded-none">
               <DialogHeader>
                 <DialogTitle className="font-headline italic text-2xl">Manage Image</DialogTitle>
               </DialogHeader>
               
               <Tabs defaultValue="url" className="w-full mt-4">
-                <TabsList className="grid w-full grid-cols-2 rounded-none bg-brand-navy/5">
-                  <TabsTrigger value="url" className="rounded-none data-[state=active]:bg-brand-gold data-[state=active]:text-white">
+                <TabsList className="grid w-full grid-cols-2 rounded-none bg-brand-navy/5 p-1 h-auto">
+                  <TabsTrigger value="url" className="rounded-none data-[state=active]:bg-brand-gold data-[state=active]:text-white uppercase tracking-widest text-[10px] py-2">
                     <LinkIcon className="w-3 h-3 mr-2" /> URL
                   </TabsTrigger>
-                  <TabsTrigger value="upload" className="rounded-none data-[state=active]:bg-brand-gold data-[state=active]:text-white">
+                  <TabsTrigger value="upload" className="rounded-none data-[state=active]:bg-brand-gold data-[state=active]:text-white uppercase tracking-widest text-[10px] py-2">
                     <Upload className="w-3 h-3 mr-2" /> Upload
                   </TabsTrigger>
                 </TabsList>
@@ -162,9 +166,9 @@ export function EditableImage({
                     <p className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/60">Choose File</p>
                     <div className="flex items-center justify-center w-full">
                       <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-brand-gold/30 cursor-pointer hover:bg-brand-navy/5 transition-colors">
-                        <div className="flex flex-col items-center justify-center pt-5 pb-6">
+                        <div className="flex flex-col items-center justify-center pt-5 pb-6 text-center px-4">
                           <Upload className="w-8 h-8 mb-3 text-brand-gold" />
-                          <p className="text-[10px] uppercase tracking-widest font-bold text-brand-navy">
+                          <p className="text-[10px] uppercase tracking-widest font-bold text-brand-navy truncate max-w-full">
                             {uploadFile ? uploadFile.name : 'Select an image'}
                           </p>
                         </div>
