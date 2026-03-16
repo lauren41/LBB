@@ -3,7 +3,7 @@
 
 import { useState, useEffect } from 'react';
 import { useAuth, useUser, useFirestore, useDoc, useCollection, useMemoFirebase } from '@/firebase';
-import { signOut, GoogleAuthProvider, signInWithRedirect } from 'firebase/auth';
+import { signOut, GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 import { useIsAdmin } from '@/hooks/use-is-admin';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
@@ -170,10 +170,17 @@ export default function AdminPage() {
     setError(null);
     const provider = new GoogleAuthProvider();
     try {
-      // Use signInWithRedirect for better compatibility in preview/iframe environments
-      await signInWithRedirect(auth, provider);
+      // Use signInWithPopup for more immediate result and to prevent loops
+      await signInWithPopup(auth, provider);
     } catch (err: any) {
-      setError(err.message || 'Failed to sign in with Google.');
+      if (err.code === 'auth/popup-closed-by-user') {
+        setError('The login window was closed before finishing.');
+      } else if (err.code === 'auth/blocked-at-interaction') {
+        setError('The login popup was blocked by your browser.');
+      } else {
+        setError(err.message || 'Failed to sign in with Google.');
+      }
+    } finally {
       setIsLoggingIn(false);
     }
   };
@@ -275,7 +282,7 @@ export default function AdminPage() {
                       <Database className="h-4 w-4 text-brand-gold" />
                       <AlertTitle className="text-[10px] uppercase tracking-widest font-bold">Seed Database</AlertTitle>
                       <AlertDescription className="text-[11px] leading-relaxed">
-                        Don't want to start over? Push the default services and products into your database for easier management.
+                        Populate your live database with the medical-grade products and treatment defaults.
                       </AlertDescription>
                     </Alert>
                     <Button 
@@ -325,10 +332,6 @@ export default function AdminPage() {
                             </div>
                             <p className="text-[9px] text-muted-foreground italic">Preferred format: Transparent PNG or SVG</p>
                           </div>
-                        </div>
-                        <div className="space-y-2">
-                          <Label className="text-[10px] uppercase tracking-widest text-muted-foreground">Or Paste Direct Logo URL</Label>
-                          <Input value={formConfig.logoURL} onChange={(e) => setFormConfig({...formConfig, logoURL: e.target.value})} className="rounded-none border-brand-gold/20 h-8 text-xs" placeholder="https://..." />
                         </div>
                       </div>
                     </div>
