@@ -261,6 +261,10 @@
           "type": "string",
           "description": "Font size for the hero title (e.g., '64px' or '4rem')."
         },
+        "heroImageOpacity": {
+          "type": "number",
+          "description": "Opacity of the hero background image (0-100)."
+        },
         "heroTextAlignment": {
           "type": "string",
           "enum": ["left", "center", "right"],

@@ -45,6 +45,9 @@ export default function Home() {
   // Vertical alignment
   const heroVerticalClass = config?.heroVerticalAlignment === 'top' ? 'justify-start pt-60' : config?.heroVerticalAlignment === 'bottom' ? 'justify-end pb-40' : 'justify-center';
 
+  // Opacity handling (default to 0.4 if not set)
+  const heroOpacity = config?.heroImageOpacity !== undefined ? config.heroImageOpacity / 100 : 0.4;
+
   // Explicit check for "None" state (null or empty in database)
   const isHeroImageNone = config && 'heroImageURL' in config && (config.heroImageURL === null || config.heroImageURL === '');
 
@@ -54,7 +57,7 @@ export default function Home() {
       <section className={cn("relative min-h-[900px] flex flex-col bg-brand-cream border-b border-brand-gold/10 overflow-hidden", heroVerticalClass)}>
         {/* Hero Background Image - Only show if not explicitly null or empty */}
         {!isHeroImageNone && (
-          <div className="absolute inset-0 z-0">
+          <div className="absolute inset-0 z-0" style={{ opacity: heroOpacity }}>
             <EditableImage 
               collectionName="siteConfiguration"
               docId="singleton"
@@ -62,7 +65,7 @@ export default function Home() {
               fallbackUrl={heroImageFallback}
               alt="Hero Background"
               fill
-              className="object-cover opacity-40 brightness-[1.1]"
+              className="object-cover brightness-[1.1]"
             />
           </div>
         )}

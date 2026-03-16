@@ -11,14 +11,13 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { Slider } from '@/components/ui/slider';
 import { 
-  Lock, LogOut, Loader2, ShieldCheck, AlertCircle, Chrome, 
-  Settings, Tag, Trash2, Database,
+  Lock, LogOut, Loader2, Database,
   Stethoscope, Users, ShoppingBag, Image as ImageIcon,
-  Upload, GripVertical, CheckCircle2, LayoutGrid, Layers,
-  Type, AlignLeft, AlignCenter, AlignRight, MoveVertical
+  Trash2, GripVertical, CheckCircle2,
+  Type, AlignLeft, AlignCenter, AlignRight
 } from 'lucide-react';
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { 
   AlertDialog,
   AlertDialogAction,
@@ -30,7 +29,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { toast } from '@/hooks/use-toast';
-import { doc, setDoc, collection, writeBatch, deleteDoc } from 'firebase/firestore';
+import { doc, setDoc, collection, writeBatch } from 'firebase/firestore';
 import { addDocumentNonBlocking, deleteDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import Image from 'next/image';
 import { services as staticServices, providers as staticProviders, productLines as staticProducts, galleryItems as staticGallery } from '@/lib/data';
@@ -171,6 +170,7 @@ export default function AdminPage() {
     heroTitle: '',
     heroImageURL: '',
     heroFontSize: '',
+    heroImageOpacity: 40,
     heroTextAlignment: 'center',
     heroVerticalAlignment: 'center',
     primaryColorHsl: '',
@@ -187,9 +187,9 @@ export default function AdminPage() {
         companyName: config.companyName || 'Lauren Bays Beauty',
         logoURL: config.logoURL || '',
         heroTitle: config.heroTitle || '',
-        // Preserve null state to prevent fallback image flicker
         heroImageURL: config.heroImageURL === null ? null : (config.heroImageURL || ''),
         heroFontSize: config.heroFontSize || '',
+        heroImageOpacity: config.heroImageOpacity !== undefined ? config.heroImageOpacity : 40,
         heroTextAlignment: config.heroTextAlignment || 'center',
         heroVerticalAlignment: config.heroVerticalAlignment || 'center',
         primaryColorHsl: config.primaryColorHsl || '45 70% 60%',
@@ -273,6 +273,7 @@ export default function AdminPage() {
         heroTitle: 'An elevated approach to clinical beauty, where every treatment plan is individually curated to achieve natural results.',
         heroImageURL: 'https://picsum.photos/seed/spring-spa-serenity/1920/1080',
         heroFontSize: '4rem',
+        heroImageOpacity: 40,
         heroTextAlignment: 'center',
         heroVerticalAlignment: 'center',
         primaryColorHsl: '45 70% 60%',
@@ -492,6 +493,18 @@ export default function AdminPage() {
                           <p className="text-[9px] uppercase tracking-widest font-bold text-brand-gold">Set to 'None' for background color only</p>
                         </div>
                       </div>
+                      <div className="space-y-6">
+                        <div className="flex justify-between items-center">
+                          <Label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/60">Hero Image Opacity ({formConfig.heroImageOpacity}%)</Label>
+                        </div>
+                        <Slider 
+                          value={[formConfig.heroImageOpacity]} 
+                          onValueChange={(val) => setFormConfig({...formConfig, heroImageOpacity: val[0]})} 
+                          max={100} 
+                          step={1} 
+                          className="py-4"
+                        />
+                      </div>
                    </div>
                    <div className="space-y-8">
                       <div className="space-y-3">
@@ -692,7 +705,7 @@ export default function AdminPage() {
         </CardHeader>
         <CardContent>
           <Button onClick={handleGoogleLogin} disabled={isLoggingIn} className="w-full py-8 bg-brand-navy hover:bg-brand-gold text-white rounded-none flex gap-4 uppercase tracking-[0.2em] text-[10px] font-bold transition-all">
-             {isLoggingIn ? <Loader2 className="animate-spin" /> : <Chrome className="w-5 h-5" />}
+             {isLoggingIn ? <Loader2 className="animate-spin" /> : <Database className="w-5 h-5" />}
              Authenticate via Google
           </Button>
           <p className="text-[9px] text-center text-muted-foreground mt-8 uppercase tracking-widest font-bold">
