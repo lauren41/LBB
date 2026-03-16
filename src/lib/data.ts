@@ -135,37 +135,37 @@ export const productLines = [
     id: 'skinbetter',
     name: 'skinbetter Science',
     description: 'Award-winning clinical skincare featuring revolutionary technology designed to deliver visible results through a rigorous approach to skin science.',
-    image: PlaceHolderImages.find(img => img.id === 'brand-skinbetter')?.imageUrl
+    image: 'https://myhoustonsurgeons.com/wp-content/uploads/2023/10/skinbetter-products.webp'
   },
   {
     id: 'epicutis',
     name: 'Epicutis',
     description: 'Clean, medical-grade luxury skincare that uses patented ingredients to promote skin health and provide exceptional post-procedure recovery.',
-    image: PlaceHolderImages.find(img => img.id === 'brand-epicutis')?.imageUrl
+    image: 'https://facelogicupland.com/wp-content/uploads/2021/07/epicutis-2.jpg'
   },
   {
     id: 'hydrinity',
     name: 'Hydrinity',
     description: 'Accelerated skin science focusing on profound hydration and rejuvenation using high-performance injectable-grade hyaluronic acid.',
-    image: PlaceHolderImages.find(img => img.id === 'brand-hydrinity')?.imageUrl
+    image: 'https://www.dermacaredirect.com/media/catalog/category/Hydrinity_brand_2.jpg'
   },
   {
     id: 'revision',
     name: 'Revision Skincare',
     description: 'Professional-grade products formulated to provide visible results while maintaining long-term skin health through unique, clinically-proven ingredients.',
-    image: PlaceHolderImages.find(img => img.id === 'brand-revision')?.imageUrl
+    image: 'https://www.revitalizeuspa.com/wp-content/uploads/2022/07/Intellishade-Matte-3-1.jpg'
   },
   {
     id: 'obagi',
-    name: 'Obagi',
+    name: 'Obagi Medical Skincare',
     description: 'A global leader in skin health with a portfolio of products designed to minimize the appearance of premature skin aging and hyperpigmentation.',
-    image: PlaceHolderImages.find(img => img.id === 'brand-obagi')?.imageUrl
+    image: 'https://www.drmarkcraig.com/wp-content/uploads/2025/03/Accent_Skincare-Program-Featured-Image.jpg'
   },
   {
     id: 'plated',
-    name: 'Plated',
+    name: 'Plated Skin Science',
     description: 'Cutting-edge exosome technology designed to revitalize skin appearance and support natural renewal for a more youthful complexion.',
-    image: PlaceHolderImages.find(img => img.id === 'brand-plated')?.imageUrl
+    image: 'https://platedskinscience.com/cdn/shop/files/preview_images/f593fcd261c04ae0854dc7e796e40b88.thumbnail.0000000000_740x.jpg?v=1763149654'
   }
 ];
 
