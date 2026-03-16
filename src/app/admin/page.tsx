@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -9,11 +10,11 @@ import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Lock, LogOut, Loader2, ShieldCheck, AlertCircle, Copy, Chrome, Settings, Layout, Palette, Tag, Plus, Trash2 } from 'lucide-react';
+import { Lock, LogOut, Loader2, ShieldCheck, AlertCircle, Copy, Chrome, Settings, Layout, Palette, Tag, Plus, Trash2, ArrowUp01 } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { toast } from '@/hooks/use-toast';
 import { doc, setDoc, collection, deleteDoc } from 'firebase/firestore';
-import { addDocumentNonBlocking, deleteDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import { addDocumentNonBlocking, deleteDocumentNonBlocking, updateDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 
 export default function AdminPage() {
   const auth = useAuth();
@@ -42,6 +43,7 @@ export default function AdminPage() {
   const categoriesRef = useMemoFirebase(() => db ? collection(db, 'categories') : null, [db]);
   const { data: categories } = useCollection(categoriesRef);
   const [newCategoryName, setNewCategoryName] = useState('');
+  const [newCategoryOrder, setNewCategoryOrder] = useState('0');
 
   useEffect(() => {
     if (config) {
@@ -80,11 +82,22 @@ export default function AdminPage() {
     addDocumentNonBlocking(categoriesRef, {
       name: newCategoryName.trim(),
       type: 'service', // Default type
+      displayOrder: parseInt(newCategoryOrder) || 0,
     });
     setNewCategoryName('');
+    setNewCategoryOrder('0');
     toast({
       title: "Category added",
       description: `${newCategoryName} has been created.`,
+    });
+  };
+
+  const handleUpdateCategoryOrder = (id: string, order: string) => {
+    if (!db) return;
+    const numericOrder = parseInt(order);
+    if (isNaN(numericOrder)) return;
+    updateDocumentNonBlocking(doc(db, 'categories', id), {
+      displayOrder: numericOrder,
     });
   };
 
@@ -133,6 +146,8 @@ export default function AdminPage() {
   }
 
   if (user && isAdmin) {
+    const sortedCategories = [...(categories || [])].sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
+
     return (
       <div className="min-h-screen pt-40 pb-20 bg-brand-cream/20">
         <div className="container mx-auto px-6 max-w-4xl">
@@ -271,12 +286,12 @@ export default function AdminPage() {
               <Card className="border-brand-gold/20 shadow-xl rounded-none">
                 <CardHeader>
                   <CardTitle className="text-2xl font-headline italic">Treatment Categories</CardTitle>
-                  <CardDescription>Manage the sections that appear on your services and gallery pages.</CardDescription>
+                  <CardDescription>Manage the sections and their order on your services page.</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-8">
-                  <div className="flex gap-4">
+                  <div className="flex gap-4 items-end">
                     <div className="flex-1 space-y-2">
-                      <Label className="text-[10px] uppercase tracking-widest">New Category Name</Label>
+                      <Label className="text-[10px] uppercase tracking-widest">Category Name</Label>
                       <Input 
                         value={newCategoryName}
                         onChange={(e) => setNewCategoryName(e.target.value)}
@@ -284,20 +299,40 @@ export default function AdminPage() {
                         className="rounded-none border-brand-gold/30 focus-visible:ring-brand-gold"
                       />
                     </div>
+                    <div className="w-24 space-y-2">
+                      <Label className="text-[10px] uppercase tracking-widest">Order</Label>
+                      <Input 
+                        type="number"
+                        value={newCategoryOrder}
+                        onChange={(e) => setNewCategoryOrder(e.target.value)}
+                        className="rounded-none border-brand-gold/30 focus-visible:ring-brand-gold"
+                      />
+                    </div>
                     <Button 
                       onClick={handleAddCategory}
-                      className="mt-6 bg-brand-navy text-white rounded-none uppercase tracking-widest text-[10px] px-8"
+                      className="bg-brand-navy text-white rounded-none uppercase tracking-widest text-[10px] px-8 py-6"
                     >
-                      <Plus className="w-4 h-4 mr-2" /> Add Category
+                      <Plus className="w-4 h-4 mr-2" /> Add
                     </Button>
                   </div>
 
                   <div className="grid grid-cols-1 gap-4">
-                    {categories?.map((cat) => (
+                    {sortedCategories.map((cat) => (
                       <div key={cat.id} className="flex items-center justify-between p-4 bg-white border border-brand-gold/10 shadow-sm">
-                        <div className="flex items-center gap-3">
-                          <Tag className="w-4 h-4 text-brand-gold" />
-                          <span className="font-headline text-lg">{cat.name}</span>
+                        <div className="flex items-center gap-6">
+                          <div className="flex items-center gap-2">
+                            <ArrowUp01 className="w-4 h-4 text-brand-gold/60" />
+                            <Input 
+                              type="number"
+                              className="w-16 h-8 text-xs font-mono rounded-none border-brand-gold/20"
+                              value={cat.displayOrder || 0}
+                              onChange={(e) => handleUpdateCategoryOrder(cat.id, e.target.value)}
+                            />
+                          </div>
+                          <div className="flex items-center gap-3">
+                            <Tag className="w-4 h-4 text-brand-gold" />
+                            <span className="font-headline text-lg">{cat.name}</span>
+                          </div>
                         </div>
                         <Button 
                           onClick={() => handleDeleteCategory(cat.id)}
@@ -308,7 +343,7 @@ export default function AdminPage() {
                         </Button>
                       </div>
                     ))}
-                    {categories?.length === 0 && (
+                    {sortedCategories.length === 0 && (
                       <div className="text-center py-12 border-2 border-dashed border-brand-gold/10 text-muted-foreground italic text-sm">
                         No categories defined.
                       </div>
@@ -323,7 +358,7 @@ export default function AdminPage() {
     );
   }
 
-  // Auth/Not Admin UI (preserving existing)
+  // Auth/Not Admin UI
   if (user && !isAdmin) {
     return (
       <div className="min-h-screen pt-40 pb-20 bg-brand-cream/20 flex items-center justify-center">

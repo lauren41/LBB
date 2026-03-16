@@ -1,3 +1,4 @@
+
 'use client';
 
 import { services as staticServices } from "@/lib/data";
@@ -25,20 +26,20 @@ export default function ServicesPage() {
   // Use firestore data if available, otherwise fallback to static for initial view
   const displayServices = firestoreServices && firestoreServices.length > 0 ? firestoreServices : staticServices;
 
-  // Derive categories from both static data (initial) and dynamic firestore categories
+  // Combine categories
   const staticCategoryNames = Array.from(new Set(staticServices.map(s => s.category)));
-  const dynamicCategoryNames = firestoreCategories?.map(c => c.name) || [];
-  
-  // Combine and deduplicate
-  const allCategoryNames = Array.from(new Set([...dynamicCategoryNames, ...staticCategoryNames]));
+  const firestoreCategoryMap = new Map(firestoreCategories?.map(c => [c.name, c]) || []);
+  const allCategoryNames = Array.from(new Set([...firestoreCategoryMap.keys(), ...staticCategoryNames]));
 
-  // Sort categories - prioritize those present in Firestore
+  // Sort categories - based on Firestore displayOrder, then fallback to alpha
   const sortedCategories = allCategoryNames.sort((a, b) => {
-    const aIndex = dynamicCategoryNames.indexOf(a);
-    const bIndex = dynamicCategoryNames.indexOf(b);
-    if (aIndex !== -1 && bIndex !== -1) return aIndex - bIndex;
-    if (aIndex !== -1) return -1;
-    if (bIndex !== -1) return 1;
+    const catA = firestoreCategoryMap.get(a);
+    const catB = firestoreCategoryMap.get(b);
+    
+    const orderA = catA?.displayOrder ?? 999;
+    const orderB = catB?.displayOrder ?? 999;
+
+    if (orderA !== orderB) return orderA - orderB;
     return a.localeCompare(b);
   });
 

@@ -21,6 +21,10 @@
           "items": {
             "type": "string"
           }
+        },
+        "displayOrder": {
+          "type": "number",
+          "description": "Numerical value to control the display order of categories on the website."
         }
       },
       "required": [
@@ -97,7 +101,7 @@
           "description": "A short biographical description of the provider."
         },
         "specialties": {
-          "type": "array",
+          "array": "array",
           "description": "A list of specialties or areas of expertise for the provider.",
           "items": {
             "type": "string"
