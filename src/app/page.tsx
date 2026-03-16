@@ -45,12 +45,15 @@ export default function Home() {
   // Vertical alignment
   const heroVerticalClass = config?.heroVerticalAlignment === 'top' ? 'justify-start pt-60' : config?.heroVerticalAlignment === 'bottom' ? 'justify-end pb-40' : 'justify-center';
 
+  // Explicit check for "None" state
+  const isHeroImageNone = config && 'heroImageURL' in config && config.heroImageURL === null;
+
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
       <section className={cn("relative min-h-[900px] flex flex-col bg-brand-cream border-b border-brand-gold/10 overflow-hidden", heroVerticalClass)}>
         {/* Hero Background Image - Only show if not explicitly null or if admin is editing */}
-        {(config?.heroImageURL !== null || isAdmin) && (
+        {(!isHeroImageNone || isAdmin) && (
           <div className="absolute inset-0 z-0">
             <EditableImage 
               collectionName="siteConfiguration"
