@@ -1,0 +1,23 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    
+    /**
+     * Lauren Bays Beauty - Storage Security Rules
+     * 
+     * Strategy:
+     * 1. Public Read: All site assets (services, gallery, logos) are publicly readable.
+     * 2. Admin Write: Only authenticated users with an admin role in Firestore 
+     *    can upload or delete files.
+     */
+
+    match /site-uploads/{allPaths=**} {
+      // Allow public read access for marketing images
+      allow read: if true;
+      
+      // Allow writes only if the user is an admin in Firestore
+      allow write: if request.auth != null 
+        && firestore.exists(/databases/(default)/documents/roles_admin/$(request.auth.uid));
+    }
+  }
+}

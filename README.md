@@ -4,29 +4,28 @@
 ### Fixing CORS for Image Uploads
 If you encounter a CORS error when uploading images, you must set the CORS policy on your Firebase Storage bucket. 
 
-**1. Create a Bucket (If you haven't yet):**
-If you see a message saying your region "does not support no-cost Storage buckets", or encounter an "Unknown Error" in the console, try the following:
-- Use an **Incognito Window** to access the console.
-- If prompted for a location, try a different region (e.g., `us-east1` or `nam5`).
-- Go to the [Firebase Console](https://console.firebase.google.com/), select your project, and go to **Storage**.
-- Click **Get Started** or **Add Bucket** to create your storage instance.
-
-**2. Find your bucket name:**
-Once created, run this command in your terminal to see your actual bucket name:
+**1. Identify your bucket name:**
+Run this command in your terminal to see your actual bucket name:
 ```bash
 gsutil ls
 ```
+*(It usually looks like gs://your-project-id.firebasestorage.app)*
 
-**3. Apply the CORS policy:**
-Use the bucket name from the list above (it usually starts with `gs://`):
+**2. Apply the CORS policy:**
+Use the bucket name from the list above:
 ```bash
 gsutil cors set docs/storage-cors.json gs://YOUR_BUCKET_NAME_HERE
 ```
-*(Example: gsutil cors set docs/storage-cors.json gs://studio-5852694511-23224.firebasestorage.app)*
+
+### Fixing Permission Errors (Unauthorized)
+The `storage.rules` file is now included in your project. These rules ensure that only authorized administrators can upload clinical images. Ensure you are signed into the admin dashboard at `/admin` before attempting to upload.
 
 ### Admin Dashboard
 Access the management suite at `/admin`. From here, you can:
-- Sync the database with clinical default data.
-- Manage branding (Logo, Hero Image, Opacity, Alignment).
-- Reorder services, providers, products, and gallery items using drag-and-drop.
-- Set the Hero Image to "None" to show the background color instead.
+- **Sync Database:** Populate clinical defaults (Services, Products, Providers).
+- **Manage Branding:** Logo, Hero Image, Opacity, and Alignment.
+- **Content Ordering:** Drag-and-drop to reorder items across the site.
+- **Hero Image:** Set to "None" to show the background color instead.
+
+### Branding Note
+The Logo is configured to display your practice name (e.g., "Lauren Bays") on the second line and "Beauty" exclusively on the third line for a clean, clinical aesthetic.
