@@ -9,6 +9,7 @@ Run this command in your terminal to see your actual bucket name:
 ```bash
 gsutil ls
 ```
+*If this returns nothing, please go to the [Firebase Console](https://console.firebase.google.com/), select your project, go to **Storage**, and click **Get Started** to initialize your bucket.*
 
 **2. Apply the CORS policy:**
 Use the bucket name from the list above (it usually starts with `gs://`):

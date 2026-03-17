@@ -47,7 +47,7 @@ export default function Navbar() {
   };
 
   const fullCompanyName = config?.companyName || 'Lauren Bays Beauty';
-  // Strip "Beauty" from the second line if it exists
+  // Strip "Beauty" from the second line if it exists to ensure it only appears on the third line
   const displayName = fullCompanyName.replace(/beauty/gi, '').trim();
 
   return (
