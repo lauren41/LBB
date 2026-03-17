@@ -108,7 +108,7 @@ export const services = [
     price: '$50 (Credited)',
     description: 'A comprehensive skin analysis and treatment roadmap tailored to your unique aesthetic goals and concerns.',
     benefits: ['Expert Analysis', 'Customized Plan', 'Clinical Strategy'],
-    image: PlaceHolderImages.find(img => img.id === 'provider-1')?.imageUrl
+    image: null
   }
 ];
 

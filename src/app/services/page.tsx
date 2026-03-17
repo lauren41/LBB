@@ -1,8 +1,9 @@
+
 'use client';
 
 import { services as staticServices } from "@/lib/data";
 import BookingButton from "@/components/booking-button";
-import { Plus, Trash2, Loader2, ArrowUp01 } from "lucide-react";
+import { Plus, Trash2, Loader2, Image as ImageIcon } from "lucide-react";
 import { EditableImage } from "@/components/editable-image";
 import { EditableText } from "@/components/editable-text";
 import { useFirestore, useCollection, useMemoFirebase } from "@/firebase";
@@ -11,6 +12,7 @@ import { useIsAdmin } from "@/hooks/use-is-admin";
 import { addDocumentNonBlocking, deleteDocumentNonBlocking, updateDocumentNonBlocking } from "@/firebase/non-blocking-updates";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
 
 export default function ServicesPage() {
   const { isAdmin } = useIsAdmin();
@@ -108,78 +110,95 @@ export default function ServicesPage() {
 
                   {servicesInCategory.length > 0 ? (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-                      {servicesInCategory.map((service) => (
-                        <div key={service.id} className="relative flex flex-col bg-white shadow-sm border border-brand-rose group hover:shadow-xl transition-all duration-500 overflow-hidden">
-                          {isAdmin && (
-                            <div className="bg-brand-gold/5 border-b border-brand-gold/10 p-2 flex items-center justify-between z-10">
-                              <div className="flex items-center gap-2">
-                                <span className="text-[9px] uppercase tracking-widest font-bold text-brand-gold">Display Order</span>
-                                <Input 
-                                  type="number"
-                                  className="w-16 h-7 text-[10px] rounded-none border-brand-gold/30"
-                                  value={service.displayOrder || 0}
-                                  onChange={(e) => handleUpdateOrder(service.id, e.target.value)}
-                                />
-                              </div>
-                              <button 
-                                onClick={() => handleDeleteService(service.id)}
-                                className="text-brand-rose hover:bg-brand-rose/10 p-1.5 transition-colors"
-                                title="Delete Service"
-                              >
-                                <Trash2 className="w-4 h-4" />
-                              </button>
-                            </div>
-                          )}
-                          
-                          <div className="p-8 flex flex-col lg:flex-row gap-8">
-                            <div className="relative w-full lg:w-48 aspect-square flex-shrink-0 overflow-hidden shadow-sm border border-brand-rose/10">
-                              <EditableImage 
-                                collectionName="services"
-                                docId={service.id}
-                                fieldName="imageURL"
-                                fallbackUrl={service.image || service.imageURL || ""}
-                                alt={service.title} 
-                                fill 
-                                className="object-cover transition-transform duration-700 group-hover:scale-105"
-                              />
-                            </div>
-                            <div className="flex-1 flex flex-col justify-between space-y-4">
-                              <div>
-                                <div className="flex flex-col mb-4">
-                                  <EditableText 
-                                    collectionName="services"
-                                    docId={service.id}
-                                    fieldName="title"
-                                    fallbackValue={service.title}
-                                    tag="h3"
-                                    className="text-2xl font-headline text-brand-navy"
-                                  />
-                                  <EditableText 
-                                    collectionName="services"
-                                    docId={service.id}
-                                    fieldName="price"
-                                    fallbackValue={service.price}
-                                    tag="span"
-                                    className="text-[10px] uppercase tracking-widest font-bold text-brand-gold mt-1"
+                      {servicesInCategory.map((service) => {
+                        const hasImage = service.image || service.imageURL;
+                        
+                        return (
+                          <div key={service.id} className="relative flex flex-col bg-white shadow-sm border border-brand-rose group hover:shadow-xl transition-all duration-500 overflow-hidden">
+                            {isAdmin && (
+                              <div className="bg-brand-gold/5 border-b border-brand-gold/10 p-2 flex items-center justify-between z-10">
+                                <div className="flex items-center gap-2">
+                                  <span className="text-[9px] uppercase tracking-widest font-bold text-brand-gold">Display Order</span>
+                                  <Input 
+                                    type="number"
+                                    className="w-16 h-7 text-[10px] rounded-none border-brand-gold/30"
+                                    value={service.displayOrder || 0}
+                                    onChange={(e) => handleUpdateOrder(service.id, e.target.value)}
                                   />
                                 </div>
-                                <EditableText 
-                                  collectionName="services"
-                                  docId={service.id}
-                                  fieldName="description"
-                                  fallbackValue={service.description}
-                                  tag="p"
-                                  multiline
-                                  className="text-sm text-muted-foreground leading-relaxed font-light"
-                                />
+                                <button 
+                                  onClick={() => handleDeleteService(service.id)}
+                                  className="text-brand-rose hover:bg-brand-rose/10 p-1.5 transition-colors"
+                                  title="Delete Service"
+                                >
+                                  <Trash2 className="w-4 h-4" />
+                                </button>
                               </div>
-                              <div className="pt-4 mt-auto">
-                                <BookingButton size="sm" label="Book This Treatment" className="w-full lg:w-auto" />
+                            )}
+                            
+                            <div className="p-8 flex flex-col lg:flex-row gap-8">
+                              {/* Only show the image container if there is an image, or if we are an admin and want to be able to click it to add one */}
+                              {(hasImage || isAdmin) && (
+                                <div className={cn(
+                                  "relative w-full lg:w-48 aspect-square flex-shrink-0 overflow-hidden shadow-sm border border-brand-rose/10",
+                                  !hasImage && isAdmin && "opacity-40 hover:opacity-100 transition-opacity"
+                                )}>
+                                  <EditableImage 
+                                    collectionName="services"
+                                    docId={service.id}
+                                    fieldName="imageURL"
+                                    fallbackUrl={service.image || service.imageURL || ""}
+                                    alt={service.title} 
+                                    fill 
+                                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                                  />
+                                  {!hasImage && isAdmin && (
+                                    <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                                      <ImageIcon className="w-6 h-6 text-brand-gold mb-1" />
+                                      <span className="text-[8px] uppercase tracking-widest font-bold text-brand-gold">Add Image</span>
+                                    </div>
+                                  )}
+                                </div>
+                              )}
+                              
+                              <div className="flex-1 flex flex-col justify-between space-y-4">
+                                <div>
+                                  <div className="flex flex-col mb-4">
+                                    <EditableText 
+                                      collectionName="services"
+                                      docId={service.id}
+                                      fieldName="title"
+                                      fallbackValue={service.title}
+                                      tag="h3"
+                                      className="text-2xl font-headline text-brand-navy"
+                                    />
+                                    <EditableText 
+                                      collectionName="services"
+                                      docId={service.id}
+                                      fieldName="price"
+                                      fallbackValue={service.price}
+                                      tag="span"
+                                      className="text-[10px] uppercase tracking-widest font-bold text-brand-gold mt-1"
+                                    />
+                                  </div>
+                                  <EditableText 
+                                    collectionName="services"
+                                    docId={service.id}
+                                    fieldName="description"
+                                    fallbackValue={service.description}
+                                    tag="p"
+                                    multiline
+                                    className="text-sm text-muted-foreground leading-relaxed font-light"
+                                  />
+                                </div>
+                                <div className="pt-4 mt-auto">
+                                  <BookingButton size="sm" label="Book This Treatment" className="w-full lg:w-auto" />
+                                </div>
                               </div>
                             </div>
                           </div>
-                        </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   ) : (
                     <div className="text-center py-12 border-2 border-dashed border-brand-gold/10 text-muted-foreground italic text-sm">
