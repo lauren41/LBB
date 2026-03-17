@@ -47,7 +47,7 @@ export default function Navbar() {
   };
 
   const fullCompanyName = config?.companyName || 'Lauren Bays Beauty';
-  // Robustly remove "Beauty" to prevent duplication
+  // Robustly remove "Beauty" to prevent duplication on the second line
   const displayName = fullCompanyName.replace(/\s*beauty\s*/gi, '').trim();
 
   return (
