@@ -2,8 +2,8 @@
 'use client';
 
 import { services as staticServices } from "@/lib/data";
-import BookingButton from "@/components/booking-button";
-import { Plus, Trash2, Loader2, Image as ImageIcon } from "lucide-react";
+import BookingButton from "@/components/button-booking";
+import { Plus, Trash2, Loader2, Image as ImageIcon, Camera } from "lucide-react";
 import { EditableImage } from "@/components/editable-image";
 import { EditableText } from "@/components/editable-text";
 import { useFirestore, useCollection, useMemoFirebase } from "@/firebase";
@@ -111,7 +111,7 @@ export default function ServicesPage() {
                   {servicesInCategory.length > 0 ? (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
                       {servicesInCategory.map((service) => {
-                        const hasImage = service.image || service.imageURL;
+                        const hasImage = !!(service.image || service.imageURL);
                         
                         return (
                           <div key={service.id} className="relative flex flex-col bg-white shadow-sm border border-brand-rose group hover:shadow-xl transition-all duration-500 overflow-hidden">
@@ -137,12 +137,9 @@ export default function ServicesPage() {
                             )}
                             
                             <div className="p-8 flex flex-col lg:flex-row gap-8">
-                              {/* Layout refinement: Only show container if there's an image. If admin and no image, show a subtle overlay toggle. */}
-                              {(hasImage || isAdmin) && (
-                                <div className={cn(
-                                  "relative w-full lg:w-48 aspect-square flex-shrink-0 overflow-hidden shadow-sm border border-brand-rose/10 transition-all duration-300",
-                                  !hasImage ? "hidden group-hover:block lg:w-32 opacity-0 group-hover:opacity-100" : "block"
-                                )}>
+                              {/* Image Layout: Only show the box if there is an image. Card resizes automatically. */}
+                              {hasImage && (
+                                <div className="relative w-full lg:w-48 aspect-square flex-shrink-0 overflow-hidden shadow-sm border border-brand-rose/10">
                                   <EditableImage 
                                     collectionName="services"
                                     docId={service.id}
@@ -152,12 +149,20 @@ export default function ServicesPage() {
                                     fill 
                                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                                   />
-                                  {!hasImage && isAdmin && (
-                                    <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none bg-white/40">
-                                      <ImageIcon className="w-6 h-6 text-brand-gold mb-1" />
-                                      <span className="text-[8px] uppercase tracking-widest font-bold text-brand-gold">Add Image</span>
-                                    </div>
-                                  )}
+                                </div>
+                              )}
+
+                              {/* Admin Overlay: If no image, show a small upload button that doesn't affect the main layout */}
+                              {!hasImage && isAdmin && (
+                                <div className="absolute top-12 right-8 z-20 opacity-0 group-hover:opacity-100 transition-opacity">
+                                   <EditableImage 
+                                      collectionName="services"
+                                      docId={service.id}
+                                      fieldName="imageURL"
+                                      fallbackUrl=""
+                                      alt="Add Image"
+                                      className="w-10 h-10 border-2 border-dashed border-brand-gold bg-white flex items-center justify-center cursor-pointer shadow-lg"
+                                   />
                                 </div>
                               )}
                               
