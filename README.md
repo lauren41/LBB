@@ -2,17 +2,20 @@
 # Lauren Bays Beauty - Management Instructions
 
 ### Fixing CORS for Image Uploads
-If you encounter a CORS error when uploading images in the Admin Dashboard, run the following command in your terminal. 
+If you encounter a CORS error when uploading images, you must set the CORS policy on your Firebase Storage bucket. 
 
-**Try this first:**
+**1. Find your bucket name:**
+Run this command in your terminal to see your actual bucket name:
 ```bash
-gsutil cors set docs/storage-cors.json gs://studio-5852694511-23224.firebasestorage.app
+gsutil ls
 ```
 
-**If that returns "Bucket not found", try the standard Firebase bucket name:**
+**2. Apply the CORS policy:**
+Use the bucket name from the list above (it usually starts with `gs://`):
 ```bash
-gsutil cors set docs/storage-cors.json gs://studio-5852694511-23224.appspot.com
+gsutil cors set docs/storage-cors.json gs://YOUR_BUCKET_NAME
 ```
+*(Example: gsutil cors set docs/storage-cors.json gs://studio-5852694511-23224.firebasestorage.app)*
 
 ### Admin Dashboard
 Access the management suite at `/admin`. From here, you can:
