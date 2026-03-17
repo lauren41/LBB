@@ -39,6 +39,15 @@ export const services = [
     image: PlaceHolderImages.find(img => img.id === 'service-lips')?.imageUrl
   },
   {
+    id: 'custom-brows',
+    category: 'Brows',
+    title: 'Custom Brow Design',
+    price: 'Starting at $550',
+    description: 'A bespoke brow shaping and design service tailored to your unique facial features. Includes precision mapping and custom color blending.',
+    benefits: ['Precision Mapping', 'Bespoke Shaping', 'Expert Color Match'],
+    image: PlaceHolderImages.find(img => img.id === 'gallery-ba-2')?.imageUrl
+  },
+  {
     id: 'ombre-brows',
     category: 'Brows',
     title: 'Ombre Powder Brows',
