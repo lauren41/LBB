@@ -2,16 +2,16 @@
 # Lauren Bays Beauty - Management Instructions
 
 ### Fixing CORS for Image Uploads
-To fix the "Blocked by CORS policy" error, you must apply the CORS policy to your verified bucket using the terminal.
-
-**Apply the CORS policy:**
-Run this specific command in your terminal:
+If you see a "Blocked by CORS policy" error, run this command in your terminal:
 ```bash
 gsutil cors set docs/storage-cors.json gs://studio-5852694511-23224.firebasestorage.app
 ```
 
 ### Fixing Permission Errors (Unauthorized)
-The `storage.rules` file has been updated to allow authenticated uploads to the `/site-uploads/` directory. Ensure you are signed into the admin dashboard at `/admin` before attempting to upload.
+If you see a "storage/unauthorized" error:
+1. **Apply Rules:** Ensure the `storage.rules` file has been saved. The system will automatically deploy them.
+2. **Verify Session:** Make sure you are signed into the admin dashboard at `/admin`. If the error persists, try signing out and signing back in to refresh your authentication token.
+3. **Bucket Creation:** Ensure the bucket `studio-5852694511-23224.firebasestorage.app` was created in the correct Firebase project.
 
 ### Admin Dashboard
 Access the management suite at `/admin`. From here, you can:
