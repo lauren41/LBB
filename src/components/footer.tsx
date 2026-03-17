@@ -16,8 +16,8 @@ export default function Footer() {
   const { data: config } = useDoc(configRef);
 
   const fullCompanyName = config?.companyName || 'Lauren Bays Beauty';
-  // Remove "Beauty" from the display line to avoid duplication on the third line
-  const displayName = fullCompanyName.replace(/\s*beauty\s*/gi, ' ').trim();
+  // Robustly remove "Beauty" to prevent duplication
+  const displayName = fullCompanyName.replace(/\s*beauty\s*/gi, '').trim();
 
   return (
     <footer className="bg-brand-navy text-brand-cream/80 py-24">

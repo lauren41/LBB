@@ -6,23 +6,56 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { CheckCircle2, Loader2, Mail, Bell, Sparkles } from "lucide-react";
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { useFirestore, useMemoFirebase } from "@/firebase";
+import { collection } from "firebase/firestore";
+import { addDocumentNonBlocking } from "@/firebase/non-blocking-updates";
+import { toast } from "@/hooks/use-toast";
 
 export default function StayConnectedPage() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const db = useFirestore();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const leadsRef = useMemoFirebase(() => {
+    if (!db) return null;
+    return collection(db, 'stayConnectedLeads');
+  }, [db]);
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!leadsRef) return;
+
     setLoading(true);
-    // Simulate API call
-    setTimeout(() => {
+    const formData = new FormData(e.currentTarget);
+    
+    const leadData = {
+      firstName: formData.get('firstName') as string,
+      lastName: formData.get('lastName') as string,
+      email: formData.get('email') as string,
+      phone: formData.get('phone') as string,
+      marketingConsent: formData.get('consent') === 'on',
+      submissionDateTime: new Date().toISOString(),
+    };
+
+    try {
+      addDocumentNonBlocking(leadsRef, leadData);
+      // We assume success for non-blocking updates for better UX
+      setTimeout(() => {
+        setLoading(false);
+        setSubmitted(true);
+      }, 800);
+    } catch (error) {
       setLoading(false);
-      setSubmitted(true);
-    }, 1500);
+      toast({
+        variant: "destructive",
+        title: "Submission Error",
+        description: "There was a problem joining the community. Please try again."
+      });
+    }
   };
 
   if (submitted) {
@@ -66,7 +99,7 @@ export default function StayConnectedPage() {
       <div className="flex-1 bg-brand-cream/30 pt-40 pb-20 px-6 md:px-20 flex flex-col justify-center">
         <div className="max-w-lg mx-auto lg:mx-0">
           <span className="text-brand-rose text-xs uppercase tracking-[0.3em] font-medium mb-6 block">Join Our Mailing List</span>
-          <h1 className="text-4xl md:text-5xl font-headline mb-8 leading-tight">Stay Connected With Lauren Bays Beauty</h1>
+          <h1 className="text-4xl md:text-5xl font-headline mb-8 leading-tight text-brand-navy">Stay Connected With Lauren Bays Beauty</h1>
           <p className="text-lg text-muted-foreground mb-12 font-light leading-relaxed">
             Be the first to hear about new treatments, skincare tips, events, and exclusive offers.
           </p>
@@ -75,26 +108,26 @@ export default function StayConnectedPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
                 <Label htmlFor="firstName" className="text-[10px] uppercase tracking-widest font-bold">First Name</Label>
-                <Input id="firstName" placeholder="Enter first name" required className="rounded-none border-brand-gold/20 focus-visible:ring-brand-gold py-6" />
+                <Input name="firstName" id="firstName" placeholder="Enter first name" required className="rounded-none border-brand-gold/20 focus-visible:ring-brand-gold py-6" />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="lastName" className="text-[10px] uppercase tracking-widest font-bold">Last Name</Label>
-                <Input id="lastName" placeholder="Enter last name" required className="rounded-none border-brand-gold/20 focus-visible:ring-brand-gold py-6" />
+                <Input name="lastName" id="lastName" placeholder="Enter last name" required className="rounded-none border-brand-gold/20 focus-visible:ring-brand-gold py-6" />
               </div>
             </div>
 
             <div className="space-y-2">
               <Label htmlFor="email" className="text-[10px] uppercase tracking-widest font-bold">Email Address</Label>
-              <Input id="email" type="email" placeholder="email@example.com" required className="rounded-none border-brand-gold/20 focus-visible:ring-brand-gold py-6" />
+              <Input name="email" id="email" type="email" placeholder="email@example.com" required className="rounded-none border-brand-gold/20 focus-visible:ring-brand-gold py-6" />
             </div>
 
             <div className="space-y-2">
               <Label htmlFor="phone" className="text-[10px] uppercase tracking-widest font-bold">Phone Number (Optional)</Label>
-              <Input id="phone" type="tel" placeholder="(555) 000-0000" className="rounded-none border-brand-gold/20 focus-visible:ring-brand-gold py-6" />
+              <Input name="phone" id="phone" type="tel" placeholder="(555) 000-0000" className="rounded-none border-brand-gold/20 focus-visible:ring-brand-gold py-6" />
             </div>
 
             <div className="flex items-start space-x-3 pt-4">
-              <Checkbox id="consent" className="mt-1 border-brand-gold/50 data-[state=checked]:bg-brand-gold rounded-none" />
+              <Checkbox name="consent" id="consent" className="mt-1 border-brand-gold/50 data-[state=checked]:bg-brand-gold rounded-none" />
               <Label htmlFor="consent" className="text-xs text-muted-foreground leading-relaxed cursor-pointer font-light">
                 I agree to receive marketing communications and stay updated on latest news and offers from Lauren Bays Beauty.
               </Label>

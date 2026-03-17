@@ -47,8 +47,8 @@ export default function Navbar() {
   };
 
   const fullCompanyName = config?.companyName || 'Lauren Bays Beauty';
-  // Remove "Beauty" from the display line to avoid duplication on the third line
-  const displayName = fullCompanyName.replace(/\s*beauty\s*/gi, ' ').trim();
+  // Robustly remove "Beauty" to prevent duplication
+  const displayName = fullCompanyName.replace(/\s*beauty\s*/gi, '').trim();
 
   return (
     <nav className={cn(
