@@ -6,17 +6,17 @@ service firebase.storage {
      * Lauren Bays Beauty - Storage Security Rules
      * 
      * Strategy:
-     * 1. Public Read: All site assets are publicly readable.
-     * 2. Authenticated Write: Any signed-in user can upload to site-uploads.
-     *    This is a simplified rule to ensure your clinical uploads work immediately.
+     * 1. Public Read: All clinical assets are publicly readable for marketing.
+     * 2. Authenticated Write: Any signed-in user can upload to the site-uploads directory.
+     *    This ensures your admin session can manage headshots and results.
      */
 
     match /site-uploads/{allPaths=**} {
-      // Allow public read access for all marketing assets
+      // Allow public read access for marketing and clinical display
       allow read: if true;
       
-      // Allow writes for any authenticated user.
-      // Note: This rule will be automatically deployed upon saving this file.
+      // Allow writes for any authenticated user session
+      // This is the standard rule for unblocking initial CMS uploads
       allow write: if request.auth != null;
     }
   }
