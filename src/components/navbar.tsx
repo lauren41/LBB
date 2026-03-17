@@ -47,8 +47,7 @@ export default function Navbar() {
   };
 
   const fullCompanyName = config?.companyName || 'Lauren Bays Beauty';
-  // Strip "Beauty" from the second line if it exists to ensure it only appears on the third line
-  // Uses a more robust regex to handle surrounding whitespace
+  // Remove "Beauty" from the second line to prevent duplication
   const displayName = fullCompanyName.replace(/\s*beauty\s*/gi, ' ').trim();
 
   return (
