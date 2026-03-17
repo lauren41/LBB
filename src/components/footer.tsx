@@ -17,7 +17,7 @@ export default function Footer() {
 
   const fullCompanyName = config?.companyName || 'Lauren Bays Beauty';
   // Strip "Beauty" from the second line if it exists to ensure it only appears on the third line
-  const displayName = fullCompanyName.replace(/beauty/gi, '').trim();
+  const displayName = fullCompanyName.replace(/\s*beauty\s*/gi, ' ').trim();
 
   return (
     <footer className="bg-brand-navy text-brand-cream/80 py-24">

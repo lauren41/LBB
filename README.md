@@ -14,7 +14,7 @@ gsutil ls
 **2. Apply the CORS policy:**
 Use the bucket name from the list above (it usually starts with `gs://`):
 ```bash
-gsutil cors set docs/storage-cors.json gs://YOUR_BUCKET_NAME
+gsutil cors set docs/storage-cors.json gs://lauren-bays-beauty.firebasestorage.app
 ```
 *(Example: gsutil cors set docs/storage-cors.json gs://studio-5852694511-23224.firebasestorage.app)*
 

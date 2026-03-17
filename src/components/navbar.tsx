@@ -48,7 +48,8 @@ export default function Navbar() {
 
   const fullCompanyName = config?.companyName || 'Lauren Bays Beauty';
   // Strip "Beauty" from the second line if it exists to ensure it only appears on the third line
-  const displayName = fullCompanyName.replace(/beauty/gi, '').trim();
+  // Uses a more robust regex to handle surrounding whitespace
+  const displayName = fullCompanyName.replace(/\s*beauty\s*/gi, ' ').trim();
 
   return (
     <nav className={cn(

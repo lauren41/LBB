@@ -23,7 +23,7 @@ export default function Home() {
   const { data: firestoreProviders } = useCollection(providersRef);
   const { data: firestoreServices } = useCollection(servicesRef);
   const { data: firestoreProducts } = useCollection(productsRef);
-  const { data: config } = useDoc(configRef);
+  const { data: config, isLoading: isConfigLoading } = useDoc(configRef);
 
   const displayProviders = (firestoreProviders && firestoreProviders.length > 0 ? firestoreProviders : staticProviders)
     .sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
@@ -49,7 +49,8 @@ export default function Home() {
   const heroOpacity = config?.heroImageOpacity !== undefined ? config.heroImageOpacity / 100 : 0.4;
 
   // Explicit check for "None" state (null or empty in database)
-  const isHeroImageNone = config && 'heroImageURL' in config && (config.heroImageURL === null || config.heroImageURL === '');
+  // If config is still loading, we don't assume "None" to prevent flickering
+  const isHeroImageNone = !isConfigLoading && config && 'heroImageURL' in config && (config.heroImageURL === null || config.heroImageURL === '');
 
   return (
     <div className="flex flex-col">
