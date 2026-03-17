@@ -1,9 +1,8 @@
-
 'use client';
 
 import { services as staticServices } from "@/lib/data";
-import BookingButton from "@/components/button-booking";
-import { Plus, Trash2, Loader2, Image as ImageIcon, Camera } from "lucide-react";
+import BookingButton from "@/components/booking-button";
+import { Plus, Trash2, Loader2, Image as ImageIcon } from "lucide-react";
 import { EditableImage } from "@/components/editable-image";
 import { EditableText } from "@/components/editable-text";
 import { useFirestore, useCollection, useMemoFirebase } from "@/firebase";
@@ -137,7 +136,6 @@ export default function ServicesPage() {
                             )}
                             
                             <div className="p-8 flex flex-col lg:flex-row gap-8">
-                              {/* Image Layout: Only show the box if there is an image. Card resizes automatically. */}
                               {hasImage && (
                                 <div className="relative w-full lg:w-48 aspect-square flex-shrink-0 overflow-hidden shadow-sm border border-brand-rose/10">
                                   <EditableImage 
@@ -152,7 +150,6 @@ export default function ServicesPage() {
                                 </div>
                               )}
 
-                              {/* Admin Overlay: If no image, show a small upload button that doesn't affect the main layout */}
                               {!hasImage && isAdmin && (
                                 <div className="absolute top-12 right-8 z-20 opacity-0 group-hover:opacity-100 transition-opacity">
                                    <EditableImage 
