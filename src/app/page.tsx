@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from "next/link";
@@ -52,14 +51,13 @@ export default function Home() {
   const isHeroImageNone = config && 'heroImageURL' in config && (config.heroImageURL === null || config.heroImageURL === '');
 
   // Render logic: Only show the hero background if we aren't loading, or if we have a valid URL.
-  // This prevents the "desk/keyboard" placeholder flicker while Firestore is connecting.
   const showHeroBackground = !isConfigLoading && !isHeroImageNone;
 
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
       <section className={cn("relative min-h-[900px] flex flex-col bg-brand-cream border-b border-brand-gold/10 overflow-hidden", heroVerticalClass)}>
-        {/* Hero Background Image - Only show if resolved and NOT set to None */}
+        {/* Hero Background Image */}
         {showHeroBackground && (
           <div className="absolute inset-0 z-0" style={{ opacity: heroOpacity }}>
             <EditableImage 
@@ -74,7 +72,7 @@ export default function Home() {
           </div>
         )}
         
-        {/* Admin context: show a ghost border if None is selected so they know where to click to re-add */}
+        {/* Admin context */}
         {isAdmin && isHeroImageNone && !isConfigLoading && (
           <div className="absolute inset-0 z-0 opacity-20 pointer-events-none">
              <div className="w-full h-full flex items-center justify-center border-4 border-dashed border-brand-gold/20">
@@ -191,49 +189,55 @@ export default function Home() {
             <h2 className="text-4xl md:text-6xl font-headline mb-8 leading-tight text-brand-navy">Curated Treatments</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-6xl mx-auto mb-16">
-            {displayServices.slice(0, 3).map((service) => (
-              <div key={service.id} className="group flex flex-col items-center text-center p-8 bg-brand-cream/30 border border-brand-rose hover:border-brand-rose/60 transition-all duration-500 hover:shadow-2xl">
-                <div className="relative w-full aspect-square mb-8 overflow-hidden shadow-lg">
-                  <EditableImage 
+            {displayServices.slice(0, 3).map((service) => {
+              const hasImage = service.imageURL !== null && (service.image || service.imageURL);
+              
+              return (
+                <div key={service.id} className="group flex flex-col items-center text-center p-8 bg-brand-cream/30 border border-brand-rose hover:border-brand-rose/60 transition-all duration-500 hover:shadow-2xl">
+                  {hasImage && (
+                    <div className="relative w-full aspect-square mb-8 overflow-hidden shadow-lg">
+                      <EditableImage 
+                        collectionName="services"
+                        docId={service.id}
+                        fieldName="imageURL"
+                        fallbackUrl={service.image || service.imageURL || ""}
+                        alt={service.title} 
+                        fill 
+                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                    </div>
+                  )}
+                  <EditableText 
                     collectionName="services"
                     docId={service.id}
-                    fieldName="imageURL"
-                    fallbackUrl={service.image || service.imageURL || ""}
-                    alt={service.title} 
-                    fill 
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    fieldName="title"
+                    fallbackValue={service.title}
+                    tag="h3"
+                    className="text-xl font-headline mb-2 text-brand-navy"
                   />
+                  <EditableText 
+                    collectionName="services"
+                    docId={service.id}
+                    fieldName="price"
+                    fallbackValue={service.price}
+                    tag="span"
+                    className="text-[10px] uppercase tracking-widest text-brand-gold font-bold mb-4"
+                  />
+                  <EditableText 
+                    collectionName="services"
+                    docId={service.id}
+                    fieldName="description"
+                    fallbackValue={service.description}
+                    tag="p"
+                    multiline
+                    className="text-sm text-muted-foreground mb-8 leading-relaxed line-clamp-2 font-light"
+                  />
+                  <Link href="/services" className="text-[10px] uppercase tracking-widest font-bold text-brand-rose hover:text-brand-navy flex items-center gap-2 transition-colors group-hover:translate-x-1">
+                    Explore Treatment <ArrowRight className="w-3 h-3" />
+                  </Link>
                 </div>
-                <EditableText 
-                  collectionName="services"
-                  docId={service.id}
-                  fieldName="title"
-                  fallbackValue={service.title}
-                  tag="h3"
-                  className="text-xl font-headline mb-2 text-brand-navy"
-                />
-                <EditableText 
-                  collectionName="services"
-                  docId={service.id}
-                  fieldName="price"
-                  fallbackValue={service.price}
-                  tag="span"
-                  className="text-[10px] uppercase tracking-widest text-brand-gold font-bold mb-4"
-                />
-                <EditableText 
-                  collectionName="services"
-                  docId={service.id}
-                  fieldName="description"
-                  fallbackValue={service.description}
-                  tag="p"
-                  multiline
-                  className="text-sm text-muted-foreground mb-8 leading-relaxed line-clamp-2 font-light"
-                />
-                <Link href="/services" className="text-[10px] uppercase tracking-widest font-bold text-brand-rose hover:text-brand-navy flex items-center gap-2 transition-colors group-hover:translate-x-1">
-                  Explore Treatment <ArrowRight className="w-3 h-3" />
-                </Link>
-              </div>
-            ))}
+              );
+            })}
           </div>
           <div className="text-center">
             <Link href="/services" className="inline-block px-12 py-5 border border-brand-navy text-brand-navy uppercase text-xs tracking-[0.2em] font-medium hover:bg-brand-navy hover:text-white transition-all">

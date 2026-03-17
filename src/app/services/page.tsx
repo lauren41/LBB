@@ -2,7 +2,7 @@
 
 import { services as staticServices } from "@/lib/data";
 import BookingButton from "@/components/booking-button";
-import { Plus, Trash2, Loader2, Image as ImageIcon } from "lucide-react";
+import { Plus, Trash2, Loader2 } from "lucide-react";
 import { EditableImage } from "@/components/editable-image";
 import { EditableText } from "@/components/editable-text";
 import { useFirestore, useCollection, useMemoFirebase } from "@/firebase";
@@ -11,7 +11,6 @@ import { useIsAdmin } from "@/hooks/use-is-admin";
 import { addDocumentNonBlocking, deleteDocumentNonBlocking, updateDocumentNonBlocking } from "@/firebase/non-blocking-updates";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { cn } from "@/lib/utils";
 
 export default function ServicesPage() {
   const { isAdmin } = useIsAdmin();
@@ -110,7 +109,7 @@ export default function ServicesPage() {
                   {servicesInCategory.length > 0 ? (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
                       {servicesInCategory.map((service) => {
-                        const hasImage = !!(service.image || service.imageURL);
+                        const hasImage = service.imageURL !== null && (service.image || service.imageURL);
                         
                         return (
                           <div key={service.id} className="relative flex flex-col bg-white shadow-sm border border-brand-rose group hover:shadow-xl transition-all duration-500 overflow-hidden">
@@ -147,19 +146,6 @@ export default function ServicesPage() {
                                     fill 
                                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                                   />
-                                </div>
-                              )}
-
-                              {!hasImage && isAdmin && (
-                                <div className="absolute top-12 right-8 z-20 opacity-0 group-hover:opacity-100 transition-opacity">
-                                   <EditableImage 
-                                      collectionName="services"
-                                      docId={service.id}
-                                      fieldName="imageURL"
-                                      fallbackUrl=""
-                                      alt="Add Image"
-                                      className="w-10 h-10 border-2 border-dashed border-brand-gold bg-white flex items-center justify-center cursor-pointer shadow-lg"
-                                   />
                                 </div>
                               )}
                               
