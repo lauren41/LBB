@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -45,7 +46,9 @@ export default function Navbar() {
     }
   };
 
-  const companyName = config?.companyName || 'Lauren Bays';
+  const fullCompanyName = config?.companyName || 'Lauren Bays Beauty';
+  // Strip "Beauty" from the second line if it exists
+  const displayName = fullCompanyName.replace(/beauty/gi, '').trim();
 
   return (
     <nav className={cn(
@@ -57,7 +60,7 @@ export default function Navbar() {
           <Link href="/" className="transition-transform duration-500 hover:scale-[1.02] flex items-center">
             {config?.logoURL ? (
               <div className="relative h-12 w-48">
-                <Image src={config.logoURL} alt={companyName} fill className="object-contain" />
+                <Image src={config.logoURL} alt={fullCompanyName} fill className="object-contain" />
               </div>
             ) : (
               <div className="flex flex-col items-center">
@@ -73,7 +76,7 @@ export default function Navbar() {
                     "font-headline tracking-[0.05em] uppercase leading-none text-brand-rose transition-all duration-500",
                     scrolled ? "text-lg md:text-xl" : "text-xl md:text-2xl"
                   )}>
-                    {companyName}
+                    {displayName}
                   </span>
                   <span className={cn(
                     "tracking-[0.4em] uppercase font-bold leading-none mt-1 text-brand-rose/60 transition-all duration-500",

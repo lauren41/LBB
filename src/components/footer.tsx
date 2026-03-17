@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from "next/link";
@@ -14,7 +15,9 @@ export default function Footer() {
   }, [db]);
   const { data: config } = useDoc(configRef);
 
-  const companyName = config?.companyName || 'Lauren Bays Beauty';
+  const fullCompanyName = config?.companyName || 'Lauren Bays Beauty';
+  // Strip "Beauty" from the second line if it exists
+  const displayName = fullCompanyName.replace(/beauty/gi, '').trim();
 
   return (
     <footer className="bg-brand-navy text-brand-cream/80 py-24">
@@ -23,7 +26,7 @@ export default function Footer() {
           <Link href="/" className="mb-10 transition-opacity hover:opacity-80">
             {config?.logoURL ? (
               <div className="relative h-20 w-64 brightness-0 invert opacity-80">
-                <Image src={config.logoURL} alt={companyName} fill className="object-contain" />
+                <Image src={config.logoURL} alt={fullCompanyName} fill className="object-contain" />
               </div>
             ) : (
               <div className="flex flex-col items-center">
@@ -32,7 +35,7 @@ export default function Footer() {
                   <span className="font-headline text-7xl md:text-8xl text-brand-rose leading-none -ml-2 md:-ml-3">B</span>
                 </div>
                 <div className="flex flex-col items-center">
-                  <span className="text-2xl font-headline tracking-widest uppercase leading-none text-brand-rose">{companyName}</span>
+                  <span className="text-2xl font-headline tracking-widest uppercase leading-none text-brand-rose">{displayName}</span>
                   <span className="text-[8px] tracking-[0.4em] uppercase text-brand-rose/60 leading-none mt-2">Beauty</span>
                 </div>
               </div>
@@ -67,7 +70,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-16 pt-8 flex flex-col md:flex-row justify-between items-center text-[10px] tracking-[0.3em] uppercase opacity-50 font-bold">
-          <p>&copy; {new Date().getFullYear()} {companyName}. All Rights Reserved.</p>
+          <p>&copy; {new Date().getFullYear()} {fullCompanyName}. All Rights Reserved.</p>
           <div className="flex space-x-8 mt-6 md:mt-0">
             <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
           </div>
