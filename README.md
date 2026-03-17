@@ -2,7 +2,7 @@
 # Lauren Bays Beauty - Management Instructions
 
 ### Fixing CORS for Image Uploads
-To fix the "Blocked by CORS policy" error when uploading images, you must apply the CORS policy to your bucket using the terminal.
+To fix the "Blocked by CORS policy" error, you must apply the CORS policy to your verified bucket using the terminal.
 
 **Apply the CORS policy:**
 Run this specific command in your terminal:
@@ -11,7 +11,7 @@ gsutil cors set docs/storage-cors.json gs://studio-5852694511-23224.firebasestor
 ```
 
 ### Fixing Permission Errors (Unauthorized)
-The `storage.rules` file is now included in your project. These rules ensure that only authorized administrators (users listed in the `roles_admin` Firestore collection) can upload clinical images. Ensure you are signed into the admin dashboard at `/admin` before attempting to upload.
+The `storage.rules` file has been updated to allow authenticated uploads to the `/site-uploads/` directory. Ensure you are signed into the admin dashboard at `/admin` before attempting to upload.
 
 ### Admin Dashboard
 Access the management suite at `/admin`. From here, you can:
