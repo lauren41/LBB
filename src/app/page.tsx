@@ -49,15 +49,18 @@ export default function Home() {
   const heroOpacity = config?.heroImageOpacity !== undefined ? config.heroImageOpacity / 100 : 0.4;
 
   // Explicit check for "None" state (null or empty in database)
-  // If config is still loading, we don't assume "None" to prevent flickering
-  const isHeroImageNone = !isConfigLoading && config && 'heroImageURL' in config && (config.heroImageURL === null || config.heroImageURL === '');
+  const isHeroImageNone = config && 'heroImageURL' in config && (config.heroImageURL === null || config.heroImageURL === '');
+
+  // Render logic: Only show the hero background if we aren't loading, or if we have a valid URL.
+  // This prevents the "desk/keyboard" placeholder flicker while Firestore is connecting.
+  const showHeroBackground = !isConfigLoading && !isHeroImageNone;
 
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
       <section className={cn("relative min-h-[900px] flex flex-col bg-brand-cream border-b border-brand-gold/10 overflow-hidden", heroVerticalClass)}>
-        {/* Hero Background Image - Only show if not explicitly null or empty */}
-        {!isHeroImageNone && (
+        {/* Hero Background Image - Only show if resolved and NOT set to None */}
+        {showHeroBackground && (
           <div className="absolute inset-0 z-0" style={{ opacity: heroOpacity }}>
             <EditableImage 
               collectionName="siteConfiguration"
@@ -71,19 +74,11 @@ export default function Home() {
           </div>
         )}
         
-        {/* If admin is viewing and it IS none, we still show the editable container so they can re-add it */}
-        {isAdmin && isHeroImageNone && (
+        {/* Admin context: show a ghost border if None is selected so they know where to click to re-add */}
+        {isAdmin && isHeroImageNone && !isConfigLoading && (
           <div className="absolute inset-0 z-0 opacity-20 pointer-events-none">
              <div className="w-full h-full flex items-center justify-center border-4 border-dashed border-brand-gold/20">
-                <EditableImage 
-                  collectionName="siteConfiguration"
-                  docId="singleton"
-                  fieldName="heroImageURL"
-                  fallbackUrl=""
-                  alt="Admin Placeholder"
-                  fill
-                  className="object-cover opacity-0"
-                />
+                <span className="text-[10px] uppercase tracking-widest font-bold text-brand-gold">Hero Image: None</span>
              </div>
           </div>
         )}
