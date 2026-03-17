@@ -31,7 +31,7 @@ export const services = [
   },
   {
     id: 'lip-blushing',
-    category: 'Lips & Brows',
+    category: 'Lips',
     title: 'Lip Blushing',
     price: 'Starting at $600',
     description: 'A semi-permanent cosmetic tattoo that enhances the natural color and shape of your lips, providing a soft, tinted appearance and defining the vermillion border.',
@@ -40,7 +40,7 @@ export const services = [
   },
   {
     id: 'ombre-brows',
-    category: 'Lips & Brows',
+    category: 'Brows',
     title: 'Ombre Powder Brows',
     price: 'Starting at $650',
     description: 'A semi-permanent brow technique that creates a soft, misty, powdered effect similar to wearing brow makeup. Ideal for all skin types.',
