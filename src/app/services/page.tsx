@@ -137,11 +137,11 @@ export default function ServicesPage() {
                             )}
                             
                             <div className="p-8 flex flex-col lg:flex-row gap-8">
-                              {/* Only show the image container if there is an image, or if we are an admin and want to be able to click it to add one */}
+                              {/* Layout refinement: Only show container if there's an image. If admin and no image, show a subtle overlay toggle. */}
                               {(hasImage || isAdmin) && (
                                 <div className={cn(
-                                  "relative w-full lg:w-48 aspect-square flex-shrink-0 overflow-hidden shadow-sm border border-brand-rose/10",
-                                  !hasImage && isAdmin && "opacity-40 hover:opacity-100 transition-opacity"
+                                  "relative w-full lg:w-48 aspect-square flex-shrink-0 overflow-hidden shadow-sm border border-brand-rose/10 transition-all duration-300",
+                                  !hasImage ? "hidden group-hover:block lg:w-32 opacity-0 group-hover:opacity-100" : "block"
                                 )}>
                                   <EditableImage 
                                     collectionName="services"
@@ -153,7 +153,7 @@ export default function ServicesPage() {
                                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                                   />
                                   {!hasImage && isAdmin && (
-                                    <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                                    <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none bg-white/40">
                                       <ImageIcon className="w-6 h-6 text-brand-gold mb-1" />
                                       <span className="text-[8px] uppercase tracking-widest font-bold text-brand-gold">Add Image</span>
                                     </div>
