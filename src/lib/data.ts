@@ -1,3 +1,4 @@
+
 import { PlaceHolderImages } from './placeholder-images';
 
 export const services = [
@@ -174,6 +175,12 @@ export const productLines = [
     name: 'Plated Skin Science',
     description: 'Cutting-edge exosome technology designed to revitalize skin appearance and support natural renewal for a more youthful complexion.',
     image: 'https://platedskinscience.com/cdn/shop/files/preview_images/f593fcd261c04ae0854dc7e796e40b88.thumbnail.0000000000_740x.jpg?v=1763149654'
+  },
+  {
+    id: 'anfisa',
+    name: 'ANFISA Skin',
+    description: 'Luxury botanical skincare featuring high-performance, plant-based formulations designed to nourish and transform the skin.',
+    image: PlaceHolderImages.find(img => img.id === 'brand-anfisa')?.imageUrl
   }
 ];
 
