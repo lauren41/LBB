@@ -146,6 +146,18 @@ export const productLines = [
     image: 'https://myhoustonsurgeons.com/wp-content/uploads/2023/10/skinbetter-products.webp'
   },
   {
+    id: 'jan-marini',
+    name: 'Jan Marini Skin Research',
+    description: 'Clinically-validated skincare solutions that transform the skin through a rigorous multi-step approach, targeting aging, redness, and texture with award-winning efficacy.',
+    image: 'https://picsum.photos/seed/jan-marini-skincare/800/800'
+  },
+  {
+    id: 'anfisa',
+    name: 'ANFISA Skin',
+    description: 'High-performance botanical skincare that bridges the gap between luxury wellness and clinical results, featuring nutrient-rich formulations designed to restore the skin\'s natural radiance.',
+    image: 'https://anfisa-skin.myprosandcons.com/wp-content/uploads/2023/07/Anfisa-Skin-Lilou-Regenerative-Balm-2.jpg'
+  },
+  {
     id: 'epicutis',
     name: 'Epicutis',
     description: 'Clean, medical-grade luxury skincare that uses patented ingredients to promote skin health and provide exceptional post-procedure recovery.',
