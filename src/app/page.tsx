@@ -1,7 +1,7 @@
 'use client';
 
 import Link from "next/link";
-import { ArrowRight, Sparkles, ShieldCheck, Heart } from "lucide-react";
+import { ArrowRight, Sparkles, ShieldCheck, Heart, Image as ImageIcon } from "lucide-react";
 import { services as staticServices, providers as staticProviders, productLines as staticProducts } from "@/lib/data";
 import { EditableImage } from "@/components/editable-image";
 import { EditableText } from "@/components/editable-text";
@@ -34,30 +34,18 @@ export default function Home() {
   const heroTitleFallback = "An elevated approach to clinical beauty, where every treatment plan is individually curated to achieve natural results.";
   const heroImageFallback = "https://picsum.photos/seed/spring-spa-serenity/1920/1080";
   
-  // Custom styling for hero
   const heroStyle = config?.heroFontSize ? { fontSize: config.heroFontSize } : {};
-  
-  // Horizontal alignment
   const heroAlignClass = config?.heroTextAlignment === 'left' ? 'text-left' : config?.heroTextAlignment === 'right' ? 'text-right' : 'text-center';
   const heroContainerClass = config?.heroTextAlignment === 'left' ? 'mr-auto ml-0' : config?.heroTextAlignment === 'right' ? 'ml-auto mr-0' : 'mx-auto';
-  
-  // Vertical alignment
   const heroVerticalClass = config?.heroVerticalAlignment === 'top' ? 'justify-start pt-60' : config?.heroVerticalAlignment === 'bottom' ? 'justify-end pb-40' : 'justify-center';
-
-  // Opacity handling (default to 0.4 if not set)
   const heroOpacity = config?.heroImageOpacity !== undefined ? config.heroImageOpacity / 100 : 0.4;
-
-  // Explicit check for "None" state (null or empty in database)
   const isHeroImageNone = config && 'heroImageURL' in config && (config.heroImageURL === null || config.heroImageURL === '');
-
-  // Render logic: Only show the hero background if we aren't loading, or if we have a valid URL.
   const showHeroBackground = !isConfigLoading && !isHeroImageNone;
 
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
       <section className={cn("relative min-h-[900px] flex flex-col bg-brand-cream border-b border-brand-gold/10 overflow-hidden", heroVerticalClass)}>
-        {/* Hero Background Image */}
         {showHeroBackground && (
           <div className="absolute inset-0 z-0" style={{ opacity: heroOpacity }}>
             <EditableImage 
@@ -72,7 +60,6 @@ export default function Home() {
           </div>
         )}
         
-        {/* Admin context */}
         {isAdmin && isHeroImageNone && !isConfigLoading && (
           <div className="absolute inset-0 z-0 opacity-20 pointer-events-none">
              <div className="w-full h-full flex items-center justify-center border-4 border-dashed border-brand-gold/20">
@@ -190,23 +177,40 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-6xl mx-auto mb-16">
             {displayServices.slice(0, 3).map((service) => {
-              const hasImage = service.imageURL !== null && (service.image || service.imageURL);
+              const currentImg = service.imageURL !== undefined ? service.imageURL : service.image;
+              const hasImage = currentImg !== null && currentImg !== '';
               
               return (
                 <div key={service.id} className="group flex flex-col items-center text-center p-8 bg-brand-cream/30 border border-brand-rose hover:border-brand-rose/60 transition-all duration-500 hover:shadow-2xl">
-                  {hasImage && (
+                  {hasImage ? (
                     <div className="relative w-full aspect-square mb-8 overflow-hidden shadow-lg">
                       <EditableImage 
                         collectionName="services"
                         docId={service.id}
                         fieldName="imageURL"
-                        fallbackUrl={service.image || service.imageURL || ""}
+                        fallbackUrl={service.image || ""}
                         alt={service.title} 
                         fill 
                         className="object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                     </div>
-                  )}
+                  ) : isAdmin ? (
+                    <div className="relative w-full aspect-square mb-8 overflow-hidden border border-dashed border-brand-gold/20 flex flex-col items-center justify-center bg-brand-cream/30 opacity-40 group-hover:opacity-100 transition-opacity">
+                      <ImageIcon className="w-8 h-8 text-brand-gold/40 mb-2" />
+                      <span className="text-[8px] uppercase tracking-widest font-bold text-brand-gold/40">Imageless Layout</span>
+                      <div className="absolute inset-0">
+                        <EditableImage 
+                          collectionName="services"
+                          docId={service.id}
+                          fieldName="imageURL"
+                          fallbackUrl=""
+                          alt="Upload"
+                          fill
+                          className="opacity-0"
+                        />
+                      </div>
+                    </div>
+                  ) : null}
                   <EditableText 
                     collectionName="services"
                     docId={service.id}
@@ -262,7 +266,7 @@ export default function Home() {
                     collectionName="products"
                     docId={line.id}
                     fieldName="imageURL"
-                    fallbackUrl={line.image || line.imageURL || ""}
+                    fallbackUrl={line.image || ""}
                     alt={line.name} 
                     fill 
                     className="object-contain p-8 group-hover:scale-105 transition-transform duration-700"

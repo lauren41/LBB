@@ -2,7 +2,7 @@
 
 import { services as staticServices } from "@/lib/data";
 import BookingButton from "@/components/booking-button";
-import { Plus, Trash2, Loader2 } from "lucide-react";
+import { Plus, Trash2, Loader2, Image as ImageIcon } from "lucide-react";
 import { EditableImage } from "@/components/editable-image";
 import { EditableText } from "@/components/editable-text";
 import { useFirestore, useCollection, useMemoFirebase } from "@/firebase";
@@ -109,7 +109,8 @@ export default function ServicesPage() {
                   {servicesInCategory.length > 0 ? (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
                       {servicesInCategory.map((service) => {
-                        const hasImage = service.imageURL !== null && (service.image || service.imageURL);
+                        const currentImg = service.imageURL !== undefined ? service.imageURL : service.image;
+                        const hasImage = currentImg !== null && currentImg !== '';
                         
                         return (
                           <div key={service.id} className="relative flex flex-col bg-white shadow-sm border border-brand-rose group hover:shadow-xl transition-all duration-500 overflow-hidden">
@@ -135,19 +136,35 @@ export default function ServicesPage() {
                             )}
                             
                             <div className="p-8 flex flex-col lg:flex-row gap-8">
-                              {hasImage && (
+                              {hasImage ? (
                                 <div className="relative w-full lg:w-48 aspect-square flex-shrink-0 overflow-hidden shadow-sm border border-brand-rose/10">
                                   <EditableImage 
                                     collectionName="services"
                                     docId={service.id}
                                     fieldName="imageURL"
-                                    fallbackUrl={service.image || service.imageURL || ""}
+                                    fallbackUrl={service.image || ""}
                                     alt={service.title} 
                                     fill 
                                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                                   />
                                 </div>
-                              )}
+                              ) : isAdmin ? (
+                                <div className="relative w-full lg:w-48 aspect-square flex-shrink-0 overflow-hidden border border-dashed border-brand-gold/20 flex flex-col items-center justify-center bg-brand-cream/30 opacity-40 group-hover:opacity-100 transition-opacity">
+                                  <ImageIcon className="w-8 h-8 text-brand-gold/40 mb-2" />
+                                  <span className="text-[8px] uppercase tracking-widest font-bold text-brand-gold/40">Imageless Layout</span>
+                                  <div className="absolute inset-0">
+                                    <EditableImage 
+                                      collectionName="services"
+                                      docId={service.id}
+                                      fieldName="imageURL"
+                                      fallbackUrl=""
+                                      alt="Upload image"
+                                      fill
+                                      className="opacity-0 cursor-pointer"
+                                    />
+                                  </div>
+                                </div>
+                              ) : null}
                               
                               <div className="flex-1 flex flex-col justify-between space-y-4">
                                 <div>
