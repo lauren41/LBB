@@ -81,6 +81,12 @@ const nextConfig: NextConfig = {
         hostname: 'platedskinscience.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'anfisa-skin.myprosandcons.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
