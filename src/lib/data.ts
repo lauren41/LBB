@@ -105,7 +105,7 @@ export const services = [
     category: 'Consultations',
     title: 'Initial Consultation',
     price: '$50 (Credited)',
-    description: 'A comprehensive skin analysis and treatment roadmap tailored to your unique aesthetic goals and concerns.',
+    description: 'A comprehensive skin analysis and treatment roadmap tailored to your unique aesthetic goals and concerns. No image required.',
     benefits: ['Expert Analysis', 'Customized Plan', 'Clinical Strategy'],
     image: null
   }

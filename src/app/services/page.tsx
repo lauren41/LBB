@@ -136,7 +136,21 @@ export default function ServicesPage() {
                             )}
                             
                             <div className="p-8 flex flex-col lg:flex-row gap-8">
-                              {hasImage ? (
+                              {/* Admin overlay approach for resizing */}
+                              {!hasImage && isAdmin && (
+                                <div className="absolute top-12 right-4 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
+                                  <EditableImage 
+                                    collectionName="services"
+                                    docId={service.id}
+                                    fieldName="imageURL"
+                                    fallbackUrl=""
+                                    alt="Add Image"
+                                    className="w-10 h-10 border border-brand-gold rounded-full bg-white shadow-lg"
+                                  />
+                                </div>
+                              )}
+
+                              {hasImage && (
                                 <div className="relative w-full lg:w-48 aspect-square flex-shrink-0 overflow-hidden shadow-sm border border-brand-rose/10">
                                   <EditableImage 
                                     collectionName="services"
@@ -148,23 +162,7 @@ export default function ServicesPage() {
                                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                                   />
                                 </div>
-                              ) : isAdmin ? (
-                                <div className="relative w-full lg:w-48 aspect-square flex-shrink-0 overflow-hidden border border-dashed border-brand-gold/20 flex flex-col items-center justify-center bg-brand-cream/30 opacity-40 group-hover:opacity-100 transition-opacity">
-                                  <ImageIcon className="w-8 h-8 text-brand-gold/40 mb-2" />
-                                  <span className="text-[8px] uppercase tracking-widest font-bold text-brand-gold/40">Imageless Layout</span>
-                                  <div className="absolute inset-0">
-                                    <EditableImage 
-                                      collectionName="services"
-                                      docId={service.id}
-                                      fieldName="imageURL"
-                                      fallbackUrl=""
-                                      alt="Upload image"
-                                      fill
-                                      className="opacity-0 cursor-pointer"
-                                    />
-                                  </div>
-                                </div>
-                              ) : null}
+                              )}
                               
                               <div className="flex-1 flex flex-col justify-between space-y-4">
                                 <div>
