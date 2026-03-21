@@ -1,4 +1,4 @@
-
+kko
 # Lauren Bays Beauty - Management Instructions
 
 ### Fixing CORS for Image Uploads

@@ -84,7 +84,7 @@ export const services = [
   {
     id: 'skinpen',
     category: 'Microneedling',
-    title: 'SkinPen® Microneedling',
+    title: 'Microneedling (SkinPen®)',
     price: 'Starting at $350',
     description: 'The first FDA-cleared microneedling device to treat acne scars and fine lines by stimulating natural collagen production.',
     benefits: ['Collagen Induction', 'Scar Reduction', 'Safe for All Tones'],
@@ -128,7 +128,7 @@ export const providers = [
     id: 'lauren-bays',
     name: 'Lauren Bays',
     title: 'Founder / Aesthetician / Laser Practitioner',
-    bio: 'With over a decade of dedicated experience in the medical aesthetics industry, Lauren founded Lauren Bays Beauty to provide an elevated clinical experience. Specializing in natural-looking rejuvenation and personalized skincare architecture, she is renowned for her precision and commitment to subtle, restorative results that honor each patient\'s unique anatomy.',
+    bio: 'With over a decade of dedicated experience in the medical aesthetics industry, Lauren founded Lauren Bays Beauty to provide an elevated clinical experience. Specializing in natural-looking rejuvenation and personalized skincare architecture, she is renowned for her precision and her commitment to subtle, restorative results that honor each patient\'s unique anatomy.',
     specialties: ['Injectables', 'Skin Rejuvenation', 'Clinical Strategy'],
     image: PlaceHolderImages.find(img => img.id === 'provider-1')?.imageUrl,
     displayOrder: 0

@@ -1,7 +1,7 @@
 'use client';
 
 import { productLines as staticProducts } from "@/lib/data";
-import { Info, Plus, Trash2, Loader2, ArrowUp01 } from "lucide-react";
+import { Info, Plus, Trash2, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { EditableImage } from "@/components/editable-image";
 import { EditableText } from "@/components/editable-text";
@@ -95,7 +95,8 @@ export default function ProductsPage() {
                   </button>
                 </div>
               )}
-              <div className="relative aspect-square overflow-hidden bg-brand-cream/30 p-12 shrink-0 border-b border-brand-rose/10">
+              {/* Product branding image now fills the entire square container */}
+              <div className="relative aspect-square overflow-hidden shrink-0 w-full h-full bg-brand-cream/50">
                 <EditableImage 
                   collectionName="products"
                   docId={line.id}
@@ -103,10 +104,10 @@ export default function ProductsPage() {
                   fallbackUrl={line.image || line.imageURL || ""}
                   alt={line.name} 
                   fill 
-                  className="object-contain p-4 md:p-12 transition-transform duration-700 group-hover:scale-105"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
-              <div className="p-8 text-center flex flex-col flex-grow">
+              <div className="p-8 text-center flex flex-col flex-grow bg-white relative z-10">
                 <span className="text-[10px] uppercase tracking-[0.3em] text-brand-rose font-medium block mb-3">Partner Brand</span>
                 <EditableText 
                   collectionName="products"
